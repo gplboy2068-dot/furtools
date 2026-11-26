@@ -542,6 +542,20 @@ export const TOOLS_SUMMARY: ToolSummary[] = [
     "layout": "generator"
   },
   {
+    "slug": "automatic-pet-feeder-planner",
+    "name": "Automatic Pet Feeder Planner",
+    "tagline": "Will your feeder last the trip?",
+    "category": "general",
+    "keywords": [
+      "automatic feeder",
+      "automatic cat feeder",
+      "pet feeder planner",
+      "feeder hopper size",
+      "how long does an automatic feeder last"
+    ],
+    "layout": "calculator"
+  },
+  {
     "slug": "pet-medication-calculator",
     "name": "Pet Medication Dose Calculator",
     "tagline": "Convert mg/kg dosages to your pet's weight",

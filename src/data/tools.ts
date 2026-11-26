@@ -946,6 +946,28 @@ const RAW_TOOLS: Tool[] = [
     updatedAt: "2026-07-15",
   },
   {
+    slug: "automatic-pet-feeder-planner",
+    name: "Automatic Pet Feeder Planner",
+    tagline: "Will your feeder last the trip?",
+    description: "Plan timed-feeder meals for a cat or dog: daily portions from weight, grams per meal, and how many days your feeder's hopper actually covers — plus the minimum hopper size for your trip.",
+    category: "general",
+    keywords: ["automatic feeder", "automatic cat feeder", "pet feeder planner", "feeder hopper size", "how long does an automatic feeder last"],
+    layout: "calculator",
+    howItWorks: "We estimate daily calories from your pet's weight (RER = 70 × kg^0.75, adjusted by life stage), convert to grams using typical kibble (3.6 kcal/g) or wet food (1.0 kcal/g), then compare your hopper's capacity — about 110 g per cup of kibble, 235 g per cup of wet food — against the food your trip needs.",
+    examples: [
+      { label: "4.5 kg adult cat, dry food, 6-cup hopper, 3 days away", result: "72 g/day — feeder lasts 9.2 days, trip covered" },
+      { label: "20 kg adult dog, dry food, 6-cup hopper, 7 days away", result: "294 g/day — feeder lasts 2.2 days, refill on day 3 (19-cup hopper needed)" },
+    ],
+    faqs: [
+      { q: "How long will my automatic feeder last on one fill?", a: "Divide your hopper's capacity in grams by your pet's daily grams. A 6-cup hopper holds about 660 g of kibble, so a 4.5 kg adult cat eating 72 g a day gets about 9 days from one fill — while a 20 kg dog eating 294 g a day gets just over 2 days." },
+      { q: "Can I use an automatic feeder for wet food?", a: "Only with a chilled feeder that has ice packs — and only for about 12 hours. Wet food should not sit at room temperature for longer than a couple of hours, so standard timed feeders are for dry kibble only. For multi-day trips on wet food, use a pet sitter." },
+      { q: "How many meals a day should a feeder serve?", a: "Two meals a day suits most adult cats and dogs; kittens and puppies need 3–4 smaller meals. The planner splits the daily amount across the right number of meals for your pet's life stage." },
+      ...COMMON_FAQS,
+    ],
+    relatedArticles: GENERAL_ARTICLES,
+    updatedAt: "2026-11-26",
+  },
+  {
     slug: "pet-medication-calculator",
     name: "Pet Medication Dose Calculator",
     tagline: "Convert mg/kg dosages to your pet's weight",

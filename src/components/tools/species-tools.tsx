@@ -470,6 +470,96 @@ export function MollyFishTankSize() {
   );
 }
 
+export function AutomaticPetFeederPlanner() {
+  const { t } = useTranslation("tools");
+  const [pet, setPet] = useState("cat");
+  const [weight, setWeight] = useState(4.5);
+  const [stage, setStage] = useState("adult");
+  const [food, setFood] = useState("dry");
+  const [hopperCups, setHopperCups] = useState(6);
+  const [days, setDays] = useState(3);
+  // Automatic feeder rules: daily calories from RER (70 x kg^0.75) times a
+  // life-stage MER multiplier (cat 1.2 / dog 1.6 adult, 2.0 young, 1.0 cat /
+  // 1.4 dog senior), converted to grams at 3.6 kcal/g dry kibble or 1.0
+  // kcal/g wet food. A cup holds ~110 g kibble or ~235 g wet food. Guards:
+  // weight/hopper/days clamped so a cleared input never renders NaN.
+  const safeWeight = Math.max(0.5, weight || 0.5);
+  const safeCups = Math.max(0.5, hopperCups || 0.5);
+  const safeDays = Math.min(14, Math.max(1, Math.floor(days || 1)));
+  const rer = 70 * Math.pow(safeWeight, 0.75);
+  const mer = pet === "cat"
+    ? stage === "young" ? 2.0 : stage === "senior" ? 1.0 : 1.2
+    : stage === "young" ? 2.0 : stage === "senior" ? 1.4 : 1.6;
+  const kcalPerGram = food === "dry" ? 3.6 : 1.0;
+  const dailyKcal = Math.round(rer * mer);
+  const dailyGrams = Math.max(1, Math.round(dailyKcal / kcalPerGram));
+  const mealsPerDay = stage === "young" ? 4 : 2;
+  const perMeal = Math.max(1, Math.round(dailyGrams / mealsPerDay));
+  const tripGrams = dailyGrams * safeDays;
+  const gramsPerCup = food === "dry" ? 110 : 235;
+  const hopperGrams = Math.round(safeCups * gramsPerCup);
+  const hopperDays = Math.round((hopperGrams / dailyGrams) * 10) / 10;
+  const covers = hopperDays >= safeDays;
+  const minCups = Math.ceil(tripGrams / gramsPerCup);
+  const refillDay = Math.floor(hopperDays) + 1;
+  const margin = Math.round((hopperDays - safeDays) * 10) / 10;
+  const tripCups = (tripGrams / gramsPerCup).toFixed(1);
+  return (
+    <CalculatorLayout
+      form={<div className="space-y-4">
+        <div>
+          <Label>{t("automatic-pet-feeder-planner.ui.pet")}</Label>
+          <Select value={pet} onValueChange={setPet}>
+            <SelectTrigger className="mt-1.5"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="cat">{t("automatic-pet-feeder-planner.ui.petOption.cat")}</SelectItem>
+              <SelectItem value="dog">{t("automatic-pet-feeder-planner.ui.petOption.dog")}</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+        <div><Label>{t("automatic-pet-feeder-planner.ui.weightKg")}</Label><Input type="number" min={0.5} step={0.1} value={weight} onChange={(e) => setWeight(Math.max(0.5, +e.target.value || 0.5))} className="mt-1.5" /></div>
+        <div>
+          <Label>{t("automatic-pet-feeder-planner.ui.lifeStage")}</Label>
+          <Select value={stage} onValueChange={setStage}>
+            <SelectTrigger className="mt-1.5"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="young">{t("automatic-pet-feeder-planner.ui.stageOption.young")}</SelectItem>
+              <SelectItem value="adult">{t("automatic-pet-feeder-planner.ui.stageOption.adult")}</SelectItem>
+              <SelectItem value="senior">{t("automatic-pet-feeder-planner.ui.stageOption.senior")}</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+        <div>
+          <Label>{t("automatic-pet-feeder-planner.ui.foodType")}</Label>
+          <Select value={food} onValueChange={setFood}>
+            <SelectTrigger className="mt-1.5"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="dry">{t("automatic-pet-feeder-planner.ui.foodOption.dry")}</SelectItem>
+              <SelectItem value="wet">{t("automatic-pet-feeder-planner.ui.foodOption.wet")}</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+        <div><Label>{t("automatic-pet-feeder-planner.ui.hopperCups")}</Label><Input type="number" min={0.5} step={0.5} value={hopperCups} onChange={(e) => setHopperCups(Math.max(0.5, +e.target.value || 0.5))} className="mt-1.5" /></div>
+        <div><Label>{t("automatic-pet-feeder-planner.ui.daysAway")}</Label><Input type="number" min={1} max={14} value={days} onChange={(e) => setDays(Math.min(14, Math.max(1, Math.floor(+e.target.value || 1))))} className="mt-1.5" /></div>
+      </div>}
+      result={<div className="space-y-4">
+        <Big value={t("automatic-pet-feeder-planner.ui.lastsText", { days: hopperDays })} label={t("automatic-pet-feeder-planner.ui.feederLasts")} unit={covers ? t("automatic-pet-feeder-planner.ui.covers", { v0: margin }) : t("automatic-pet-feeder-planner.ui.refill", { day: refillDay, cups: minCups })} />
+        <Rows items={[
+          { label: t("automatic-pet-feeder-planner.ui.dailyFood"), value: `${dailyGrams} g/day (~${dailyKcal} kcal)` },
+          { label: t("automatic-pet-feeder-planner.ui.mealsPerDay"), value: `${mealsPerDay}` },
+          { label: t("automatic-pet-feeder-planner.ui.perMeal"), value: `${perMeal} g` },
+          { label: t("automatic-pet-feeder-planner.ui.tripTotal"), value: `${tripGrams} g (${tripCups} cups)` },
+          { label: t("automatic-pet-feeder-planner.ui.hopperHolds"), value: `${hopperGrams} g` },
+        ]} />
+        {food === "wet" && <p className="text-sm text-muted-foreground text-center">{t("automatic-pet-feeder-planner.ui.wetNote")}</p>}
+        {pet === "dog" && <p className="text-sm text-muted-foreground text-center">{t("automatic-pet-feeder-planner.ui.dogNote")}</p>}
+        <p className="text-sm text-muted-foreground text-center">{t("automatic-pet-feeder-planner.ui.aloneNote")}</p>
+        <p className="text-sm text-muted-foreground text-center">{t("automatic-pet-feeder-planner.ui.estimateNote")}</p>
+      </div>}
+    />
+  );
+}
+
 interface CyclingReading { date: string; nh3: number; no2: number; no3: number; statusKey: string }
 const CYCLING_LOG_KEY = "furtools:cycling-log";
 function cyclingStatusKey(nh3: number, no2: number, no3: number): string {

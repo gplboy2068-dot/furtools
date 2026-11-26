@@ -1088,6 +1088,44 @@
       "mealItem": "Meal {{n}} — {{time}}"
     }
   },
+  "automatic-pet-feeder-planner": {
+    "name": "Automatic Pet Feeder Planner",
+    "description": "Plan timed-feeder meals for a cat or dog: daily portions from weight, grams per meal, and how many days your feeder's hopper actually covers — plus the minimum hopper size for your trip.",
+    "ui": {
+      "pet": "Pet",
+      "petOption": {
+        "cat": "cat",
+        "dog": "dog"
+      },
+      "weightKg": "Weight (kg)",
+      "lifeStage": "Life stage",
+      "stageOption": {
+        "young": "young — kitten or puppy",
+        "adult": "adult",
+        "senior": "senior"
+      },
+      "foodType": "Food type",
+      "foodOption": {
+        "dry": "dry kibble",
+        "wet": "wet food"
+      },
+      "hopperCups": "Feeder hopper size (cups)",
+      "daysAway": "Days away",
+      "feederLasts": "Your feeder lasts",
+      "lastsText": "{{days}} days",
+      "covers": "Covers the whole trip — {{v0}} days to spare",
+      "refill": "Refill on day {{day}} — you need a {{cups}}-cup hopper for the full trip",
+      "dailyFood": "Daily food",
+      "mealsPerDay": "Meals per day",
+      "perMeal": "Per meal",
+      "tripTotal": "Food needed for the trip",
+      "hopperHolds": "Hopper holds",
+      "wetNote": "Standard timed feeders are made for dry food. Wet food should not sit out more than a couple of hours — for wet food use a chilled feeder with ice packs, or a pet sitter.",
+      "dogNote": "A feeder covers food only. Dogs still need toilet breaks and walks every day — arrange a sitter or walker for any trip over a day.",
+      "aloneNote": "Never leave a pet alone for more than 24 hours without someone checking in — food is only one part of their care.",
+      "estimateNote": "Daily amount is estimated from weight and typical food energy — check your food bag's feeding guide as the final word."
+    }
+  },
   "pet-medication-calculator": {
     "name": "Pet Medication Dose Calculator",
     "description": "Convert vet-prescribed mg/kg doses into total milligrams for your pet's weight. Always confirm with your vet.",

@@ -26,7 +26,7 @@ import { DogBathFrequencyCalculator } from "@/components/tools/dog-bath-frequenc
 import { AquariumFilterFlowRate } from "@/components/tools/aquarium-filter-flow-rate";
 import {
   BirdCageSize, BirdFood, BirdLifespan, BirdWingClipGuide,
-  AquariumVolume, FishStocking, MollyFishTankSize, TankCyclingTracker, WaterChangeScheduler,
+  AquariumVolume, FishStocking, MollyFishTankSize, AutomaticPetFeederPlanner, TankCyclingTracker, WaterChangeScheduler,
   FishFood, HeaterWattage, AquariumLighting, FishTankCost,
   RabbitHay, RabbitCageSize, RabbitFood, RabbitAge,
   HamsterCageSize, HamsterFood, GuineaPigVitaminC, HamsterLifespan,
@@ -214,6 +214,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "pet-cost-calculator": () => <CostCalculator species="dog" slug="pet-cost-calculator" />,
   "pet-expense-tracker": ExpenseTracker,
   "pet-feeding-planner": FeedingPlanner,
+  "automatic-pet-feeder-planner": AutomaticPetFeederPlanner,
   "pet-medication-calculator": MedicationCalculator,
   "pet-insurance-calculator": InsuranceCalculator,
   "pet-adoption-checklist": () => <ChecklistTool storageKey="furtools:pet-adoption" slug="pet-adoption-checklist" />,
