@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { PawPrint } from "lucide-react";
+import { PawPrint, Youtube } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { SITE } from "@/lib/site";
 import { useTranslatedCategories } from "@/lib/use-translated-categories";
@@ -42,6 +42,32 @@ export function SiteFooter() {
             <span>{SITE.name}</span>
           </Link>
           <p className="mt-3 max-w-xs text-sm text-muted-foreground">{t("description")}</p>
+          {/* Follow us — social links hardcoded (no social.* values in /api/settings) */}
+          <div className="mt-4">
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Follow us</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              <a
+                href="https://www.pinterest.com/furtools/"
+                target="_blank"
+                rel="noopener"
+                aria-label="Follow FurTools on Pinterest"
+                className="inline-flex items-center gap-1.5 rounded-full border border-border/60 px-3 py-1.5 text-sm hover:border-primary hover:text-primary"
+              >
+                <span className="grid size-5 place-items-center rounded-full bg-[#E60023] text-xs font-bold text-white">P</span>
+                Pinterest
+              </a>
+              <a
+                href="https://www.youtube.com/@furtools"
+                target="_blank"
+                rel="noopener"
+                aria-label="Subscribe to FurTools on YouTube"
+                className="inline-flex items-center gap-1.5 rounded-full border border-border/60 px-3 py-1.5 text-sm hover:border-primary hover:text-primary"
+              >
+                <Youtube className="size-5 text-[#FF0000]" />
+                YouTube
+              </a>
+            </div>
+          </div>
         </div>
         <div>
           <h3 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
