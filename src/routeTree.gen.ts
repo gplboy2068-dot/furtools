@@ -54,6 +54,9 @@ import { Route as AdminUsersRouteImport } from './routes/admin.users'
 import { Route as AdminTranslationsRouteImport } from './routes/admin.translations'
 import { Route as AdminToolsRouteImport } from './routes/admin.tools'
 import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
+import { Route as AdminSeoRouteImport } from './routes/admin.seo'
+import { Route as AdminSearchConsoleRouteImport } from './routes/admin.search-console'
+import { Route as AdminPushRouteImport } from './routes/admin.push'
 import { Route as AdminNewsletterRouteImport } from './routes/admin.newsletter'
 import { Route as AdminMediaRouteImport } from './routes/admin.media'
 import { Route as AdminLinksRouteImport } from './routes/admin.links'
@@ -61,6 +64,7 @@ import { Route as AdminInquiriesRouteImport } from './routes/admin.inquiries'
 import { Route as AdminFoodsRouteImport } from './routes/admin.foods'
 import { Route as AdminFaqsRouteImport } from './routes/admin.faqs'
 import { Route as AdminEmailTemplatesRouteImport } from './routes/admin.email-templates'
+import { Route as AdminDbOnlyFixesRouteImport } from './routes/admin.db-only-fixes'
 import { Route as AdminCategoriesRouteImport } from './routes/admin.categories'
 import { Route as AdminBreedsRouteImport } from './routes/admin.breeds'
 import { Route as AdminBlogRouteImport } from './routes/admin.blog'
@@ -299,6 +303,21 @@ const AdminSettingsRoute = AdminSettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminSeoRoute = AdminSeoRouteImport.update({
+  id: '/seo',
+  path: '/seo',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSearchConsoleRoute = AdminSearchConsoleRouteImport.update({
+  id: '/search-console',
+  path: '/search-console',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPushRoute = AdminPushRouteImport.update({
+  id: '/push',
+  path: '/push',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminNewsletterRoute = AdminNewsletterRouteImport.update({
   id: '/newsletter',
   path: '/newsletter',
@@ -332,6 +351,11 @@ const AdminFaqsRoute = AdminFaqsRouteImport.update({
 const AdminEmailTemplatesRoute = AdminEmailTemplatesRouteImport.update({
   id: '/email-templates',
   path: '/email-templates',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminDbOnlyFixesRoute = AdminDbOnlyFixesRouteImport.update({
+  id: '/db-only-fixes',
+  path: '/db-only-fixes',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminCategoriesRoute = AdminCategoriesRouteImport.update({
@@ -417,6 +441,7 @@ export interface FileRoutesByFullPath {
   '/admin/blog': typeof AdminBlogRoute
   '/admin/breeds': typeof AdminBreedsRoute
   '/admin/categories': typeof AdminCategoriesRoute
+  '/admin/db-only-fixes': typeof AdminDbOnlyFixesRoute
   '/admin/email-templates': typeof AdminEmailTemplatesRoute
   '/admin/faqs': typeof AdminFaqsRoute
   '/admin/foods': typeof AdminFoodsRoute
@@ -424,6 +449,9 @@ export interface FileRoutesByFullPath {
   '/admin/links': typeof AdminLinksRoute
   '/admin/media': typeof AdminMediaRoute
   '/admin/newsletter': typeof AdminNewsletterRoute
+  '/admin/push': typeof AdminPushRoute
+  '/admin/search-console': typeof AdminSearchConsoleRoute
+  '/admin/seo': typeof AdminSeoRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/tools': typeof AdminToolsRoute
   '/admin/translations': typeof AdminTranslationsRoute
@@ -481,6 +509,7 @@ export interface FileRoutesByTo {
   '/admin/blog': typeof AdminBlogRoute
   '/admin/breeds': typeof AdminBreedsRoute
   '/admin/categories': typeof AdminCategoriesRoute
+  '/admin/db-only-fixes': typeof AdminDbOnlyFixesRoute
   '/admin/email-templates': typeof AdminEmailTemplatesRoute
   '/admin/faqs': typeof AdminFaqsRoute
   '/admin/foods': typeof AdminFoodsRoute
@@ -488,6 +517,9 @@ export interface FileRoutesByTo {
   '/admin/links': typeof AdminLinksRoute
   '/admin/media': typeof AdminMediaRoute
   '/admin/newsletter': typeof AdminNewsletterRoute
+  '/admin/push': typeof AdminPushRoute
+  '/admin/search-console': typeof AdminSearchConsoleRoute
+  '/admin/seo': typeof AdminSeoRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/tools': typeof AdminToolsRoute
   '/admin/translations': typeof AdminTranslationsRoute
@@ -547,6 +579,7 @@ export interface FileRoutesById {
   '/admin/blog': typeof AdminBlogRoute
   '/admin/breeds': typeof AdminBreedsRoute
   '/admin/categories': typeof AdminCategoriesRoute
+  '/admin/db-only-fixes': typeof AdminDbOnlyFixesRoute
   '/admin/email-templates': typeof AdminEmailTemplatesRoute
   '/admin/faqs': typeof AdminFaqsRoute
   '/admin/foods': typeof AdminFoodsRoute
@@ -554,6 +587,9 @@ export interface FileRoutesById {
   '/admin/links': typeof AdminLinksRoute
   '/admin/media': typeof AdminMediaRoute
   '/admin/newsletter': typeof AdminNewsletterRoute
+  '/admin/push': typeof AdminPushRoute
+  '/admin/search-console': typeof AdminSearchConsoleRoute
+  '/admin/seo': typeof AdminSeoRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/tools': typeof AdminToolsRoute
   '/admin/translations': typeof AdminTranslationsRoute
@@ -614,6 +650,7 @@ export interface FileRouteTypes {
     | '/admin/blog'
     | '/admin/breeds'
     | '/admin/categories'
+    | '/admin/db-only-fixes'
     | '/admin/email-templates'
     | '/admin/faqs'
     | '/admin/foods'
@@ -621,6 +658,9 @@ export interface FileRouteTypes {
     | '/admin/links'
     | '/admin/media'
     | '/admin/newsletter'
+    | '/admin/push'
+    | '/admin/search-console'
+    | '/admin/seo'
     | '/admin/settings'
     | '/admin/tools'
     | '/admin/translations'
@@ -678,6 +718,7 @@ export interface FileRouteTypes {
     | '/admin/blog'
     | '/admin/breeds'
     | '/admin/categories'
+    | '/admin/db-only-fixes'
     | '/admin/email-templates'
     | '/admin/faqs'
     | '/admin/foods'
@@ -685,6 +726,9 @@ export interface FileRouteTypes {
     | '/admin/links'
     | '/admin/media'
     | '/admin/newsletter'
+    | '/admin/push'
+    | '/admin/search-console'
+    | '/admin/seo'
     | '/admin/settings'
     | '/admin/tools'
     | '/admin/translations'
@@ -743,6 +787,7 @@ export interface FileRouteTypes {
     | '/admin/blog'
     | '/admin/breeds'
     | '/admin/categories'
+    | '/admin/db-only-fixes'
     | '/admin/email-templates'
     | '/admin/faqs'
     | '/admin/foods'
@@ -750,6 +795,9 @@ export interface FileRouteTypes {
     | '/admin/links'
     | '/admin/media'
     | '/admin/newsletter'
+    | '/admin/push'
+    | '/admin/search-console'
+    | '/admin/seo'
     | '/admin/settings'
     | '/admin/tools'
     | '/admin/translations'
@@ -1145,6 +1193,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminSettingsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/seo': {
+      id: '/admin/seo'
+      path: '/seo'
+      fullPath: '/admin/seo'
+      preLoaderRoute: typeof AdminSeoRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/search-console': {
+      id: '/admin/search-console'
+      path: '/search-console'
+      fullPath: '/admin/search-console'
+      preLoaderRoute: typeof AdminSearchConsoleRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/push': {
+      id: '/admin/push'
+      path: '/push'
+      fullPath: '/admin/push'
+      preLoaderRoute: typeof AdminPushRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/newsletter': {
       id: '/admin/newsletter'
       path: '/newsletter'
@@ -1192,6 +1261,13 @@ declare module '@tanstack/react-router' {
       path: '/email-templates'
       fullPath: '/admin/email-templates'
       preLoaderRoute: typeof AdminEmailTemplatesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/db-only-fixes': {
+      id: '/admin/db-only-fixes'
+      path: '/db-only-fixes'
+      fullPath: '/admin/db-only-fixes'
+      preLoaderRoute: typeof AdminDbOnlyFixesRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/categories': {
@@ -1282,6 +1358,7 @@ interface AdminRouteChildren {
   AdminBlogRoute: typeof AdminBlogRoute
   AdminBreedsRoute: typeof AdminBreedsRoute
   AdminCategoriesRoute: typeof AdminCategoriesRoute
+  AdminDbOnlyFixesRoute: typeof AdminDbOnlyFixesRoute
   AdminEmailTemplatesRoute: typeof AdminEmailTemplatesRoute
   AdminFaqsRoute: typeof AdminFaqsRoute
   AdminFoodsRoute: typeof AdminFoodsRoute
@@ -1289,6 +1366,9 @@ interface AdminRouteChildren {
   AdminLinksRoute: typeof AdminLinksRoute
   AdminMediaRoute: typeof AdminMediaRoute
   AdminNewsletterRoute: typeof AdminNewsletterRoute
+  AdminPushRoute: typeof AdminPushRoute
+  AdminSearchConsoleRoute: typeof AdminSearchConsoleRoute
+  AdminSeoRoute: typeof AdminSeoRoute
   AdminSettingsRoute: typeof AdminSettingsRoute
   AdminToolsRoute: typeof AdminToolsRoute
   AdminTranslationsRoute: typeof AdminTranslationsRoute
@@ -1305,6 +1385,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminBlogRoute: AdminBlogRoute,
   AdminBreedsRoute: AdminBreedsRoute,
   AdminCategoriesRoute: AdminCategoriesRoute,
+  AdminDbOnlyFixesRoute: AdminDbOnlyFixesRoute,
   AdminEmailTemplatesRoute: AdminEmailTemplatesRoute,
   AdminFaqsRoute: AdminFaqsRoute,
   AdminFoodsRoute: AdminFoodsRoute,
@@ -1312,6 +1393,9 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminLinksRoute: AdminLinksRoute,
   AdminMediaRoute: AdminMediaRoute,
   AdminNewsletterRoute: AdminNewsletterRoute,
+  AdminPushRoute: AdminPushRoute,
+  AdminSearchConsoleRoute: AdminSearchConsoleRoute,
+  AdminSeoRoute: AdminSeoRoute,
   AdminSettingsRoute: AdminSettingsRoute,
   AdminToolsRoute: AdminToolsRoute,
   AdminTranslationsRoute: AdminTranslationsRoute,

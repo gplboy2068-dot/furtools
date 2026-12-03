@@ -11,6 +11,8 @@ export interface D1BlogPost {
   category: string | null;
   author_id: string;
   tags: string[];
+  /** FAQs stored as a JSON string in the blog_posts.faqs column (added 2026-12-03 for the DB-only posts). Absent on rows/DBs predating the column. */
+  faqs?: { q: string; a: string }[];
   published: number;
   published_at: string;
 }
@@ -46,6 +48,7 @@ export async function getDbBlogPostBySlug(slug: string): Promise<D1BlogPost | nu
     return {
       ...post,
       tags: typeof post.tags === "string" ? safeJsonParse(post.tags, []) : (post.tags || []),
+      faqs: typeof post.faqs === "string" ? safeJsonParse(post.faqs, []) : (post.faqs || []),
     };
   } catch (err) {
     console.warn(`D1 getDbBlogPostBySlug error (${slug}):`, err);

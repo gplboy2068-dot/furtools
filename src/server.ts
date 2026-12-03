@@ -546,6 +546,101 @@ export default {
           return jsonRes({ success: true });
         }
 
+        if (url.pathname === "/api/admin/blog/db-only-fix") {
+          // DB-only blog fixes (audit batch 09, 2026-12-03): the 12 posts that
+          // exist only in D1 — no STATIC_BLOG_POSTS entry, so Sync can never
+          // fix them. Prepared fixes live in src/data/db-only-fixes.ts.
+          // GET returns per-post live status; POST { slug } applies one fix.
+          // Auth (401/403) is enforced by the admin block above this handler.
+          const { DB_ONLY_BLOG_FIXES } = await import("./data/db-only-fixes");
+          const DISCLAIMER_MARKER = "This article is for informational purposes only";
+          if (request.method === "GET") {
+            const { results } = await db.prepare("SELECT slug, title, content, faqs FROM blog_posts").all();
+            const bySlug = new Map<string, any>((results || []).map((r: any) => [r.slug, r]));
+            const fixes = DB_ONLY_BLOG_FIXES.map((fix: any) => {
+              const row = bySlug.get(fix.slug);
+              let faqsCount = 0;
+              if (row?.faqs) {
+                try { const parsed = JSON.parse(String(row.faqs)); if (Array.isArray(parsed)) faqsCount = parsed.length; } catch { faqsCount = 0; }
+              }
+              const content = String(row?.content || "");
+              const hasDisclaimer = content.includes(DISCLAIMER_MARKER);
+              const replacementsDone = (fix.replaceContent || []).every((rep: any) => !content.includes(rep.from));
+              const applied =
+                !!row &&
+                faqsCount === fix.faqs.length &&
+                (!fix.appendContent || hasDisclaimer) &&
+                (!fix.title || row.title === fix.title) &&
+                replacementsDone;
+              return {
+                slug: fix.slug,
+                title: row?.title ?? null,
+                newTitle: fix.title ?? null,
+                inDb: !!row,
+                faqsCount,
+                faqsExpected: fix.faqs.length,
+                hasDisclaimer,
+                replacementsDone,
+                applied,
+              };
+            });
+            return jsonRes({ fixes });
+          }
+          if (request.method === "POST") {
+            const body = (await request.json().catch(() => ({}))) as any;
+            const slug = String(body.slug || "");
+            const fix = (DB_ONLY_BLOG_FIXES as any[]).find((f: any) => f.slug === slug);
+            if (!fix) return jsonRes({ error: "Unknown slug for DB-only fix" }, 400);
+            if (!Array.isArray(fix.faqs) || fix.faqs.length === 0) return jsonRes({ error: "Fix has no FAQs" }, 500);
+            for (const f of fix.faqs) {
+              if (typeof f?.q !== "string" || !f.q.trim() || typeof f?.a !== "string" || !f.a.trim()) {
+                return jsonRes({ error: "Invalid FAQ entry in fix data" }, 500);
+              }
+            }
+            // The faqs column postdates the original blog_posts table — add it
+            // on first use (best-effort; no-op when it already exists).
+            try { await db.prepare("ALTER TABLE blog_posts ADD COLUMN faqs TEXT").run(); } catch { /* column already exists */ }
+            const row = (await db.prepare("SELECT id, slug, title, content, faqs FROM blog_posts WHERE slug = ? LIMIT 1").bind(slug).first()) as any;
+            if (!row) return jsonRes({ error: "Post not found in database" }, 404);
+            let content = String(row.content || "");
+            let replacementsApplied = 0;
+            for (const rep of fix.replaceContent || []) {
+              const from = String(rep.from || "");
+              const to = String(rep.to ?? "");
+              if (!from) continue;
+              const occurrences = content.split(from).length - 1;
+              if (occurrences === 1) {
+                content = content.split(from).join(to);
+                replacementsApplied++;
+              } else if (occurrences === 0) {
+                // Already applied if the replacement text is present (or the
+                // replacement deletes the sentence entirely).
+                if (to !== "" && !content.includes(to)) {
+                  return jsonRes({ error: `Expected text not found in live content: ${from.slice(0, 80)}` }, 409);
+                }
+              } else {
+                return jsonRes({ error: `Ambiguous text in live content (found ${occurrences}x): ${from.slice(0, 80)}` }, 409);
+              }
+            }
+            let appended = false;
+            if (fix.appendContent) {
+              if (!content.includes(DISCLAIMER_MARKER)) {
+                content = content.replace(/\s+$/, "") + "\n\n" + String(fix.appendContent).trim() + "\n";
+                appended = true;
+              }
+            }
+            const sets: string[] = ["content = ?", "faqs = ?", "updated_at = datetime('now')"];
+            const binds: unknown[] = [content, JSON.stringify(fix.faqs)];
+            if (fix.title) { sets.push("title = ?"); binds.push(String(fix.title)); }
+            await db.prepare(`UPDATE blog_posts SET ${sets.join(", ")} WHERE slug = ?`).bind(...binds, slug).run();
+            const updated = (await db.prepare("SELECT slug, title, updated_at, faqs FROM blog_posts WHERE slug = ? LIMIT 1").bind(slug).first()) as any;
+            let faqsCount = 0;
+            try { const parsed = JSON.parse(String(updated?.faqs || "[]")); if (Array.isArray(parsed)) faqsCount = parsed.length; } catch { faqsCount = 0; }
+            return jsonRes({ success: true, slug, title: updated?.title, updated_at: updated?.updated_at, faqsCount, replacementsApplied, appended });
+          }
+          return jsonRes({ error: "Method not allowed" }, 405);
+        }
+
         if (url.pathname === "/api/admin/push/stats" && request.method === "GET") {
           const push = await import("./lib/web-push");
           await push.ensurePushTables(db);
@@ -897,7 +992,9 @@ export default {
           return new Response(
             JSON.stringify({
               ...post,
-              faqs: staticPost?.faqs || [],
+              // D1 faqs win when present (DB-only posts have no static entry,
+              // so the static fallback below would otherwise force faqs: []).
+              faqs: post.faqs && post.faqs.length > 0 ? post.faqs : (staticPost?.faqs || []),
               author: "Firoz Khan",
               author_id: post.author_id || "firoz-khan",
             }),

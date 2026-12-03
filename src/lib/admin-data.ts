@@ -89,6 +89,38 @@ export async function deleteRow(table: string, pkValue: string | number, pk = "i
   });
 }
 
+export async function getDbOnlyFixStatus(): Promise<
+  {
+    slug: string;
+    title: string | null;
+    newTitle: string | null;
+    inDb: boolean;
+    faqsCount: number;
+    faqsExpected: number;
+    hasDisclaimer: boolean;
+    replacementsDone: boolean;
+    applied: boolean;
+  }[]
+> {
+  const data = await adminFetch("/api/admin/blog/db-only-fix");
+  return data.fixes ?? [];
+}
+
+export async function applyDbOnlyFix(slug: string): Promise<{
+  success: boolean;
+  slug: string;
+  title?: string;
+  updated_at?: string;
+  faqsCount: number;
+  replacementsApplied: number;
+  appended: boolean;
+}> {
+  return adminFetch("/api/admin/blog/db-only-fix", {
+    method: "POST",
+    body: JSON.stringify({ slug }),
+  });
+}
+
 export async function getAdminStats(): Promise<{
   stats: Record<string, number>;
   recentPosts: any[];

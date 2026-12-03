@@ -59,7 +59,9 @@ const postQuery = (slug: string) =>
             category: d1Post.category,
             published_at: d1Post.published_at,
             tags: d1Post.tags,
-            faqs: staticPost?.faqs,
+            // D1 faqs win when present (DB-only posts have no static entry,
+            // so the static fallback would otherwise force faqs: undefined).
+            faqs: d1Post.faqs && d1Post.faqs.length > 0 ? d1Post.faqs : staticPost?.faqs,
             author: "Firoz Khan",
             author_id: d1Post.author_id ?? "firoz-khan",
           } as Post;
