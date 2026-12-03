@@ -1104,7 +1104,7 @@ export const STATIC_BLOG_POSTS: Record<string, BlogPostData> = {
       "dog boots",
       "summer pet care"
     ],
-    "cover_image": "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1200&q=80",
+    "cover_image": "/images/blog/best-summer-dog-boots.webp",
     "faqs": [
       {
         "q": "How hot does asphalt get in summer compared to air temperature?",
@@ -1284,7 +1284,7 @@ export const STATIC_BLOG_POSTS: Record<string, BlogPostData> = {
       "low fat dog food",
       "feline triaditis"
     ],
-    "cover_image": "https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=1200&q=80",
+    "cover_image": "/images/blog/pancreatitis-pets.webp",
     "faqs": [
       {
         "q": "What is pancreatitis in dogs and cats?",
@@ -1406,7 +1406,7 @@ export const STATIC_BLOG_POSTS: Record<string, BlogPostData> = {
       "veterinary emergency",
       "cat behavior"
     ],
-    "cover_image": "https://images.unsplash.com/photo-1518791841217-8f162f1e1131?auto=format&fit=crop&w=1200&q=80",
+    "cover_image": "/images/blog/cat-litter-red-flags.webp",
     "faqs": [
       {
         "q": "What is a 'blocked cat' and why is it a medical emergency?",
@@ -1859,7 +1859,7 @@ export const STATIC_BLOG_POSTS: Record<string, BlogPostData> = {
       "veterinary emergency",
       "canine toxicology"
     ],
-    "cover_image": "https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=1200&q=80",
+    "cover_image": "/images/blog/holiday-foods-dogs-avoid.webp",
     "faqs": [
       {
         "q": "Why is chocolate toxic to dogs and which type is the most dangerous?",
@@ -1923,7 +1923,7 @@ export const STATIC_BLOG_POSTS: Record<string, BlogPostData> = {
       "tortoise beak trimming",
       "reptile physical exam"
     ],
-    "cover_image": "https://images.unsplash.com/photo-1518467166778-b88f373ffec7?auto=format&fit=crop&w=1200&q=80",
+    "cover_image": "/images/blog/tortoise-health-check.webp",
     "faqs": [
       {
         "q": "How often should I conduct a home physical health check on my tortoise?",
@@ -1987,7 +1987,7 @@ export const STATIC_BLOG_POSTS: Record<string, BlogPostData> = {
       "reptile nebulization",
       "exotic vet"
     ],
-    "cover_image": "https://images.unsplash.com/photo-1531386151447-fd76ad50012f?auto=format&fit=crop&w=1200&q=80",
+    "cover_image": "/images/blog/reptile-ri-guide.webp",
     "faqs": [
       {
         "q": "Why are reptiles especially susceptible to respiratory tract infections?",
@@ -2383,7 +2383,7 @@ export const STATIC_BLOG_POSTS: Record<string, BlogPostData> = {
       "pet bird hazards",
       "bird room setup"
     ],
-    "cover_image": "https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=1200&q=80",
+    "cover_image": "/images/blog/bird-proofing-home.webp",
     "faqs": [
       {
         "q": "Why are birds uniquely vulnerable to airborne household fumes?",
