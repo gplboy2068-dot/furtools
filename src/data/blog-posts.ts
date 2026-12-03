@@ -89,7 +89,7 @@ export const STATIC_BLOG_POSTS: Record<string, BlogPostData> = {
       "veterinary triage",
       "FEMA pet prep"
     ],
-    "cover_image": "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=1200&q=80",
+    "cover_image": "/images/blog/pet-emergency-kit-guide.webp",
     "faqs": [
       {
         "q": "What are the most critical items in a 72-hour pet emergency disaster kit?",
@@ -266,7 +266,7 @@ export const STATIC_BLOG_POSTS: Record<string, BlogPostData> = {
       "dog health",
       "OFA health testing"
     ],
-    "cover_image": "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=1200&q=80",
+    "cover_image": "/images/blog/healthiest-dog-breeds.webp",
     "faqs": [
       {
         "q": "What is the single healthiest dog breed in the world?",
@@ -387,7 +387,7 @@ export const STATIC_BLOG_POSTS: Record<string, BlogPostData> = {
       "cat obesity",
       "veterinary science"
     ],
-    "cover_image": "https://images.unsplash.com/photo-1548802673-380ab8ebc7b7?auto=format&fit=crop&w=1200&q=80",
+    "cover_image": "/images/blog/wet-vs-dry-cat-food.webp",
     "faqs": [
       {
         "q": "Is wet food fundamentally healthier than dry kibble for cats?",
@@ -585,7 +585,7 @@ export const STATIC_BLOG_POSTS: Record<string, BlogPostData> = {
       "backyard chickens",
       "chicken care"
     ],
-    "cover_image": "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=1200&q=80",
+    "cover_image": "/images/blog/chicken-coop-space-guide.webp",
     "faqs": [
       {
         "q": "How many square feet of coop space does each chicken need?",
@@ -621,7 +621,7 @@ export const STATIC_BLOG_POSTS: Record<string, BlogPostData> = {
       "planted aquarium",
       "fish care"
     ],
-    "cover_image": "https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=1200&q=80",
+    "cover_image": "/images/blog/aquarium-nitrate-control-guide.webp",
     "faqs": [
       {
         "q": "What is the safe nitrate (NO3) level for freshwater fish and planted tanks?",
@@ -3954,7 +3954,7 @@ export const STATIC_BLOG_POSTS: Record<string, BlogPostData> = {
         "black oil sunflower seeds",
         "backyard bird conservation"
     ],
-    "cover_image": "https://images.unsplash.com/photo-1520808663317-647b476a81b9?auto=format&fit=crop&w=1200&q=80",
+    "cover_image": "/images/blog/backyard-birding.webp",
     "faqs": [
         {
             "q": "What is the single best all-around seed for wild bird feeders?",
@@ -4783,7 +4783,7 @@ export const STATIC_BLOG_POSTS: Record<string, BlogPostData> = {
         "tarantula enclosure setup",
         "docile pet spider"
     ],
-    "cover_image": "https://images.unsplash.com/photo-1548767797-d8c844163c4c?auto=format&fit=crop&w=1200&q=80",
+    "cover_image": "/images/blog/beginner-tarantula-species.webp",
     "faqs": [
         {
             "q": "What is the primary difference between New World and Old World tarantulas?",
@@ -4960,7 +4960,7 @@ export const STATIC_BLOG_POSTS: Record<string, BlogPostData> = {
         "canine sensory reduction",
         "dog anxiety retreat"
     ],
-    "cover_image": "https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=1200&q=80",
+    "cover_image": "/images/blog/calming-den-setup.webp",
     "faqs": [
         {
             "q": "What is the evolutionary basis for a dog's desire to retreat to a 'den'?",
@@ -5730,7 +5730,7 @@ export const STATIC_BLOG_POSTS: Record<string, BlogPostData> = {
         "equine laminitis nutrition",
         "farrier hoof care"
     ],
-    "cover_image": "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80",
+    "cover_image": "/images/blog/hoof-nutrition.webp",
     "faqs": [
       {
         "q": "How long does it take for nutritional changes to show in a horse's hooves?",
