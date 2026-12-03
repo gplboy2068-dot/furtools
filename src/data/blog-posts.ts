@@ -2635,7 +2635,7 @@ export const STATIC_BLOG_POSTS: Record<string, BlogPostData> = {
       "livestock health",
       "caprine husbandry"
     ],
-    "cover_image": "https://images.unsplash.com/photo-1524024973431-2ad916746881?auto=format&fit=crop&w=1200&q=80",
+    "cover_image": "/images/blog/goat-hoof-care.webp",
     "faqs": [
       {
         "q": "How often should goat hooves be trimmed?",
@@ -2696,7 +2696,7 @@ export const STATIC_BLOG_POSTS: Record<string, BlogPostData> = {
       "scotopic vision",
       "rodent welfare"
     ],
-    "cover_image": "https://images.unsplash.com/photo-1425082661705-1834bfd09dca?auto=format&fit=crop&w=1200&q=80",
+    "cover_image": "/images/blog/nocturnal-pet-enrichment.webp",
     "faqs": [
       {
         "q": "What is the biological difference between nocturnal, crepuscular, and diurnal pets?",
@@ -2756,7 +2756,7 @@ export const STATIC_BLOG_POSTS: Record<string, BlogPostData> = {
       "dog behavioral health",
       "canine fear response"
     ],
-    "cover_image": "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=1200&q=80",
+    "cover_image": "/images/blog/dog-stress-ladder.webp",
     "faqs": [
       {
         "q": "What is the Canine Ladder of Aggression?",
@@ -2876,7 +2876,7 @@ export const STATIC_BLOG_POSTS: Record<string, BlogPostData> = {
       "dog thermal regulation",
       "heat exhaustion in dogs"
     ],
-    "cover_image": "https://images.unsplash.com/photo-1507146426996-ef05306b995a?auto=format&fit=crop&w=1200&q=80",
+    "cover_image": "/images/blog/summer-safety-dogs.webp",
     "faqs": [
       {
         "q": "How do dogs regulate their body temperature in summer?",
@@ -2936,7 +2936,7 @@ export const STATIC_BLOG_POSTS: Record<string, BlogPostData> = {
       "fluticasone cats",
       "cat lung disease"
     ],
-    "cover_image": "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=1200&q=80",
+    "cover_image": "/images/blog/cat-asthma.webp",
     "faqs": [
       {
         "q": "What is feline asthma?",
@@ -2996,7 +2996,7 @@ export const STATIC_BLOG_POSTS: Record<string, BlogPostData> = {
       "coyote hazing methods",
       "protecting pets from predators"
     ],
-    "cover_image": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80",
+    "cover_image": "/images/blog/urban-coyotes-guide.webp",
     "faqs": [
       {
         "q": "Why are coyotes increasingly common in suburban and metropolitan neighborhoods?",
@@ -3116,7 +3116,7 @@ export const STATIC_BLOG_POSTS: Record<string, BlogPostData> = {
       "pet dermatology allergies",
       "food allergy trial dogs"
     ],
-    "cover_image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1200&q=80",
+    "cover_image": "/images/blog/elimination-diet-pets.webp",
     "faqs": [
       {
         "q": "What is Cutaneous Adverse Food Reaction (CAFR) in pets?",
@@ -3296,7 +3296,7 @@ export const STATIC_BLOG_POSTS: Record<string, BlogPostData> = {
       "RER pet nutrition",
       "feline portion control"
     ],
-    "cover_image": "https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=1200&q=80",
+    "cover_image": "/images/blog/measure-pet-food.webp",
     "faqs": [
       {
         "q": "Why are plastic measuring cups inaccurate for dry pet food?",
@@ -3895,7 +3895,7 @@ export const STATIC_BLOG_POSTS: Record<string, BlogPostData> = {
         "emergency vet poison",
         "pet antifreeze ingestion"
     ],
-    "cover_image": "https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?auto=format&fit=crop&w=1200&q=80",
+    "cover_image": "/images/blog/antifreeze-poisoning-pets.webp",
     "faqs": [
     {
       "q": "What makes antifreeze so appealing and dangerous to pets?",
