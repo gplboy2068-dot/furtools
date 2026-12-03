@@ -2140,65 +2140,77 @@ export const STATIC_BLOG_POSTS: Record<string, BlogPostData> = {
     "id": "air-purifiers-pet-homes",
     "slug": "air-purifiers-pet-homes",
     "title": "Best Air Purifiers for Pet Homes: True HEPA, Activated Carbon & Ozone Safety Guide",
-    "excerpt": "Clear pet dander, microscopic allergens, and stubborn odors safely. Understand CADR ratings, True HEPA H13 filtration, granular activated carbon adsorption, and the lethal dangers of ozone/ionizers.",
+    "excerpt": "Clear pet dander, microscopic allergens, and stubborn odors safely. Five real purifiers that work in pet homes, how to size one by CADR, and why ozone and ionizers are a hard no around pets — especially birds.",
     "author": "Firoz Khan",
     "author_id": "firoz-khan",
     "published_at": "2026-05-18T00:00:00Z",
-    "read_time": "12 min read",
+    "read_time": "10 min read",
     "category": "Pet Care",
     "tags": [
-      "air purifiers for pets",
-      "pet dander filter",
-      "true HEPA air purifier",
-      "ozone danger pets",
-      "bird safe air purifier",
-      "cat asthma",
-      "pet odor removal"
+    "air purifiers for pets",
+    "pet dander filter",
+    "true HEPA air purifier",
+    "ozone danger pets",
+    "bird safe air purifier",
+    "cat asthma",
+    "pet odor removal"
     ],
     "cover_image": "/images/blog/air-purifiers-pet-homes.webp",
     "faqs": [
-      {
-        "q": "What is pet dander and why does it trigger human and feline asthma?",
-        "a": "Pet dander consists of microscopic flecks of desiccated skin shed by cats, dogs, birds, and small mammals. The true allergens are salivary, sebaceous, and urinary proteins (such as Fel d 1 in cats and Can f 1 in dogs) that adhere to dander particles. Measuring 0.1 to 5 microns, they remain suspended in air for hours and penetrate deep into alveolar lung tissues."
-      },
-      {
-        "q": "What is the difference between True HEPA, HEPA-Type, and HEPA H13?",
-        "a": "True HEPA (High-Efficiency Particulate Air) is an official medical-grade standard capturing at least 99.97% of airborne particles down to 0.3 microns. HEPA H13 captures 99.95% down to 0.1 microns. 'HEPA-Type' or 'HEPA-like' is an unregulated marketing gimmick that lacks certified filtration efficiency and leaks microscopic allergens."
-      },
-      {
-        "q": "Why are ozone generators and electronic ionizers lethal to pet birds?",
-        "a": "Ozone ($O_3$) is a potent respiratory oxidant. Birds possess hyper-efficient cross-current respiratory systems with thin air sac membranes. Even trace ambient ozone concentrations (> 0.05 ppm) cause acute pulmonary hemorrhage, severe emphysema, and rapid asphyxiation in parrots and finches."
-      },
-      {
-        "q": "How does activated carbon remove pet urine, litter box, and wet dog odors?",
-        "a": "Mechanical HEPA filters trap physical particles, but cannot stop gaseous molecules or volatile organic compounds (VOCs). Granular activated carbon features millions of microscopic pores that chemically adsorb and bond odor molecules (ammonia, mercaptans, fatty acids) to carbon surfaces."
-      },
-      {
-        "q": "What does CADR mean and how do you size an air purifier for a pet room?",
-        "a": "CADR (Clean Air Delivery Rate) measures cubic feet per minute (CFM) of filtered air. To achieve veterinary-recommended 4 to 5 Air Changes per Hour (ACH) in a pet room, use the formula: $\\text{Required CADR (Smoke/Dust)} \\ge [\\text{Room Area (sq ft)} \\times \\text{Ceiling Height (ft)} \\times 5] / 60$."
-      },
-      {
-        "q": "Can an air purifier help a cat suffering from Feline Asthma?",
-        "a": "Yes, significantly. Feline allergic bronchitis (asthma) is exacerbated by airborne triggers: dust mites, clay litter bentonite silica dust, and dander. Continuous H13 True HEPA filtration dramatically lowers aerosolized airway stimulants, reducing coughing spasms and steroid dependency."
-      },
-      {
-        "q": "How often should pet owners replace air purifier filters?",
-        "a": "In multi-pet homes, rinse or vacuum the external pre-filter every 2 to 4 weeks to prevent fur clogging. Replace the core True HEPA filter every 6 to 9 months (instead of the standard 12 months) and replace activated carbon beds every 3 to 6 months before odor breakthrough occurs."
-      },
-      {
-        "q": "Do air purifiers pull heavy dog hair from the air?",
-        "a": "Air purifiers capture airborne shedding and floating undercoat fuzz on their outer pre-filters, but they cannot vacuum heavy coarse fur that has already settled onto carpets or furniture. They are designed for aerosolized dander, microscopic allergens, and odor."
-      },
-      {
-        "q": "Is UV-C light in air purifiers safe for pets?",
-        "a": "UV-C light is safe ONLY if completely enclosed within an internal metal/opaque chamber where zero light escapes. UV-C light sanitizes internal filter surfaces, but must never generate secondary ozone as a chemical byproduct."
-      },
-      {
-        "q": "Where is the best physical location to place an air purifier in a pet home?",
-        "a": "Place the unit centrally in the room where pets spend the most time (living room or bedroom), elevated 12 to 18 inches off the floor or with at least 3 feet of open clearance on all sides. Never block the intake grilles behind couches, drapes, or in narrow closets."
-      }
+    {
+      "q": "What is pet dander and why does it trigger human and feline asthma?",
+      "a": "Pet dander consists of microscopic flecks of desiccated skin shed by cats, dogs, birds, and small mammals. The true allergens are salivary, sebaceous, and urinary proteins (such as Fel d 1 in cats and Can f 1 in dogs) that adhere to dander particles. Measuring 0.1 to 5 microns, they remain suspended in air for hours and penetrate deep into alveolar lung tissues."
+    },
+    {
+      "q": "What is the difference between True HEPA, HEPA-Type, and HEPA H13?",
+      "a": "True HEPA (High-Efficiency Particulate Air) is a standard that captures at least 99.97% of airborne particles at 0.3 microns — the most penetrating particle size, and the size filters are tested against. HEPA H13 is a European class of the same idea: it captures 99.95% of particles at that same most-penetrating size (around 0.3 microns). 'HEPA-Type' or 'HEPA-like' is an unregulated marketing label with no certified filtration efficiency, and those filters leak the smallest allergens."
+    },
+    {
+      "q": "Why are ozone generators and electronic ionizers dangerous for pet birds?",
+      "a": "Ozone (O3) is a potent lung irritant. Birds are especially vulnerable because their lungs and air sacs exchange gases far more efficiently than ours, so even low ozone levels can injure them, and higher levels can be fatal. The EPA's 8-hour ozone standard for outdoor air is 0.07 ppm — a purifier should add no ozone at all. Choose CARB-certified zero-ozone units, and in a bird home pick a mechanical-only purifier with no ionizer hardware."
+    },
+    {
+      "q": "Is it safe if the ionizer has an off switch?",
+      "a": "Only if it is genuinely off and the unit is certified zero-ozone (CARB compliant). Some units emit trace ozone even with the ionizer disabled — for bird homes, choose a purely mechanical True HEPA + carbon unit with no ionizer hardware at all."
+    },
+    {
+      "q": "How does activated carbon remove pet urine, litter box, and wet dog odors?",
+      "a": "Mechanical HEPA filters trap physical particles, but cannot stop gaseous molecules or volatile organic compounds (VOCs). Granular activated carbon features millions of microscopic pores that chemically adsorb and bond odor molecules (ammonia, mercaptans, fatty acids) to carbon surfaces."
+    },
+    {
+      "q": "What does CADR mean and how do you size an air purifier for a pet room?",
+      "a": "CADR (Clean Air Delivery Rate) measures cubic feet per minute (CFM) of filtered air. For a pet home, aim for 4 to 5 air changes per hour (ACH). The formula is: Required CADR (CFM) = room area (sq ft) x ceiling height (ft) x 5 / 60. For example, a 300 sq ft living room with 8-foot ceilings needs about 200 CFM."
+    },
+    {
+      "q": "What CADR do I need for a single bedroom with one cat?",
+      "a": "For a 12 x 12 ft bedroom with 8-foot ceilings (1,152 cu ft), 5 air changes per hour needs about 96 CFM — so a unit rated around 100 CFM on its medium setting is plenty. Size up if you have multiple pets or the litter box is in the room."
+    },
+    {
+      "q": "Can an air purifier help a cat suffering from feline asthma?",
+      "a": "Cleaner air can help by lowering the amount of airborne triggers — dust, litter dust, and dander — floating around the house, and some cats cough less when the air is cleaner. But an air purifier is not asthma treatment, and it never replaces your vet's plan. If your cat is coughing or wheezing, see your vet; never change asthma medication because of a purifier."
+    },
+    {
+      "q": "How often should pet owners replace air purifier filters?",
+      "a": "In multi-pet homes, rinse or vacuum the external pre-filter every 2 to 4 weeks to prevent fur clogging. Replace the core True HEPA filter every 6 to 9 months (instead of the standard 12 months) and replace activated carbon beds every 3 to 6 months before odor breakthrough occurs."
+    },
+    {
+      "q": "Do air purifiers pull heavy dog hair from the air?",
+      "a": "Air purifiers capture airborne shedding and floating undercoat fuzz on their outer pre-filters, but they cannot vacuum heavy coarse fur that has already settled onto carpets or furniture. They are designed for aerosolized dander, microscopic allergens, and odor."
+    },
+    {
+      "q": "Is UV-C light in air purifiers safe for pets?",
+      "a": "UV-C light is safe ONLY if completely enclosed within an internal metal/opaque chamber where zero light escapes. UV-C light sanitizes internal filter surfaces, but must never generate secondary ozone as a chemical byproduct."
+    },
+    {
+      "q": "Where is the best physical location to place an air purifier in a pet home?",
+      "a": "Place the unit centrally in the room where pets spend the most time (living room or bedroom), elevated 12 to 18 inches off the floor or with at least 3 feet of open clearance on all sides. Never block the intake grilles behind couches, drapes, or in narrow closets."
+    },
+    {
+      "q": "Do air purifiers replace cleaning?",
+      "a": "No — they're one layer of defense. Regular vacuuming with a HEPA vacuum, washing pet bedding weekly, and grooming still do the heavy lifting against dander and odor."
+    }
     ],
-    "content": "## Executive Summary: The Invisible Indoor Air Crisis in Pet Homes\n\nWhile pets bring boundless joy and companionship, they also introduce a massive burden of **aerosolized bio-particulates, microscopic protein allergens, shed epidermal dander, and volatile organic compounds (VOCs)** into residential living spaces.\n\nIn enclosed modern homes with double-pane windows and minimal air turnover, indoor air can become **2 to 5 times more polluted than outdoor air**. This particulate cloud impacts not only allergic human family members, but also the pets themselves—predisposing dogs and cats to **chronic allergic rhinitis, feline asthma, and avian respiratory collapse**.\n\n---\n\n## 1. Airborne Particulate Physics: Dander vs. Odor Molecules\n\n```\nPARTICULATE SIZE SPECTRUM IN PET HOMES:\n- Heavy Shedding Fur: > 50 microns (Falls to floor within seconds)\n- Visible Household Dust: 10 to 50 microns (Settles on surfaces)\n- True Pet Dander (Epidermal Scales): 2.5 to 10 microns (Floats for 30–60 mins)\n- Feline Allergen Fel d 1: 0.1 to 2.5 microns (Suspended in air currents indefinitely)\n- Ammonia & Pet Odor VOCs: < 0.001 microns (Pure gas molecules)\n```\n\nBecause microscopic allergens float continuously on convection currents, **only a continuous mechanical filtration system can capture them before inhalation**.\n\n---\n\n## 2. The 3-Stage Mechanical Filtration Architecture\n\nNever purchase single-filter units. A veterinary-approved pet air purifier must incorporate a sequential 3-tier defense:\n\n| Filter Tier | Filtration Mechanism | Target Pollutant | Maintenance Cycle |\n| :--- | :--- | :--- | :--- |\n| **Tier 1: Washable Pre-Filter** | Fine woven mesh | Coarse pet hair, large lint clumps | Vacuum or wash every 2 to 4 weeks |\n| **Tier 2: True HEPA H13/H14** | Dense borosilicate fiber web | 99.97% of particles down to 0.3,mum (dander, spores, pollen) | Replace every 6 to 9 months in pet homes |\n| **Tier 3: Granular Activated Carbon** | Microporous carbon bed (1+ lbs) | Ammonia, litter box odors, skunk oil, VOCs | Replace every 3 to 6 months |\n\n---\n\n## 3. The Lethal Threat: Ozone & Electronic Ionizers\n\n```\n🚨 CRITICAL PET SAFETY WARNING: AVOID OZONE & IONIZERS\nMany cheap air purifiers feature 'plasma', 'ionizer', or 'active oxygen' settings that generate Ozone (O₃). \n- Avian Lethality: Birds possess fragile, non-expandable lungs with paper-thin air sac barriers. Breathing trace ozone causes acute pulmonary edema, asphyxiation, and death within hours.\n- Feline Bronchospasm: Cats exposed to ozone suffer severe mucosal airway inflammation mirroring human occupational asthma.\nALWAYS choose 100% mechanical filtration units certified 'Zero Ozone' (CARB compliant).\n```\n\n---\n\n## 4. Engineering Sizing: Sizing by CADR and Air Changes (ACH)\n\nDo not trust manufacturer 'maximum room coverage' marketing claims, which assume a sluggish 1 air exchange per hour. For households with multiple dogs or cats:\n\n$Target ACH = 4 to 5 Air Changes Per Hournn$\\text{Minimum Required CADR (CFM)} = \\frac{\\text{Room Square Footage} \\times \\text{Ceiling Height} \\times 5}{60}$nn*Example*: A15 \\times 20\\text{ ft}$ living room ($300\\text{ sq ft}$) with 8-foot ceilings ($2,400\\text{ cu ft}$) requires a minimum CADR of **$200\\text{ CFM}$** for 5 ACH.\n\nMaintain pristine bird environments with our [Bird Room Safety Guide](/blog/bird-proofing-home), balance indoor humidity with the [Reptile Respiratory Infection Guide](/blog/reptile-ri-guide), and find local exotic veterinary practices via the [Local Vet Finder](/tools/local-vet-finder)."
+    "content": "*Updated: December 2026 — this guide was refreshed with current models you can buy today, corrected facts about HEPA and ozone, and a real shortlist of purifiers for pet homes.*\n\n## Why pet homes need a different purifier\n\nPets fill a home with things a normal purifier was never designed for: clouds of fine dander, floating fur, litter dust, and smells that come back an hour after you clean. A purifier that works fine in a pet-free bedroom can be useless in a house with two shedding dogs and a litter box.\n\nThe good news: you don't need a special \"pet\" model. You need the right size, the right filters, and no ozone. This guide explains all three in plain language, then names five purifiers that actually fit pet homes.\n\n## What you're actually breathing\n\nNot everything in pet-home air is the same size — and size decides what can catch it.\n\n- **Heavy fur and lint (bigger than 50 microns):** falls to the floor within seconds. No purifier catches it mid-air. That's what vacuuming is for.\n- **Household dust (10 to 50 microns):** settles on shelves and furniture.\n- **Pet dander — flakes of skin (2.5 to 10 microns):** floats for 30 to 60 minutes after your pet shakes or scratches.\n- **Allergy proteins — Fel d 1 in cats, Can f 1 in dogs (0.1 to 2.5 microns):** stuck to tiny dander particles, they stay airborne for hours and reach deep into lungs. These proteins are what actually trigger most pet allergies.\n- **Odors and gases — ammonia from urine, litter-box smells, VOCs:** gas molecules, far smaller than any particle. A HEPA filter cannot catch a gas at all.\n\nOne filter can't do this whole job. You need three stages working together.\n\n## The 3 filters that matter\n\n**1. Washable pre-filter — catches fur and lint.** A fine mesh that grabs the big stuff before it clogs the expensive filter behind it. In a pet home, vacuum or rinse it every 2 to 4 weeks. If the pre-filter can't be washed, you'll be buying replacements constantly.\n\n**2. True HEPA — catches dander and allergens.** \"True HEPA\" means the filter captures at least 99.97% of particles at 0.3 microns — the hardest size to trap, so it's the standard everyone is tested against. H13 is a European class of the same idea: it captures 99.95% of particles at that most-penetrating size (around 0.3 microns). Watch out for \"HEPA-type\" or \"HEPA-like\" — those are marketing words with no certified standard behind them, and they leak the smallest allergens.\n\n**3. Activated carbon — catches smells.** Carbon is full of microscopic pores that trap gas molecules: ammonia, litter-box odor, wet-dog smell, VOCs. A thin carbon sheet helps a little; a thick bed of carbon pellets (1 lb or more) helps a lot. Carbon fills up, so in a pet home replace it every 3 to 6 months, before smells start coming back.\n\nWhat about UV-C light? It's fine when the light is fully enclosed inside the unit and the unit makes no ozone. It kills germs on the filter surface, but it does nothing for dander or odor — never pick a purifier just because it has UV-C.\n\n| Filter | What it catches | Pet-home upkeep |\n| :--- | :--- | :--- |\n| Washable pre-filter | Fur, lint, large dust | Rinse or vacuum every 2 to 4 weeks |\n| True HEPA (H13) | Dander, pollen, mold spores, fine dust — 99.97% at 0.3 microns | Replace every 6 to 9 months |\n| Activated carbon | Urine ammonia, litter odor, wet-dog smell, VOCs | Replace every 3 to 6 months |\n\n## Ozone and ionizers: the one hard rule\n\nSome cheap purifiers have \"plasma,\" \"ionizer,\" or \"active oxygen\" modes that release ozone (O3) into the room. Ozone is a strong lung irritant. For pets it's worse: birds have extremely efficient lungs with thin air-sac walls, so even small amounts of ozone can injure them, and cats with sensitive airways can flare up too.\n\nThe safe rule is simple:\n\n- Buy a purifier certified zero-ozone — look for CARB (California Air Resources Board) certification.\n- If a purifier has an ionizer, make sure it can be switched fully off. For a bird home, pick a unit with no ionizer hardware at all.\n- Never run an ozone generator in a home with pets.\n- For scale: the EPA's 8-hour outdoor ozone standard is 0.07 ppm — the level regulators consider the limit for healthy air. A purifier should add zero ozone to your room.\n\n## How big a purifier do you actually need?\n\nCADR — Clean Air Delivery Rate — is the one number that matters. It's measured in CFM (cubic feet per minute) and tells you how much clean air the purifier actually delivers.\n\nIgnore the \"covers up to 1,800 sq ft\" on the box. That number is usually measured at one air change per hour — far too slow for a pet home. For a house with pets, aim for 4 to 5 air changes per hour (ACH): the purifier should filter the room's whole volume 4 to 5 times every hour.\n\n**The formula:**\n\nRequired CADR (CFM) = room area (sq ft) × ceiling height (ft) × 5 ÷ 60\n\n**Worked examples:**\n\n- A 15 × 20 ft living room (300 sq ft) with 8-foot ceilings holds 2,400 cubic feet of air. 300 × 8 × 5 ÷ 60 = **200 CFM**.\n- A 12 × 12 ft bedroom (144 sq ft) with 8-foot ceilings: 144 × 8 × 5 ÷ 60 = **96 CFM** — a unit rated around 100 CFM or more is plenty. Size up if the litter box lives in that room or you have several pets.\n- A big open-plan room of 600 sq ft with 8-foot ceilings: 600 × 8 × 5 ÷ 60 = **400 CFM**.\n\nOne more thing: CADR is measured at the highest fan speed. If you run the purifier on low all day because it's quieter, you're getting far less than the rated CADR. Buy a unit whose CADR is high enough that its medium setting covers your room — then it stays quiet and still does the job.\n\n## The best air purifiers for pet homes (December 2026)\n\nNo prices here — they change constantly. All five are widely sold in the US as of December 2026, and every one is a mechanical True HEPA + carbon unit with no ozone.\n\n**1. Levoit Vital 200S-P — best for pet hair.** The only pick designed around fur from the start: a wide U-shaped inlet that pulls in floating hair without clogging, a washable pre-filter, and a Pet Mode in the app. Smoke CADR 250 CFM; rated for rooms around 390 sq ft at 4 to 5 air changes per hour. No ionizer. Best for homes with heavy shedders.\n\n**2. Winix 5500-2 — best for odor.** A long-running favorite, still sold everywhere. Its thick pellet-carbon filter (Winix calls it AOC) handles litter and wet-dog smells better than the thin carbon sheets in most rivals. True HEPA, washable pre-filter, smoke CADR 232 CFM, rated for rooms up to 360 sq ft. It has PlasmaWave — switch it off, especially around birds. Best for homes where smell is the main complaint.\n\n**3. Coway Airmega AP-1512HH (Mighty) — best all-rounder.** Quiet, simple, and proven: smoke CADR 233 CFM, rated for rooms around 360 sq ft, washable pre-filter, and a 3-year warranty. No app to fuss with. Its ionizer can be turned off. Best for bedrooms and living rooms where you want a set-and-forget unit.\n\n**4. Levoit Core 400S — best value for mid-size rooms.** Smoke CADR 260 CFM, rated for rooms up to about 400 sq ft, with app control and a quiet sleep mode. A strong pick if the Vital 200S-P is more than you need but a small bedroom unit is too small. Best for one-pet apartments and mid-size bedrooms.\n\n**5. Blueair Blue Pure 211i Max — best for large, open rooms.** The big one: smoke CADR 435 CFM, rated for rooms around 675 sq ft, with washable fabric pre-filters and a quiet 23 dB low setting. Its HEPASilent filtration pairs electrostatic and mechanical capture. Best for open-plan living areas and multi-pet households.\n\n| Purifier | Smoke CADR | Room size (4–5 ACH) | Why it fits pet homes |\n| :--- | :--- | :--- | :--- |\n| Levoit Vital 200S-P | 250 CFM | ~390 sq ft | U-shaped fur inlet, washable pre-filter, Pet Mode |\n| Winix 5500-2 | 232 CFM | 360 sq ft | Thick pellet-carbon filter for odor |\n| Coway Airmega AP-1512HH | 233 CFM | ~360 sq ft | Quiet, simple, washable pre-filter |\n| Levoit Core 400S | 260 CFM | ~400 sq ft | Strong CADR for its size, app + sleep mode |\n| Blueair Blue Pure 211i Max | 435 CFM | ~675 sq ft | Biggest capacity, washable fabric pre-filters |\n\n## Where to put it\n\n- Put it in the room where your pets spend the most time — usually the living room or bedroom, not a hallway.\n- Give it space: at least 3 feet of open clearance on all sides, and don't push it against a wall or hide it behind the couch. Blocked intakes are the most common reason a good purifier underperforms.\n- Keep it running. A purifier only cleans the air while it's on. Run it on medium during the day and low at night, rather than blasting it for an hour and switching it off.\n- Close the windows when outdoor air is smoky or pollen is high — otherwise you're filtering the whole neighborhood.\n\n## Maintenance: the part everyone forgets\n\nA purifier in a pet home works harder than one in a pet-free home, so its filters wear out faster:\n\n- Pre-filter: rinse or vacuum every 2 to 4 weeks.\n- HEPA filter: replace every 6 to 9 months (not the usual 12).\n- Carbon filter: replace every 3 to 6 months, or as soon as smells return.\n- Wipe the sensors and vents monthly — dust on the air-quality sensor makes the auto mode useless.\n\nSet a calendar reminder when you install new filters. A clogged filter doesn't just clean less — it makes the fan work harder and noisier.\n\n## A note for bird, reptile, and asthma households\n\n**Birds:** their lungs are far more sensitive than a dog's or cat's. A zero-ozone, mechanical-only purifier is not optional for a bird room — it's the whole point. Keep candles, incense, and essential-oil diffusers out of the room entirely. And if your bird is coughing or breathing hard, call an avian vet right away instead of shopping for a purifier.\n\n**Reptiles:** dust from loose substrate and poor ventilation can irritate reptile lungs. A purifier helps with airborne dust, but it doesn't fix a damp or dirty enclosure — fix the enclosure first.\n\n**Cats with asthma:** cleaner air can mean fewer airborne triggers floating around, which may help some cats cough less. But an air purifier is not asthma treatment. If your cat coughs, wheezes, or breathes with its mouth open, that's a vet visit — don't try to manage it with a purifier alone.\n\n*This guide is general information, not veterinary advice. If your pet has breathing trouble, talk to your vet.*\n\nKeep your bird's room safe with our [Bird Room Safety Guide](/blog/bird-proofing-home), learn how dust and humidity affect reptile breathing in our [Reptile Respiratory Infection Guide](/blog/reptile-ri-guide), and find a vet near you with the [Local Vet Finder](/tools/local-vet-finder)."
   },
   "pet-costume-safety": {
     "id": "pet-costume-safety",
