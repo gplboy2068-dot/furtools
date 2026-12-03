@@ -182,6 +182,10 @@ function BlogAdmin() {
   );
 
   const staticCount = rows.filter((r) => r.isStatic).length;
+  // Total built-in posts in code, regardless of whether they are already in
+  // D1. The Sync button must stay visible even after a full sync (when
+  // staticCount is 0), otherwise updated static posts can never be re-synced.
+  const totalStaticCount = Object.keys(STATIC_BLOG_POSTS).length;
   const dbCount = rows.filter((r) => !r.isStatic).length;
   const publishedCount = rows.filter((r) => r.published).length;
 
@@ -192,7 +196,7 @@ function BlogAdmin() {
         description="Draft, edit, upload feature images, and publish in-depth articles."
         actions={
           <div className="flex flex-wrap items-center gap-2">
-            {staticCount > 0 && (
+            {totalStaticCount > 0 && (
               <Button
                 variant="outline"
                 className="rounded-full gap-2 border-primary/40 hover:bg-primary/5 text-primary"
@@ -200,7 +204,7 @@ function BlogAdmin() {
                 disabled={syncing}
               >
                 <RefreshCw className={`size-4 ${syncing ? "animate-spin" : ""}`} />
-                {syncing ? "Syncing..." : `Sync ${staticCount} Built-in Posts to DB`}
+                {syncing ? "Syncing..." : `Sync ${totalStaticCount} Built-in Posts to DB`}
               </Button>
             )}
             <Button
