@@ -947,6 +947,19 @@ export default {
         await uploadToR2(key, buffer, {
           httpMetadata: { contentType: file.type },
         });
+        // Record the upload in the media library (admin → Media reads the
+        // `media` table). Uploads before this change were never recorded,
+        // which is why Media always showed "No records yet".
+        try {
+          const { getD1 } = await import("./lib/cloudflare-context");
+          const mdb = getD1();
+          if (mdb) {
+            await mdb.prepare("CREATE TABLE IF NOT EXISTS media (id TEXT PRIMARY KEY, filename TEXT NOT NULL, storage_path TEXT NOT NULL, url TEXT NOT NULL, mime_type TEXT NOT NULL, size_bytes INTEGER, width INTEGER, height INTEGER, alt_text TEXT, tags TEXT, uploaded_by TEXT, created_at TEXT DEFAULT (datetime('now')))").run();
+            await mdb.prepare("INSERT INTO media (id, filename, storage_path, url, mime_type, size_bytes) VALUES (?, ?, ?, ?, ?, ?)").bind(crypto.randomUUID(), file.name, key, `/api/assets/${key}`, file.type || "application/octet-stream", buffer.byteLength).run();
+          }
+        } catch {
+          /* media indexing must never break uploads */
+        }
         return new Response(
           JSON.stringify({
             success: true,

@@ -36,16 +36,23 @@ interface Stats {
 
 function Dashboard() {
   const [stats, setStats] = useState<Stats | null>(null);
+  const [statsError, setStatsError] = useState<string | null>(null);
+  const [pageviews7d, setPageviews7d] = useState<number | null>(null);
   const [recentPosts, setRecentPosts] = useState<{ id: string; title: string; updated_at: string; published: boolean }[]>([]);
   const [recentSubs, setRecentSubs] = useState<{ email: string; subscribed_at: string }[]>([]);
 
   useEffect(() => {
     async function load() {
-      try {
-        const [{ stats: s, recentPosts: rp, recentSubs: rs }, analyticsRes] = await Promise.all([
-          getAdminStats(),
-          fetchAnalyticsData(7),
-        ]);
+      // Load stats and analytics independently: one failing call must not
+      // blank the other, and a stats failure must say so instead of
+      // silently showing dashes (seen 3 Dec 2026, when the session had no
+      // D1 token and every card showed "—" with no explanation).
+      const [statsRes, analyticsRes] = await Promise.allSettled([
+        getAdminStats(),
+        fetchAnalyticsData(7),
+      ]);
+      if (statsRes.status === "fulfilled") {
+        const { stats: s, recentPosts: rp, recentSubs: rs } = statsRes.value;
         setStats({
           posts: s.posts ?? 0,
           publishedPosts: s.publishedPosts ?? 0,
@@ -53,13 +60,18 @@ function Dashboard() {
           foods: s.foods ?? 0,
           subscribers: s.subscribers ?? 0,
           affiliateClicks: s.affiliateClicks ?? 0,
-          pageviews7d: analyticsRes.totalViews || 0,
+          pageviews7d: 0,
           users: s.users ?? 0,
         });
         setRecentPosts(rp ?? []);
         setRecentSubs(rs ?? []);
-      } catch {
-        /* dashboard stays in loading/empty state if the API is unavailable */
+      } else {
+        setStatsError(
+          statsRes.reason instanceof Error ? statsRes.reason.message : "Could not load stats",
+        );
+      }
+      if (analyticsRes.status === "fulfilled") {
+        setPageviews7d(analyticsRes.value.totalViews || 0);
       }
     }
     load();
@@ -72,7 +84,7 @@ function Dashboard() {
     { label: "Foods", value: stats?.foods ?? "—", icon: Apple },
     { label: "Subscribers", value: stats?.subscribers ?? "—", icon: Mail },
     { label: "Affiliate clicks", value: stats?.affiliateClicks ?? "—", icon: DollarSign },
-    { label: "Pageviews (7d)", value: stats?.pageviews7d ?? "—", icon: BarChart3 },
+    { label: "Pageviews (7d)", value: pageviews7d ?? "—", icon: BarChart3 },
     { label: "Registered users", value: stats?.users ?? "—", icon: Users },
   ];
 
@@ -82,6 +94,13 @@ function Dashboard() {
         title="Dashboard"
         description="An overview of FurTools content, growth, and activity."
       />
+
+      {statsError ? (
+        <div className="mb-4 rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm">
+          Could not load dashboard stats ({statsError}). Sign out and sign in again, then refresh — the stats
+          need a valid admin session.
+        </div>
+      ) : null}
 
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         {cards.map((c) => {

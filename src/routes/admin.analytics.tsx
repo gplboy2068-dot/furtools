@@ -124,6 +124,10 @@ function AnalyticsAdmin() {
           <p className="mt-1 text-sm text-muted-foreground">
             Real-time pageviews, visitor sessions, top tools, and traffic sources across FurTools.
           </p>
+          <p className="mt-1 text-xs text-muted-foreground">
+            In-house events are recorded first-party via /api/events (JavaScript pageviews only). Google Analytics
+            (G-VEPJXBRF9V) is also installed site-wide — use it for full traffic, including visits without JavaScript.
+          </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
