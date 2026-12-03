@@ -38,12 +38,19 @@ function DbOnlyFixesAdmin() {
   const [status, setStatus] = useState<FixStatus[]>([]);
   const [loading, setLoading] = useState(true);
   const [applying, setApplying] = useState<string | null>(null);
+  // If the status fetch fails, the Apply buttons must stay usable — POST
+  // creates the missing column itself and reports its own result. Never
+  // gate the buttons on a status we could not load (2026-12-03 bug: a
+  // "no such column: faqs" GET failure disabled all 12 buttons).
+  const [statusError, setStatusError] = useState<string | null>(null);
 
   async function load() {
     setLoading(true);
     try {
       setStatus(await getDbOnlyFixStatus());
+      setStatusError(null);
     } catch (err) {
+      setStatusError(err instanceof Error ? err.message : "Could not load fix status");
       toast.error(err instanceof Error ? err.message : "Could not load fix status");
     } finally {
       setLoading(false);
@@ -97,6 +104,16 @@ function DbOnlyFixesAdmin() {
           {appliedCount} of {DB_ONLY_BLOG_FIXES.length} fixes applied
         </p>
       </div>
+
+      {statusError && !loading && (
+        <div className="rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm">
+          <p className="font-semibold text-foreground">Status check failed — Apply buttons still work</p>
+          <p className="mt-1 text-muted-foreground">
+            {statusError}. Applying a fix creates the missing column itself and reports its own
+            result, so you can click &ldquo;Apply fix&rdquo; below and see what happens per post.
+          </p>
+        </div>
+      )}
 
       <div className="overflow-hidden rounded-2xl border border-border bg-background shadow-xs">
         {loading ? (
@@ -167,7 +184,11 @@ function DbOnlyFixesAdmin() {
                         <Button
                           size="sm"
                           className="rounded-full gap-1.5"
-                          disabled={!st?.inDb || st.applied || isApplying}
+                          // Only disable when the status positively says the
+                          // post is missing or already fixed. When status is
+                          // unavailable (st undefined) the button stays
+                          // enabled — POST surfaces its own result.
+                          disabled={(st ? (!st.inDb || st.applied) : false) || isApplying}
                           onClick={() => apply(fix.slug)}
                         >
                           {isApplying ? (

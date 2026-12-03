@@ -554,7 +554,18 @@ export default {
           // Auth (401/403) is enforced by the admin block above this handler.
           const { DB_ONLY_BLOG_FIXES } = await import("./data/db-only-fixes");
           const DISCLAIMER_MARKER = "This article is for informational purposes only";
+          // The faqs column postdates the original blog_posts table and
+          // migration 0012's ALTER never runs by itself (migrations here
+          // are lazy CREATE TABLE IF NOT EXISTS) — create it on first use
+          // (best-effort; no-op when it already exists). BOTH handlers
+          // call this BEFORE any SELECT on the column: the old GET ran its
+          // SELECT first, so the status check failed with "no such column:
+          // faqs" and the admin UI gated every Apply button on it.
+          const ensureFaqsColumn = async () => {
+            try { await db.prepare("ALTER TABLE blog_posts ADD COLUMN faqs TEXT").run(); } catch { /* column already exists */ }
+          };
           if (request.method === "GET") {
+            await ensureFaqsColumn();
             const { results } = await db.prepare("SELECT slug, title, content, faqs FROM blog_posts").all();
             const bySlug = new Map<string, any>((results || []).map((r: any) => [r.slug, r]));
             const fixes = DB_ONLY_BLOG_FIXES.map((fix: any) => {
@@ -587,6 +598,7 @@ export default {
             return jsonRes({ fixes });
           }
           if (request.method === "POST") {
+            await ensureFaqsColumn();
             const body = (await request.json().catch(() => ({}))) as any;
             const slug = String(body.slug || "");
             const fix = (DB_ONLY_BLOG_FIXES as any[]).find((f: any) => f.slug === slug);
@@ -597,9 +609,7 @@ export default {
                 return jsonRes({ error: "Invalid FAQ entry in fix data" }, 500);
               }
             }
-            // The faqs column postdates the original blog_posts table — add it
-            // on first use (best-effort; no-op when it already exists).
-            try { await db.prepare("ALTER TABLE blog_posts ADD COLUMN faqs TEXT").run(); } catch { /* column already exists */ }
+            // The column is now ensured at the top of this handler.
             const row = (await db.prepare("SELECT id, slug, title, content, faqs FROM blog_posts WHERE slug = ? LIMIT 1").bind(slug).first()) as any;
             if (!row) return jsonRes({ error: "Post not found in database" }, 404);
             let content = String(row.content || "");
