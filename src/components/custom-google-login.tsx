@@ -4,7 +4,7 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import {
   decodeGoogleJwt,
-  saveCustomSession,
+  saveCustomSessionAndExchange,
   GoogleUserProfile,
   DEFAULT_GOOGLE_CLIENT_ID,
   getGoogleOAuthUrl,
@@ -106,8 +106,14 @@ export function CustomGoogleLogin({
         return;
       }
 
-      // Save custom session
-      saveCustomSession(userProfile, credentialToken);
+      // Save the local session AND await the Google -> D1 exchange before
+      // navigating — the old full-page reload here aborted the in-flight
+      // exchange, leaving a local-only session with no admin access.
+      const d1 = await saveCustomSessionAndExchange(userProfile, credentialToken);
+      if (!d1.ok) {
+        toast.error('Google sign-in worked but the site session could not be created — please try again or use email sign-in.');
+        return;
+      }
       toast.success(`Welcome back, ${userProfile.name}!`);
 
       if (onSuccess) {

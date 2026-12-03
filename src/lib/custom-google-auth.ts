@@ -6,6 +6,8 @@ export interface GoogleUserProfile {
   givenName?: string;
   familyName?: string;
   emailVerified?: boolean;
+  /** Epoch-ms expiry of the Google ID token (from its `exp` claim), when present. */
+  expiresAt?: number;
 }
 
 export interface CustomAuthSession {
@@ -59,7 +61,7 @@ export function decodeGoogleJwt(token: string): GoogleUserProfile | null {
     );
     const payload = JSON.parse(jsonPayload);
 
-    return {
+    const profile: GoogleUserProfile = {
       googleId: payload.sub,
       email: payload.email,
       name: payload.name || payload.email,
@@ -68,6 +70,8 @@ export function decodeGoogleJwt(token: string): GoogleUserProfile | null {
       familyName: payload.family_name,
       emailVerified: payload.email_verified,
     };
+    if (typeof payload.exp === 'number') profile.expiresAt = payload.exp * 1000;
+    return profile;
   } catch (err) {
     console.error('Failed to decode Google JWT token:', err);
     return null;
@@ -91,13 +95,23 @@ export async function syncGoogleUserToDatabase(user: GoogleUserProfile): Promise
   // credential is exchanged for a D1 session in exchangeD1GoogleSession().
 }
 
+export interface D1ExchangeResult {
+  ok: boolean;
+  /** Human-readable reason when ok is false. Never contains a token. */
+  error?: string;
+}
+
 /**
  * Exchange a Google credential/access token for a server-issued D1 session.
  * Stores the D1 token in the saved session so admin/roles can be verified
- * server-side. Fire-and-forget from saveCustomSession.
+ * server-side. Returns a real result — sign-in completion paths MUST await
+ * this and surface failures instead of navigating away with a local-only
+ * session. The accessToken path (userinfo) works as before.
  */
-export async function exchangeD1GoogleSession(googleCredentialOrAccessToken: string): Promise<void> {
-  if (typeof window === "undefined" || !googleCredentialOrAccessToken) return;
+export async function exchangeD1GoogleSession(googleCredentialOrAccessToken: string): Promise<D1ExchangeResult> {
+  if (typeof window === "undefined" || !googleCredentialOrAccessToken) {
+    return { ok: false, error: "No Google token to exchange." };
+  }
   try {
     const isJwt = googleCredentialOrAccessToken.split(".").length === 3;
     const res = await fetch("/api/auth/d1/google", {
@@ -105,9 +119,16 @@ export async function exchangeD1GoogleSession(googleCredentialOrAccessToken: str
       headers: { "content-type": "application/json" },
       body: JSON.stringify(isJwt ? { credential: googleCredentialOrAccessToken } : { accessToken: googleCredentialOrAccessToken }),
     });
-    if (!res.ok) return;
-    const data = await res.json();
-    if (!data?.token) return;
+    if (!res.ok) {
+      let error = `Site session could not be created (server returned ${res.status}).`;
+      try {
+        const data = await res.json();
+        if (data?.error) error = String(data.error);
+      } catch { /* keep the status-based message */ }
+      return { ok: false, error };
+    }
+    const data = await res.json().catch(() => null);
+    if (!data?.token) return { ok: false, error: "Site session could not be created." };
     const stored = localStorage.getItem(SESSION_KEY);
     if (stored) {
       const session: CustomAuthSession = JSON.parse(stored);
@@ -117,11 +138,36 @@ export async function exchangeD1GoogleSession(googleCredentialOrAccessToken: str
     }
     document.cookie = `${D1_COOKIE}=${data.token}; path=/; max-age=${30 * 24 * 60 * 60}; SameSite=Lax`;
     notifyAuthChanged();
-  } catch { /* ignore — local Google session still works for identity */ }
+    return { ok: true };
+  } catch {
+    return { ok: false, error: "Network error while creating the site session." };
+  }
+}
+
+/**
+ * True when a Google ID token (JWT) is expired or cannot be decoded.
+ * Access tokens are not JWTs and have no expiry to check here, so they
+ * always return false. The token value is never logged or stored.
+ * An expired ID token can never create a D1 session — callers should skip
+ * the exchange and ask for a fresh sign-in instead of retrying it.
+ */
+export function isGoogleIdTokenExpired(token: string): boolean {
+  if (!token || token.split(".").length !== 3) return false;
+  const profile = decodeGoogleJwt(token);
+  if (!profile) return true;
+  if (typeof profile.expiresAt !== "number") return false;
+  return Date.now() >= profile.expiresAt;
 }
 
 /**
  * Custom Session Storage Management
+ */
+/**
+ * Store the local Google session (7-day localStorage session). This does
+ * NOT create the server D1 session — sign-in completion paths must call
+ * saveCustomSessionAndExchange() and await the exchange before navigating,
+ * so a failed exchange is surfaced instead of silently landing the user on
+ * /dashboard with a local-only session (no admin access).
  */
 export function saveCustomSession(user: GoogleUserProfile, token: string): CustomAuthSession {
   const session: CustomAuthSession = {
@@ -140,11 +186,19 @@ export function saveCustomSession(user: GoogleUserProfile, token: string): Custo
     }
   }
 
-  // Exchange the Google token for a D1 session (profiles/roles live in D1 now)
-  exchangeD1GoogleSession(token);
   notifyAuthChanged();
 
   return session;
+}
+
+/**
+ * Save the local session, then await the Google -> D1 exchange.
+ * Returns the exchange result so the caller can navigate only after it
+ * settles and show a clear error when the site session could not be created.
+ */
+export async function saveCustomSessionAndExchange(user: GoogleUserProfile, token: string): Promise<D1ExchangeResult> {
+  saveCustomSession(user, token);
+  return exchangeD1GoogleSession(token);
 }
 
 export function getCustomSession(): CustomAuthSession | null {
@@ -279,8 +333,13 @@ export async function getActiveUser(): Promise<ActiveUser | null> {
   }
   // Self-heal: if the Google -> D1 exchange never landed (e.g. it was
   // interrupted by navigation), retry it so the account registers in D1.
+  // Skip the retry when the stored Google ID token is expired — an expired
+  // token can never create a D1 session and only spams auth_attempts.
+  // A fresh sign-in is the only remedy for an expired token.
   if (!session.d1Token && session.token) {
-    exchangeD1GoogleSession(session.token);
+    if (!isGoogleIdTokenExpired(session.token)) {
+      void exchangeD1GoogleSession(session.token);
+    }
   }
   const userUuid = session.userId || googleIdToUuid(session.user.googleId || session.user.email);
   return {
@@ -318,8 +377,15 @@ export function getGoogleOAuthUrl(clientId: string, redirectUri: string): string
   return `${rootUrl}?${qs.toString()}`;
 }
 
-export async function handleGoogleRedirectResult(): Promise<boolean> {
-  if (typeof window === 'undefined') return false;
+export interface GoogleRedirectResult {
+  /** True when the URL carried a Google redirect result (id_token or access_token). */
+  handled: boolean;
+  /** True when the Google -> D1 exchange created a server session. */
+  d1Ok: boolean;
+}
+
+export async function handleGoogleRedirectResult(): Promise<GoogleRedirectResult> {
+  if (typeof window === 'undefined') return { handled: false, d1Ok: false };
   try {
     const hash = window.location.hash.substring(1);
     const search = window.location.search.substring(1);
@@ -330,11 +396,13 @@ export async function handleGoogleRedirectResult(): Promise<boolean> {
     if (idToken) {
       const profile = decodeGoogleJwt(idToken);
       if (profile) {
-        saveCustomSession(profile, idToken);
+        // Await the D1 exchange before reporting success — the caller only
+        // navigates when the site session actually exists.
+        const d1 = await saveCustomSessionAndExchange(profile, idToken);
         try {
           window.history.replaceState({}, document.title, window.location.pathname);
         } catch { /* ignore */ }
-        return true;
+        return { handled: true, d1Ok: d1.ok };
       }
     }
 
@@ -354,11 +422,11 @@ export async function handleGoogleRedirectResult(): Promise<boolean> {
             familyName: info.family_name,
             emailVerified: info.email_verified,
           };
-          saveCustomSession(profile, accessToken);
+          const d1 = await saveCustomSessionAndExchange(profile, accessToken);
           try {
             window.history.replaceState({}, document.title, window.location.pathname);
           } catch { /* ignore */ }
-          return true;
+          return { handled: true, d1Ok: d1.ok };
         }
       } catch (err) {
         console.error('Failed to fetch Google userinfo:', err);
@@ -367,7 +435,7 @@ export async function handleGoogleRedirectResult(): Promise<boolean> {
   } catch (e) {
     console.error('Failed to parse Google redirect params:', e);
   }
-  return false;
+  return { handled: false, d1Ok: false };
 }
 
 

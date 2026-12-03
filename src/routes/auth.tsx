@@ -26,10 +26,18 @@ function AuthPage() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    // Check if returning from Google OAuth redirect with hash/query parameters
-    handleGoogleRedirectResult().then((isSuccess) => {
-      if (isSuccess) {
-        navigate({ to: "/dashboard" });
+    // Check if returning from Google OAuth redirect with hash/query parameters.
+    // Only navigate to /dashboard once the D1 exchange has settled AND
+    // created a server session. If the exchange failed, stay on this page
+    // and show the error — do not silently land the user on /dashboard with
+    // a local-only session (no admin access).
+    handleGoogleRedirectResult().then((result) => {
+      if (result.handled) {
+        if (result.d1Ok) {
+          navigate({ to: "/dashboard" });
+        } else {
+          toast.error("Google sign-in worked but the site session could not be created — please try again or use email sign-in.");
+        }
         return;
       }
 

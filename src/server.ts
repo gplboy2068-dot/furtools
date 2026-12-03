@@ -289,7 +289,21 @@ export default {
           let profile: { sub: string; email: string; name: string; picture: string } | null = null;
           if (body.credential) {
             const verifyRes = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=<redacted>}`);
-            if (!verifyRes.ok) { await logAttempt("d1-google", false, `credential tokeninfo status ${verifyRes.status}`); return jsonRes({ error: "Invalid Google token" }, 401); }
+            if (!verifyRes.ok) {
+              // Log Google's own error_description (expired / invalid / wrong
+              // audience) so the next failure is diagnosable — the bare
+              // status cannot tell an expired token from a bad one. Session
+              // creation still requires a passing tokeninfo check; nothing
+              // here accepts an unverified token.
+              let detail = `credential tokeninfo status ${verifyRes.status}`;
+              try {
+                const errBody: any = await verifyRes.json();
+                if (errBody?.error_description) detail += ` ${errBody.error_description}`;
+                else if (errBody?.error) detail += ` error=${errBody.error}`;
+              } catch { /* tokeninfo body not JSON — status alone will do */ }
+              await logAttempt("d1-google", false, detail);
+              return jsonRes({ error: "Invalid Google token" }, 401);
+            }
             const info: any = await verifyRes.json();
             const allowedAud = ["426028123282-fo5a37hr1r05pia9oh99tu38iuefiqlk.apps.googleusercontent.com", (cfEnv as any)?.VITE_GOOGLE_CLIENT_ID || process.env.VITE_GOOGLE_CLIENT_ID || ""];
             if (!allowedAud.includes(info.aud)) { await logAttempt("d1-google", false, `aud mismatch aud=${info.aud} email=${info.email || "?"}`); return jsonRes({ error: "Google token audience mismatch" }, 401); }
