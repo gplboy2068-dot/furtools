@@ -12,6 +12,14 @@ export function SiteFooter() {
   const exploreLinks = [
     { to: "/", key: "footer.home" },
     { to: "/categories", key: "footer.allCategories" },
+    // GSC interlinking (2026-12-04, worker C4): /tools is the hub for all 238
+    // tools but was linked from NOWHERE in the header or footer (only the
+    // sitemap listed it), so crawlers had no chrome path to it. One footer
+    // link only; the header is untouched. Label is hardcoded because no
+    // `footer.allTools` key exists in any of the 21 locale files and adding
+    // keys is outside this change — the footer already hardcodes English
+    // strings ("Follow us", "Featured on"), so this matches existing practice.
+    { to: "/tools", label: "All Tools" },
     { to: "/breeds", key: "footer.breedDatabase" },
     { to: "/foods", key: "footer.foodSafetyGuide" },
     { to: "/ai", key: "footer.aiAssistants" },
@@ -76,7 +84,9 @@ export function SiteFooter() {
           <ul className="mt-4 space-y-2 text-sm">
             {exploreLinks.map((l) => (
               <li key={l.to}>
-                <Link to={l.to} className="hover:text-primary">{t(l.key)}</Link>
+                <Link to={l.to} className="hover:text-primary">
+                  {"key" in l ? t(l.key) : l.label}
+                </Link>
               </li>
             ))}
           </ul>

@@ -293,9 +293,9 @@ Feline stress manifests through scratching furniture, inappropriate urination, o
       { q: "Is it safe to harness-train an indoor cat for outdoor walks?", a: "Yes, when done gradually indoors over several weeks using an ergonomic H-style or vest harness. Ensure your cat is microchipped, vaccinated, and protected against fleas and ticks before venturing outside." },
     ],
     relatedTools: [
-      { title: "Cat Litter Calculator", slug: "cat-litter-calculator", description: "Calculate monthly litter requirements and optimal box depth." },
-      { title: "Cat Calorie Calculator", slug: "cat-calorie-calculator", description: "Maintain ideal body condition score and training treat limits." },
-      { title: "Cat Water Intake Calculator", slug: "cat-food-calculator", description: "Optimize urinary tract health through proper hydration." },
+      { title: "Cat Litter Box Count Calculator", slug: "cat-litter-box-count-calculator", description: "Apply the N + 1 rule and find how many litter boxes your cats need." },
+      { title: "Cat Scratching Post Selector", slug: "cat-scratching-post-selector", description: "Find the right sisal post to redirect scratching away from your sofa." },
+      { title: "Cat Play Time Calculator", slug: "cat-play-time-calculator", description: "Plan daily play sessions that burn energy and reinforce training." },
     ],
     icon: Cat,
     accent: "secondary",
