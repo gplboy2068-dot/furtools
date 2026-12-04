@@ -1,4 +1,4 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useSuspenseQuery, queryOptions } from "@tanstack/react-query";
 import { Suspense } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -7,8 +7,11 @@ import { FormattedMarkdown } from "@/components/ui/formatted-markdown";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { articleSchema, breadcrumbSchema, faqSchema } from "@/lib/schema";
 import { STATIC_BLOG_POSTS } from "@/data/blog-posts";
+import { TOOLS_SUMMARY } from "@/data/tools-summary";
+import { RELATED_OVERRIDES } from "@/data/related-overrides";
+import { getRelatedGuides, getRelatedTools } from "@/lib/related-links";
 import { getDbBlogPostBySlug } from "@/lib/d1";
-import { HelpCircle } from "lucide-react";
+import { BookOpen, HelpCircle, Wrench } from "lucide-react";
 import { toAbsoluteUrl } from "@/lib/seo";
 
 interface Post {
@@ -184,6 +187,13 @@ function BlogPostPage() {
 function PostBody() {
   const { slug } = Route.useParams();
   const { data: post } = useSuspenseQuery(postQuery(slug));
+  // Related sections are computed synchronously from static data + the
+  // loaded post's own slug/category/tags, so they render server-side for
+  // both static posts and DB-only posts (whose category/tags come from D1).
+  const postInput = { slug: post.slug, title: post.title, category: post.category, tags: post.tags };
+  const overrides = RELATED_OVERRIDES[post.slug];
+  const relatedGuides = getRelatedGuides(postInput, Object.values(STATIC_BLOG_POSTS), overrides);
+  const relatedTools = getRelatedTools(postInput, TOOLS_SUMMARY, overrides);
   return (
     <BlogPostLayout
       meta={{
@@ -219,6 +229,56 @@ function PostBody() {
               </AccordionItem>
             ))}
           </Accordion>
+        </section>
+      )}
+
+      {relatedGuides.length > 0 && (
+        <section className="mt-12 pt-8 border-t border-border/80">
+          <div className="flex items-center gap-2 mb-6">
+            <BookOpen className="size-6 text-primary" />
+            <h2 className="font-display text-2xl font-bold tracking-tight text-foreground m-0">
+              Related guides
+            </h2>
+          </div>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+            {relatedGuides.map((guide) => (
+              <li key={guide.slug}>
+                <Link
+                  to="/blog/$slug"
+                  params={{ slug: guide.slug }}
+                  className="flex h-full gap-3 rounded-xl border border-border/60 bg-card p-4 transition hover:border-primary/60 hover:shadow-sm"
+                >
+                  <BookOpen className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
+                  <span className="text-sm font-medium">{guide.title}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {relatedTools.length > 0 && (
+        <section className="mt-12 pt-8 border-t border-border/80">
+          <div className="flex items-center gap-2 mb-6">
+            <Wrench className="size-6 text-primary" />
+            <h2 className="font-display text-2xl font-bold tracking-tight text-foreground m-0">
+              Related tools
+            </h2>
+          </div>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+            {relatedTools.map((tool) => (
+              <li key={tool.slug}>
+                <Link
+                  to="/tools/$slug"
+                  params={{ slug: tool.slug }}
+                  className="flex h-full gap-3 rounded-xl border border-border/60 bg-card p-4 transition hover:border-primary/60 hover:shadow-sm"
+                >
+                  <Wrench className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
+                  <span className="text-sm font-medium">{tool.title}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
     </BlogPostLayout>
