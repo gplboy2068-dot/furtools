@@ -40,7 +40,7 @@ Chickens instinctively roost at the highest point in the coop at dusk to avoid g
 - **1/2-Inch Hardware Cloth Mandate**: Enclose all runs, windows, and soffit vents in **19-gauge hot-dipped galvanized 1/2-inch hardware cloth** screwed into framing with washers.
 - **The Anti-Digging Predator Apron**: Raccoons and foxes dig underneath run walls. Extend hardware cloth **12 inches down and 12 to 18 inches outward horizontally underground**, buried beneath grass sod.
 
-Plan your flock's nutrition with our [Chicken Daily Feed Calculator](/tools/chicken-feed-calculator), calculate laying capacity using [Egg Production Estimator](/tools/egg-production-estimator), determine nest boxes with [Chicken Nesting Box Count Calculator](/tools/chicken-nesting-box-count), and consult poultry biosecurity at [USDA APHIS](https://www.aphis.usda.gov).`,
+Plan your flock's nutrition with our [Chicken Daily Feed Calculator](/tools/chicken-feed-calculator), calculate laying capacity using [Egg Production Estimator](/tools/chicken-egg-production-tracker), determine nest boxes with [Chicken Nesting Box Count Calculator](/tools/chicken-nesting-box-count), and consult poultry biosecurity at [USDA APHIS](https://www.aphis.usda.gov).`,
     faqs: [
       {
         q: "How many square feet of coop space does a chicken need?",
@@ -201,7 +201,7 @@ The #1 dietary emergency in male goats (especially castrated wethers and pet goa
 
 **Goats have a mandatory high biological requirement for Copper (10–80 ppm in diet)**. Never feed sheep mineral to goats! Copper deficiency in goats causes "fishtail" split tail hair, faded coat color, anemia, and poor immunity. Always provide a free-choice, loose goat mineral containing chelated copper.
 
-Calculate water requirements with our [Goat Water Intake Calculator](/tools/goat-water-intake-calculator), track herd trimming via [Goat Hoof Trim Reminder](/tools/goat-hoof-trim-reminder), manage sheep flocks with [Sheep Feed Calculator](/tools/sheep-feed-calculator), and review ruminant veterinary medicine at the [American Association of Small Ruminant Practitioners (AASRP)](https://aasrp.org).`,
+Calculate water requirements with our [Goat Water Intake Calculator](/tools/goat-water-calculator), track herd trimming via [Goat Hoof Trim Reminder](/tools/goat-hoof-trim-reminder), manage sheep flocks with [Sheep Feed Calculator](/tools/sheep-feed-calculator), and review ruminant veterinary medicine at the [American Association of Small Ruminant Practitioners (AASRP)](https://aasrp.org).`,
     faqs: [
       {
         q: "How much hay does an adult goat eat per day?",
@@ -277,7 +277,7 @@ Waterfowl Pond Capacity Standards:
    - Standard mechanical pool or aquarium filters clog within hours from duck feathers, sludge, and fibrous droppings.
    - Install an **external settling chamber (vortex swirl filter)** to trap heavy solids, followed by a **gravel bog wetland filter** planted with heavy-feeding plants (cattails, irises, water hyacinths) that naturally consume nitrates.
 
-Calculate flock nutrition with our [Duck Daily Feed Calculator](/tools/duck-feed-calculator), manage chicken coops using [Chicken Coop Size Calculator](/tools/chicken-coop-size-calculator), explore egg yields via [Egg Production Estimator](/tools/egg-production-estimator), and review waterfowl husbandry at [Cornell Avian Health](https://www.vet.cornell.edu).`,
+Calculate flock nutrition with our [Duck Daily Feed Calculator](/tools/duck-feed-calculator), manage chicken coops using [Chicken Coop Size Calculator](/tools/chicken-coop-size-calculator), explore egg yields via [Egg Production Estimator](/tools/chicken-egg-production-tracker), and review waterfowl husbandry at [Cornell Avian Health](https://www.vet.cornell.edu).`,
     faqs: [
       {
         q: "How deep does a backyard duck pond need to be?",
@@ -353,7 +353,7 @@ Unlike mammals, chickens have no teeth. Food passes whole into the muscular **gi
 
 Backyard chicken keepers frequently overfeed scratch grains, cracked corn, mealworms, and kitchen scraps. Corn is high in starch and low in protein (only 7–8% CP). **Treats must never exceed 10% of total daily intake**. Excessive scratch dilutes essential protein and triggers fatal **Fatty Liver Hemorrhagic Syndrome (FLHS)**.
 
-Calculate coop space with the [Chicken Coop Size Calculator](/tools/chicken-coop-size-calculator), track egg capacity using [Egg Production Estimator](/tools/egg-production-estimator), check nesting boxes via [Chicken Nesting Box Count Calculator](/tools/chicken-nesting-box-count), and review poultry nutritional science at [USDA NIFA](https://www.nifa.usda.gov).`,
+Calculate coop space with the [Chicken Coop Size Calculator](/tools/chicken-coop-size-calculator), track egg capacity using [Egg Production Estimator](/tools/chicken-egg-production-tracker), check nesting boxes via [Chicken Nesting Box Count Calculator](/tools/chicken-nesting-box-count), and review poultry nutritional science at [USDA NIFA](https://www.nifa.usda.gov).`,
     faqs: [
       {
         q: "How much feed does an adult laying hen eat per day?",
@@ -580,7 +580,7 @@ Ducks possess flat bills with sensitive serrated edges (**lamellae**) designed f
 - Always feed in **extruded pellet form**.
 - **The Golden Feeding Rule**: **Ducks must ALWAYS have deep water bowls (at least 3 to 5 inches deep) placed immediately next to their feed dish**. Ducks take a mouthful of dry pellets, immediately dunk their bills into the water, and swish vigorously to moisten the feed and flush their nostrils (*nares*). Denying water while feeding causes immediate choke.
 
-Calculate swimming pond volume with our [Duck Pond Size Calculator](/tools/duck-pond-size-calculator), size chicken coops using [Chicken Coop Size Calculator](/tools/chicken-coop-size-calculator), track egg capacity with [Egg Production Estimator](/tools/egg-production-estimator), and review avian nutrition at [Cornell Duck Research](https://www.vet.cornell.edu).`,
+Calculate swimming pond volume with our [Duck Pond Size Calculator](/tools/duck-pond-size-calculator), size chicken coops using [Chicken Coop Size Calculator](/tools/chicken-coop-size-calculator), track egg capacity with [Egg Production Estimator](/tools/chicken-egg-production-tracker), and review avian nutrition at [Cornell Duck Research](https://www.vet.cornell.edu).`,
     faqs: [
       {
         q: "Why do ducklings need extra Niacin (Vitamin B3) compared to chicks?",
@@ -665,7 +665,7 @@ The #1 operational error in DIY backyard chicken coop design is mounting nesting
 
 When young pullets reach 18 to 20 weeks of age (Point of Lay), place **1 ceramic fake egg, wooden dummy egg, or white golf ball** inside each nesting box. Seeing a "safe egg" in the dark box activates the hen's maternal nesting instinct, training her to lay inside the box rather than on dirty coop floors.
 
-Calculate coop dimensions with our [Chicken Coop Size Calculator](/tools/chicken-coop-size-calculator), project flock yields using [Egg Production Estimator](/tools/egg-production-estimator), formulate feed with [Chicken Feed Calculator](/tools/chicken-feed-calculator), and review flock husbandry at [Extension.org](https://extension.org).`,
+Calculate coop dimensions with our [Chicken Coop Size Calculator](/tools/chicken-coop-size-calculator), project flock yields using [Egg Production Estimator](/tools/chicken-egg-production-tracker), formulate feed with [Chicken Feed Calculator](/tools/chicken-feed-calculator), and review flock husbandry at [Extension.org](https://extension.org).`,
     faqs: [
       {
         q: "How many nesting boxes do I need for my chicken flock?",
@@ -743,7 +743,7 @@ When a goat's hooves are left untrimmed:
 4. **Level the Heel and Toe**: Slice thin layers off the heel and toe until the bottom of the foot is completely flat, parallel to the coronary band at the hairline. Stop immediately when the sole turns a translucent pink (approaching the blood-filled quick).
 5. **Treat Any Accidental Nicks**: If you nick the quick and see blood, immediately apply **styptic blood-stop powder (Kwik-Stop) or plain cornstarch with firm pressure**.
 
-Manage herd feed with our [Goat Feed Calculator](/tools/goat-feed-calculator), check water needs via [Goat Water Intake Calculator](/tools/goat-water-intake-calculator), manage sheep flocks with [Sheep Feed Calculator](/tools/sheep-feed-calculator), and review caprine health at the [American Goat Society (AGS)](https://americangoatsociety.com).`,
+Manage herd feed with our [Goat Feed Calculator](/tools/goat-feed-calculator), check water needs via [Goat Water Intake Calculator](/tools/goat-water-calculator), manage sheep flocks with [Sheep Feed Calculator](/tools/sheep-feed-calculator), and review caprine health at the [American Goat Society (AGS)](https://americangoatsociety.com).`,
     faqs: [
       {
         q: "How often should goat hooves be trimmed?",
@@ -822,7 +822,7 @@ When startled by a sudden shadow, predator, or noise, quail do not run; they exe
 - **Sand Dust Baths**: Quail require permanent access to dry sandbox trays filled with clean play sand and diatomaceous earth to preen feathers and prevent northern fowl mites.
 - **1/2-Inch Hardware Cloth Only**: Quail are defenseless against mice, rats, and snakes. Enclose all cages in 1/2-inch or 1/4-inch galvanized hardware cloth.
 
-Plan chicken coops with our [Chicken Coop Size Calculator](/tools/chicken-coop-size-calculator), evaluate egg production using [Egg Production Estimator](/tools/egg-production-estimator), check water needs via [Duck Pond Size Calculator](/tools/duck-pond-size-calculator), and review gamebird management at [USDA NIFA](https://www.nifa.usda.gov).`,
+Plan chicken coops with our [Chicken Coop Size Calculator](/tools/chicken-coop-size-calculator), evaluate egg production using [Egg Production Estimator](/tools/chicken-egg-production-tracker), check water needs via [Duck Pond Size Calculator](/tools/duck-pond-size-calculator), and review gamebird management at [USDA NIFA](https://www.nifa.usda.gov).`,
     faqs: [
       {
         q: "Why must quail coop ceilings be either under 12 inches OR over 6 feet high?",

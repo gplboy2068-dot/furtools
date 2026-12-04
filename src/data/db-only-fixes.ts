@@ -318,6 +318,12 @@ export const DB_ONLY_BLOG_FIXES: DbOnlyBlogFix[] = [
         "a": "Weigh daily: healthy kittens gain about 10–15 grams per day and look rounded — ribs felt under a thin fat layer, not seen prominently. Steady gain plus warm, playful, active behavior means feeding is on track. ---"
       }
     ],
+    "replaceContent": [
+      {
+        "from": "/categories/cat-care",
+        "to": "/categories/cats"
+      }
+    ],
     "appendContent": "---\n\n**Sources and further reading:**\n\n- AAFCO — Dog and Cat Food Nutrient Profiles: https://www.aafco.org\n- American Association of Feline Practitioners (AAFP) — Feline care guidelines: https://catvets.com\n\n*This article is for informational purposes only and is not a substitute for professional veterinary advice. If a kitten stops gaining weight, refuses food, becomes lethargic, or shows any sign of illness, contact your veterinarian promptly.*"
   },
   {
