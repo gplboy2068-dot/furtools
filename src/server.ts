@@ -651,6 +651,123 @@ export default {
           return jsonRes({ error: "Method not allowed" }, 405);
         }
 
+        if (url.pathname === "/api/admin/breed-food-links") {
+          // Breed + food related links (GSC interlinking, phase 2 C3, 2026-12-04):
+          // the 16 GSC-target breeds and 75 GSC-target foods render from D1 live,
+          // so their related slugs are written to D1 here. Payloads live in
+          // src/data/breed-food-related.ts (full replacement values, validated
+          // against live data by C3; re-validated per row at apply time below).
+          // GET returns per-row live status; POST applies ALL 91 payloads in one
+          // call. Auth (401/403) is enforced by the admin block above this handler.
+          const { BREED_RELATED_LINKS, FOOD_RELATED_LINKS } = await import("./data/breed-food-related");
+          // The related_*_slugs columns exist in migration 0001, but create them
+          // best-effort anyway BEFORE any SELECT/UPDATE — the faqs-column bug
+          // (2026-12-03) was exactly a status SELECT running before the column
+          // existed. No-op when the columns already exist.
+          const ensureRelatedColumns = async () => {
+            for (const sql of [
+              "ALTER TABLE breeds ADD COLUMN related_tool_slugs TEXT",
+              "ALTER TABLE breeds ADD COLUMN related_article_slugs TEXT",
+              "ALTER TABLE foods ADD COLUMN related_food_slugs TEXT",
+            ]) {
+              try { await db.prepare(sql).run(); } catch { /* column already exists */ }
+            }
+          };
+          const parseSlugList = (v: unknown): string[] => {
+            if (typeof v === "string") {
+              try { const p = JSON.parse(v); return Array.isArray(p) ? p.map(String) : []; } catch { return []; }
+            }
+            return Array.isArray(v) ? v.map(String) : [];
+          };
+          const sameList = (a: string[], b: string[]) => a.length === b.length && a.every((s, i) => s === b[i]);
+          if (request.method === "GET") {
+            await ensureRelatedColumns();
+            const { results: breedRows } = await db.prepare("SELECT slug, related_tool_slugs, related_article_slugs FROM breeds").all();
+            const { results: foodRows } = await db.prepare("SELECT slug, related_food_slugs FROM foods").all();
+            const breedBySlug = new Map<string, any>((breedRows || []).map((r: any) => [r.slug, r]));
+            const foodBySlug = new Map<string, any>((foodRows || []).map((r: any) => [r.slug, r]));
+            const breeds = BREED_RELATED_LINKS.map((p: any) => {
+              const row = breedBySlug.get(p.slug);
+              const tools = parseSlugList(row?.related_tool_slugs);
+              const articles = parseSlugList(row?.related_article_slugs);
+              return {
+                slug: p.slug,
+                inDb: !!row,
+                toolsCount: tools.length,
+                toolsExpected: p.related_tool_slugs.length,
+                articlesCount: articles.length,
+                articlesExpected: p.related_article_slugs.length,
+                applied: !!row && sameList(tools, p.related_tool_slugs) && sameList(articles, p.related_article_slugs),
+              };
+            });
+            const foods = FOOD_RELATED_LINKS.map((p: any) => {
+              const row = foodBySlug.get(p.slug);
+              const related = parseSlugList(row?.related_food_slugs);
+              return {
+                slug: p.slug,
+                inDb: !!row,
+                relatedCount: related.length,
+                relatedExpected: p.related_food_slugs.length,
+                applied: !!row && sameList(related, p.related_food_slugs),
+              };
+            });
+            return jsonRes({ breeds, foods });
+          }
+          if (request.method === "POST") {
+            await ensureRelatedColumns();
+            // Validation sets from live D1 (authoritative at apply time) plus
+            // the static tool list (tools live in code, not D1).
+            const { results: blogRows } = await db.prepare("SELECT slug FROM blog_posts").all();
+            const blogSlugs = new Set((blogRows || []).map((r: any) => r.slug));
+            const { results: breedRows } = await db.prepare("SELECT slug FROM breeds").all();
+            const breedSlugs = new Set((breedRows || []).map((r: any) => r.slug));
+            const { results: foodRows } = await db.prepare("SELECT slug FROM foods").all();
+            const foodSlugs = new Set((foodRows || []).map((r: any) => r.slug));
+            const { TOOLS_SUMMARY } = await import("./data/tools-summary");
+            const toolSlugs = new Set((TOOLS_SUMMARY as any[]).map((t: any) => t.slug));
+            const results: { kind: string; slug: string; ok: boolean; error?: string }[] = [];
+            for (const p of BREED_RELATED_LINKS as any[]) {
+              if (!breedSlugs.has(p.slug)) {
+                results.push({ kind: "breed", slug: p.slug, ok: false, error: "Breed not found in database" });
+                continue;
+              }
+              const badArticles = (p.related_article_slugs as string[]).filter((s) => !blogSlugs.has(s));
+              const badTools = (p.related_tool_slugs as string[]).filter((s) => !toolSlugs.has(s));
+              if (badArticles.length || badTools.length) {
+                const bad = [
+                  ...badArticles.map((s) => `article ${s}`),
+                  ...badTools.map((s) => `tool ${s}`),
+                ].join(", ");
+                results.push({ kind: "breed", slug: p.slug, ok: false, error: `Unknown slug(s): ${bad}` });
+                continue;
+              }
+              await db.prepare("UPDATE breeds SET related_tool_slugs = ?, related_article_slugs = ?, updated_at = datetime('now') WHERE slug = ?")
+                .bind(JSON.stringify(p.related_tool_slugs), JSON.stringify(p.related_article_slugs), p.slug).run();
+              results.push({ kind: "breed", slug: p.slug, ok: true });
+            }
+            for (const p of FOOD_RELATED_LINKS as any[]) {
+              if (!foodSlugs.has(p.slug)) {
+                results.push({ kind: "food", slug: p.slug, ok: false, error: "Food not found in database" });
+                continue;
+              }
+              const bad = (p.related_food_slugs as string[]).filter((s) => !foodSlugs.has(s));
+              if (bad.length) {
+                results.push({ kind: "food", slug: p.slug, ok: false, error: `Unknown food slug(s): ${bad.join(", ")}` });
+                continue;
+              }
+              await db.prepare("UPDATE foods SET related_food_slugs = ?, updated_at = datetime('now') WHERE slug = ?")
+                .bind(JSON.stringify(p.related_food_slugs), p.slug).run();
+              results.push({ kind: "food", slug: p.slug, ok: true });
+            }
+            return jsonRes({
+              results,
+              applied: results.filter((r) => r.ok).length,
+              failed: results.filter((r) => !r.ok).length,
+            });
+          }
+          return jsonRes({ error: "Method not allowed" }, 405);
+        }
+
         if (url.pathname === "/api/admin/push/stats" && request.method === "GET") {
           const push = await import("./lib/web-push");
           await push.ensurePushTables(db);

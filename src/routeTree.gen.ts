@@ -67,6 +67,7 @@ import { Route as AdminEmailTemplatesRouteImport } from './routes/admin.email-te
 import { Route as AdminDbOnlyFixesRouteImport } from './routes/admin.db-only-fixes'
 import { Route as AdminCategoriesRouteImport } from './routes/admin.categories'
 import { Route as AdminBreedsRouteImport } from './routes/admin.breeds'
+import { Route as AdminBreedFoodLinksRouteImport } from './routes/admin.breed-food-links'
 import { Route as AdminBlogRouteImport } from './routes/admin.blog'
 import { Route as AdminAuthorsRouteImport } from './routes/admin.authors'
 import { Route as AdminAnalyticsRouteImport } from './routes/admin.analytics'
@@ -368,6 +369,11 @@ const AdminBreedsRoute = AdminBreedsRouteImport.update({
   path: '/breeds',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminBreedFoodLinksRoute = AdminBreedFoodLinksRouteImport.update({
+  id: '/breed-food-links',
+  path: '/breed-food-links',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminBlogRoute = AdminBlogRouteImport.update({
   id: '/blog',
   path: '/blog',
@@ -439,6 +445,7 @@ export interface FileRoutesByFullPath {
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/authors': typeof AdminAuthorsRoute
   '/admin/blog': typeof AdminBlogRoute
+  '/admin/breed-food-links': typeof AdminBreedFoodLinksRoute
   '/admin/breeds': typeof AdminBreedsRoute
   '/admin/categories': typeof AdminCategoriesRoute
   '/admin/db-only-fixes': typeof AdminDbOnlyFixesRoute
@@ -507,6 +514,7 @@ export interface FileRoutesByTo {
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/authors': typeof AdminAuthorsRoute
   '/admin/blog': typeof AdminBlogRoute
+  '/admin/breed-food-links': typeof AdminBreedFoodLinksRoute
   '/admin/breeds': typeof AdminBreedsRoute
   '/admin/categories': typeof AdminCategoriesRoute
   '/admin/db-only-fixes': typeof AdminDbOnlyFixesRoute
@@ -577,6 +585,7 @@ export interface FileRoutesById {
   '/admin/analytics': typeof AdminAnalyticsRoute
   '/admin/authors': typeof AdminAuthorsRoute
   '/admin/blog': typeof AdminBlogRoute
+  '/admin/breed-food-links': typeof AdminBreedFoodLinksRoute
   '/admin/breeds': typeof AdminBreedsRoute
   '/admin/categories': typeof AdminCategoriesRoute
   '/admin/db-only-fixes': typeof AdminDbOnlyFixesRoute
@@ -648,6 +657,7 @@ export interface FileRouteTypes {
     | '/admin/analytics'
     | '/admin/authors'
     | '/admin/blog'
+    | '/admin/breed-food-links'
     | '/admin/breeds'
     | '/admin/categories'
     | '/admin/db-only-fixes'
@@ -716,6 +726,7 @@ export interface FileRouteTypes {
     | '/admin/analytics'
     | '/admin/authors'
     | '/admin/blog'
+    | '/admin/breed-food-links'
     | '/admin/breeds'
     | '/admin/categories'
     | '/admin/db-only-fixes'
@@ -785,6 +796,7 @@ export interface FileRouteTypes {
     | '/admin/analytics'
     | '/admin/authors'
     | '/admin/blog'
+    | '/admin/breed-food-links'
     | '/admin/breeds'
     | '/admin/categories'
     | '/admin/db-only-fixes'
@@ -1284,6 +1296,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminBreedsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/breed-food-links': {
+      id: '/admin/breed-food-links'
+      path: '/breed-food-links'
+      fullPath: '/admin/breed-food-links'
+      preLoaderRoute: typeof AdminBreedFoodLinksRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/blog': {
       id: '/admin/blog'
       path: '/blog'
@@ -1356,6 +1375,7 @@ interface AdminRouteChildren {
   AdminAnalyticsRoute: typeof AdminAnalyticsRoute
   AdminAuthorsRoute: typeof AdminAuthorsRoute
   AdminBlogRoute: typeof AdminBlogRoute
+  AdminBreedFoodLinksRoute: typeof AdminBreedFoodLinksRoute
   AdminBreedsRoute: typeof AdminBreedsRoute
   AdminCategoriesRoute: typeof AdminCategoriesRoute
   AdminDbOnlyFixesRoute: typeof AdminDbOnlyFixesRoute
@@ -1383,6 +1403,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminAnalyticsRoute: AdminAnalyticsRoute,
   AdminAuthorsRoute: AdminAuthorsRoute,
   AdminBlogRoute: AdminBlogRoute,
+  AdminBreedFoodLinksRoute: AdminBreedFoodLinksRoute,
   AdminBreedsRoute: AdminBreedsRoute,
   AdminCategoriesRoute: AdminCategoriesRoute,
   AdminDbOnlyFixesRoute: AdminDbOnlyFixesRoute,
