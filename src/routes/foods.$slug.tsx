@@ -13,10 +13,77 @@ import {
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Faq } from "@/components/faq";
 import { foodDetailQuery, safetyMeta, type SafetyLevel } from "@/lib/foods";
+import { FALLBACK_FOODS } from "@/data/fallback-foods";
 import { useTranslatedFood, useTranslatedFoodLabels } from "@/lib/use-translated-foods";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
 import { SITE } from "@/lib/site";
 import { toAbsoluteUrl } from "@/lib/seo";
+
+// Real food names for the "Related foods" labels (fallback file covers all
+// 75 GSC-target foods; unknown slugs fall back to the de-hyphenated slug).
+const FALLBACK_FOOD_NAMES = new Map(FALLBACK_FOODS.map((f) => [f.slug, f.name]));
+
+// Safety guide per food — only where the post genuinely covers the food.
+// Verified against the live posts (via /api/blog, 2026-12-04) and the
+// toxic-foods post's content, which names chocolate, grapes, onion, garlic,
+// leek, macadamia, alcohol, coffee/caffeine and avocado; the xylitol post
+// names peanut butter; the pancreatitis post names bacon/sausage/fatty foods.
+// Titles are copied from the live posts (dog-vomiting-when-to-worry is a
+// DB-only post, so it has no static title to look up).
+const FOOD_SAFETY_GUIDES: Record<string, { post: string; title: string }> = {
+  "chocolate-dark-milk": {
+    post: "toxic-foods-dogs",
+    title: "13 Toxic Foods Dogs Can Never Eat: The Complete Veterinary Toxicology Guide (2026)",
+  },
+  "grapes-raisins": {
+    post: "toxic-foods-dogs",
+    title: "13 Toxic Foods Dogs Can Never Eat: The Complete Veterinary Toxicology Guide (2026)",
+  },
+  onion: {
+    post: "toxic-foods-dogs",
+    title: "13 Toxic Foods Dogs Can Never Eat: The Complete Veterinary Toxicology Guide (2026)",
+  },
+  garlic: {
+    post: "toxic-foods-dogs",
+    title: "13 Toxic Foods Dogs Can Never Eat: The Complete Veterinary Toxicology Guide (2026)",
+  },
+  "leek-shallot": {
+    post: "toxic-foods-dogs",
+    title: "13 Toxic Foods Dogs Can Never Eat: The Complete Veterinary Toxicology Guide (2026)",
+  },
+  "macadamia-nuts": {
+    post: "toxic-foods-dogs",
+    title: "13 Toxic Foods Dogs Can Never Eat: The Complete Veterinary Toxicology Guide (2026)",
+  },
+  "alcohol-beer": {
+    post: "toxic-foods-dogs",
+    title: "13 Toxic Foods Dogs Can Never Eat: The Complete Veterinary Toxicology Guide (2026)",
+  },
+  "coffee-caffeine": {
+    post: "toxic-foods-dogs",
+    title: "13 Toxic Foods Dogs Can Never Eat: The Complete Veterinary Toxicology Guide (2026)",
+  },
+  avocado: {
+    post: "toxic-foods-dogs",
+    title: "13 Toxic Foods Dogs Can Never Eat: The Complete Veterinary Toxicology Guide (2026)",
+  },
+  "xylitol-birch-sugar": {
+    post: "xylitol-poisoning-dogs",
+    title: "Xylitol Poisoning in Dogs: Toxicology, Lethal Dosages & Emergency Protocol",
+  },
+  "peanut-butter-xylitol-free": {
+    post: "xylitol-poisoning-dogs",
+    title: "Xylitol Poisoning in Dogs: Toxicology, Lethal Dosages & Emergency Protocol",
+  },
+  "cooked-bones": {
+    post: "dog-vomiting-when-to-worry",
+    title: "Dog Vomiting: When to Worry and When to Wait (Vet Guide)",
+  },
+  "bacon-sausage": {
+    post: "pancreatitis-pets",
+    title: "Pancreatitis in Dogs & Cats: Acute vs. Chronic Triggers, Diagnosis & Nutritional Management",
+  },
+};
 
 export const Route = createFileRoute("/foods/$slug")({
   loader: async ({ params, context }) => {
@@ -135,6 +202,7 @@ function FoodBody() {
   const anyUnsafe = species.some(
     (s) => ((food.species_safety[s.slug] ?? "unknown") as SafetyLevel) === "unsafe",
   );
+  const safetyGuide = FOOD_SAFETY_GUIDES[food.slug];
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14">
@@ -217,19 +285,45 @@ function FoodBody() {
         <section className="mt-12">
           <h2 className="font-display text-2xl font-semibold">{t("ui.relatedFoods")}</h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {food.related_food_slugs.map((s) => (
-              <Link
-                key={s}
-                to="/foods/$slug"
-                params={{ slug: s }}
-                className="rounded-xl border border-border bg-card p-4 text-sm transition hover:border-primary/40 hover:shadow-sm"
-              >
-                <div className="flex items-center gap-2 font-medium capitalize">
-                  <BookOpen className="size-4 text-primary" aria-hidden />
-                  {s.replace(/-/g, " ")}
-                </div>
-              </Link>
-            ))}
+            {food.related_food_slugs.map((s) => {
+              // Real food name when known; fall back to de-hyphenated slug.
+              const name = FALLBACK_FOOD_NAMES.get(s);
+              return (
+                <Link
+                  key={s}
+                  to="/foods/$slug"
+                  params={{ slug: s }}
+                  className="rounded-xl border border-border bg-card p-4 text-sm transition hover:border-primary/40 hover:shadow-sm"
+                >
+                  <div className={"flex items-center gap-2 font-medium" + (name ? "" : " capitalize")}>
+                    <BookOpen className="size-4 text-primary" aria-hidden />
+                    {name ?? s.replace(/-/g, " ")}
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {safetyGuide && (
+        <section className="mt-12">
+          {/* Heading is English-only: no ui.relatedGuides key exists in the
+              foods.json locale files (adding one is out of scope for this
+              change); matches the hardcoded "Related reading" heading on
+              breed pages. */}
+          <h2 className="font-display text-2xl font-semibold">Related guides</h2>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <Link
+              to="/blog/$slug"
+              params={{ slug: safetyGuide.post }}
+              className="rounded-xl border border-border bg-card p-4 text-sm transition hover:border-primary/40 hover:shadow-sm"
+            >
+              <div className="flex items-center gap-2 font-medium">
+                <BookOpen className="size-4 text-primary" aria-hidden />
+                {safetyGuide.title}
+              </div>
+            </Link>
           </div>
         </section>
       )}

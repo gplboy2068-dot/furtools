@@ -23,6 +23,7 @@ import {
   type BreedRow,
 } from "@/lib/breeds";
 import { getSpecies } from "@/data/species";
+import { STATIC_BLOG_POSTS } from "@/data/blog-posts";
 import { BREED_IMAGE_OVERRIDES } from "@/lib/breed-image-overrides";
 import { getToolSummary } from "@/data/tools-summary";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
@@ -419,19 +420,25 @@ function BreedBody() {
         <section className="mt-14">
           <h2 className="font-display text-2xl font-semibold">Related reading</h2>
           <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {breed.related_article_slugs.map((slug) => (
-              <li key={slug}>
-                <a
-                  href={`/blog/${slug}`}
-                  className="flex h-full gap-3 rounded-xl border border-border/60 bg-card p-4 transition hover:border-primary/60 hover:shadow-sm"
-                >
-                  <BookOpen className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
-                  <span className="text-sm font-medium capitalize">
-                    {slug.replace(/-/g, " ")}
-                  </span>
-                </a>
-              </li>
-            ))}
+            {breed.related_article_slugs.map((slug) => {
+              // Real post title when the post is in the static data; fall back
+              // to the de-hyphenated slug for DB-only posts (not in static).
+              const post = STATIC_BLOG_POSTS[slug];
+              const label = post ? post.title : slug.replace(/-/g, " ");
+              return (
+                <li key={slug}>
+                  <a
+                    href={`/blog/${slug}`}
+                    className="flex h-full gap-3 rounded-xl border border-border/60 bg-card p-4 transition hover:border-primary/60 hover:shadow-sm"
+                  >
+                    <BookOpen className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
+                    <span className={"text-sm font-medium" + (post ? "" : " capitalize")}>
+                      {label}
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </section>
       )}
