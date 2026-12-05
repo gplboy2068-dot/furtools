@@ -3607,6 +3607,36 @@
       "addVerticalShelvesCatsUse3D": "Add vertical shelves — cats use 3D space. Include shade, water, and one hidey spot per cat."
     }
   },
+  "outdoor-cat-house-size-calculator": {
+    "name": "Outdoor Cat House Size Calculator",
+    "description": "Size an insulated outdoor cat house for your cats — interior floor size, entrance, foam insulation and straw bedding for your coldest winter night.",
+    "ui": {
+      "numberOfCats": "Number of cats",
+      "catSize": "Cat size",
+      "sizeOption": {
+        "small": "small — under 4 kg",
+        "average": "average — 4–6 kg",
+        "large": "large — over 6 kg"
+      },
+      "coldestNight": "Coldest winter night",
+      "climateOption": {
+        "mild": "mild — above 0°C (32°F)",
+        "cold": "cold — −10 to 0°C (14–32°F)",
+        "freezing": "freezing — below −10°C (14°F)"
+      },
+      "minimumInteriorSize": "Minimum interior floor size",
+      "interiorSizeText": "{{l}} × {{w}} cm ({{li}} × {{wi}} in)",
+      "interiorHeight": "Interior height",
+      "entranceDiameter": "Entrance diameter",
+      "insulation": "Foam insulation",
+      "foamText": "{{cm}} cm rigid foam board",
+      "strawNeeded": "Straw bedding",
+      "strawText": "{{litres}} L of straw ({{cm}} cm deep)",
+      "heatNote": "Cats heat the house with their own body heat — a house that is too big stays cold. Size it to the cats, not the garden.",
+      "freezingNote": "Below −10°C, add an outdoor-rated heated pad and check the house daily — bring cats inside during severe weather warnings.",
+      "placementNote": "Raise the house 10 cm off the ground, face the entrance away from the wind, and use straw only — never blankets or hay."
+    }
+  },
   "bird-bath-frequency-guide": {
     "name": "Bird Bathing Frequency Guide",
     "description": "Species-specific bathing schedule so your bird's feathers stay clean and preened.",

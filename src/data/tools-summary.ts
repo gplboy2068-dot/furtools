@@ -1435,6 +1435,20 @@ export const TOOLS_SUMMARY: ToolSummary[] = [
     "layout": "calculator"
   },
   {
+    "slug": "outdoor-cat-house-size-calculator",
+    "name": "Outdoor Cat House Size Calculator",
+    "tagline": "Warm shelter, sized right",
+    "category": "cats",
+    "keywords": [
+      "outdoor cat house",
+      "cat shelter",
+      "feral cat house",
+      "outdoor cat house size",
+      "insulated cat house"
+    ],
+    "layout": "calculator"
+  },
+  {
     "slug": "bird-bath-frequency-guide",
     "name": "Bird Bathing Frequency Guide",
     "tagline": "Healthy feathers, happy bird",

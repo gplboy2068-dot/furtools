@@ -952,6 +952,51 @@ export const ENRICHED_CAT_TOOLS: Record<string, EnrichedToolContent> = {
       }
     ]
   },
+  "outdoor-cat-house-size-calculator": {
+    "howItWorks": "### Outdoor Cat Houses: Sizing the Shelter, the Insulation and the Bedding\n\n**Outdoor cat house** searches jumped to about **90,500 a month in November 2026, up 173% in three months** (Rising Trends, rebuilt 5 December 2026) — the winter shelter question, asked right as the cold arrives. Heated beds and outdoor cat houses are also among December's fastest-moving Amazon pet listings (Nolyn, 2 December 2026). This calculator sizes the house to the cats that will sleep in it, because the single most common mistake is building it too big.\n\n#### 1. Why a Smaller House Is a Warmer House\n\nAn outdoor cat house has no heater — the cats are the heater. A cat's body runs at about 38–39°C, and in a snug, insulated box that warmth builds up and stays. In an oversized box the same body heat dissipates into empty air and the house stays near the outside temperature all night. That is why the calculator sizes the floor to the cats, not to the garden: roughly **0.12 m² per small cat, 0.16 m² per average cat and 0.22 m² per large cat**, with each extra cat adding about 70% (cats huddle and share warmth). A single average cat gets about **46 × 35 cm** of interior floor; three large cats get about **83 × 64 cm**. The ceiling stays low — 32 to 42 cm depending on cat size — for the same reason: less air to heat.\n\n#### 2. The Entrance: Small on Purpose\n\nThe entrance is the biggest heat leak, so it is sized to the cat and nothing more: **15 cm for a small cat, 18 cm for an average cat, 20 cm for a large cat**. That is wide enough for any cat to slip through, narrow enough to keep most raccoons and dogs out, and small enough that a heavy plastic flap over it cuts the draught dramatically. Face the entrance away from the prevailing wind and, where you can, towards a wall or fence that breaks the wind.\n\n#### 3. Insulation: Foam Board, Not Blankets\n\nLine the walls, roof and floor with rigid foam board — **2.5 cm where winters stay above freezing, 5 cm where nights fall below 0°C**. Foam insulates even when damp; blankets and towels do the opposite, soaking up moisture, freezing solid and stealing the cat's heat. The same rule governs the bedding: **straw only**. Straw repels moisture and stays lofted, hay soaks and moulds, and blankets freeze. The calculator works out the straw for you — 5 cm deep in mild climates, 10 cm in cold ones, 15 cm where nights drop below −10°C — so a single average cat's house needs about 16 litres of straw in a cold winter.\n\n#### 4. Placement: Off the Ground, Out of the Wind\n\nRaise the house at least **10 cm off the ground** on bricks or a pallet so rain and snowmelt run underneath instead of in, and so the floor stays dry. Put it in the most sheltered spot you have — against the house wall, under a porch overhang, behind a fence — with the entrance facing away from the wind and, in the northern hemisphere, roughly south for the low winter sun. Check the straw weekly: top it up when it compresses, and replace it if it ever gets wet.\n\n#### 5. When the Cold Gets Serious\n\nWhere nights fall below −10°C, add an **outdoor-rated heated pad** made for animal shelters and check the house daily. Never use an indoor heat lamp or a household heating pad — both are fire risks in a small wooden box. In severe weather warnings, the right answer is to bring the cats inside, into a garage, shed or bathroom, until it passes. A shelter is a refuge, not a substitute for a warm room in a storm. If a cat using the house is lethargic, stops eating, or seems disoriented in cold weather, contact a vet promptly — those are signs a cat is losing the fight against the cold.\n\nSize a safe outdoor run alongside the house with the [Cat Catio Size Calculator](/tools/cat-catio-size-calculator), plan cold-weather care with our [winter care guide for senior dogs](/blog/winter-care-senior-dogs), and check daily water needs with the [Cat Water Calculator](/tools/cat-water-calculator).\n\n*This guide is general care information, not veterinary advice. If a cat is ill, injured or struggling in cold weather, ask your vet.*",
+    "faqs": [
+      {
+        "q": "How big should an outdoor cat house be for one cat?",
+        "a": "About 46 × 35 cm of interior floor for an average cat — big enough to stand, turn around and curl up, but small enough that the cat's body heat warms it. A house that is too big stays cold all winter."
+      },
+      {
+        "q": "Is a bigger outdoor cat house better?",
+        "a": "No — the opposite in winter. Cats heat the shelter with their own body heat, so an oversized house never gets warm. Size it to the cats using this calculator, not to the garden."
+      },
+      {
+        "q": "What size should the entrance hole be?",
+        "a": "About 15 cm for a small cat, 18 cm for an average cat and 20 cm for a large cat. A snug entrance keeps heat in and keeps raccoons and dogs out; add a heavy plastic flap for wind."
+      },
+      {
+        "q": "What insulation works best in an outdoor cat house?",
+        "a": "Rigid foam board on the walls, roof and floor — 2.5 cm where winters stay above freezing, 5 cm where nights fall below 0°C. Foam insulates even when damp; never use blankets or towels, which soak up moisture and freeze."
+      },
+      {
+        "q": "Straw, hay or blankets — what bedding should I use?",
+        "a": "Straw only. Straw repels moisture and stays lofted all winter. Hay soaks up water and moulds, and blankets freeze solid when wet and steal the cat's body heat."
+      },
+      {
+        "q": "How much straw does an outdoor cat house need?",
+        "a": "Fill it 5 cm deep in mild climates, 10 cm where nights fall below freezing, and 15 cm where nights drop below −10°C. The calculator works out the litres for your exact house size — about 16 litres for a single average cat's house in a cold winter."
+      },
+      {
+        "q": "Where should I put an outdoor cat house?",
+        "a": "Raise it at least 10 cm off the ground on bricks or a pallet, put it in the most sheltered spot you have — against a house wall or under a porch — and face the entrance away from the prevailing wind."
+      },
+      {
+        "q": "Do outdoor cats need a heated pad in winter?",
+        "a": "Where nights fall below −10°C, an outdoor-rated heated pad made for animal shelters helps. Never use an indoor heat lamp or household heating pad — both are fire risks in a small wooden box."
+      },
+      {
+        "q": "How many cats can share one outdoor cat house?",
+        "a": "Cats that are bonded and sleep together can share — each extra cat adds about 70% more floor area, since they huddle. Unrelated feral cats often will not share one entrance, so give them separate houses."
+      },
+      {
+        "q": "How do I get a cat to use an outdoor cat house?",
+        "a": "Put it where the cat already shelters, sprinkle a little catnip inside, and place food a short distance away — not inside the house. Be patient: most cats move in within a few days once they find the straw bed warm and dry. Never force a cat inside."
+      }
+    ]
+  },
   "cat-window-perch-guide": {
     "howItWorks": "### Feline Visual Ecology, Environmental Stereopsis, and Window Enrichment\n\nDomestic cats possess a specialized visual system adapted for crepuscular hunting. The feline retina is dominated by **rod photoreceptors (exceeding human density by 6:1 to 8:1)** and an advanced reflective layer behind the retina called the **tapetum lucidum**, providing exceptional low-light sensitivity and motion detection for tracking moving prey.\n\nFor indoor companion cats, window perches function as **\"Cat TV\" (Visual Environmental Enrichment)**. Observing outdoor wildlife, flying birds, rustling leaves, and neighborhood activity stimulates the visual cortex, triggers low-arousal predatory focus, and prevents depressive boredom.\n\nUnder feline environmental enrichment protocols from the [American Association of Feline Practitioners (AAFP)](https://catvets.com) and the [Indoor Pet Initiative at The Ohio State University](https://indoorpet.osu.edu):\n\n```\nWindow Perch Engineering & Structural Standards:\n- Static Weight Capacity Benchmark: Minimum 30 to 50 lbs (Supports sudden running jumps and multi-cat lounging)\n- Mounting Mechanisms: Heavy-Duty Industrial Suction Cups (4-point steel cable) OR Structural Sill Clamps (bolted/screwed)\n- Perch Platform Dimensions: Minimum 12 × 20 Inches (Accommodates full lateral reclining and stretching)\n- Thermal Padding: Insulated faux-fleece mat (Protects against cold winter window glass conductive heat loss)\n```\n\n### Preventing Window-Induced \"Redirected Aggression\"\n\nWhile window bird-watching is generally enriching, a serious behavioral complication can arise if an intact outdoor stray cat enters the yard:\n- The indoor cat sees the intruder cat through the glass but cannot physically reach it to defend its territory.\n- **The Redirected Aggression Trigger**: Highly agitated by territorial frustration, the indoor cat suddenly attacks a nearby human owner or bonded sibling cat.\n- **Solution**: Install frosted window film along the lower 6 inches of glass to block ground-level stray sightings while preserving high-angle tree/bird views.\n\nDesign outdoor enclosures with [Cat Catio Size Calculator](/tools/cat-catio-size-calculator), select scratching posts via [Cat Scratching Post Selector](/tools/cat-scratching-post-selector), plan daily play with [Cat Play Time Calculator](/tools/cat-play-time-calculator), and explore enrichment at [Ohio State University Indoor Pet Initiative](https://indoorpet.osu.edu).",
     "faqs": [

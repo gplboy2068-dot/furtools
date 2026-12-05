@@ -431,6 +431,51 @@ export function CatCatioSize() {
   );
 }
 
+export function OutdoorCatHouseSize() {
+  const { t } = useTranslation("tools");
+  const [cats, setCats] = useState(1);
+  const [size, setSize] = useState("average");
+  const [climate, setClimate] = useState("cold");
+  // Outdoor cat houses are heated by the cats' own body heat, so the floor
+  // area is sized to the cats — never generous. Base area per cat (m²):
+  // small 0.12 / average 0.16 / large 0.22; each extra cat adds 70% (cats
+  // huddle and share warmth). Interior is a rectangle ~1.3:1; ceiling stays
+  // low (32–42 cm) so body heat is not wasted. Guards: cats clamped 1–6,
+  // blank input never renders NaN.
+  const safeCats = Math.min(6, Math.max(1, Number.isFinite(cats) ? Math.floor(cats) : 1));
+  const baseArea = size === "small" ? 0.12 : size === "large" ? 0.22 : 0.16;
+  const area = baseArea * (1 + 0.7 * (safeCats - 1));
+  const lengthCm = Math.round(Math.sqrt(area * 1.3) * 100);
+  const widthCm = Math.round((area / (lengthCm / 100)) * 100);
+  const heightCm = size === "small" ? 32 : size === "large" ? 42 : 35;
+  const entranceCm = size === "small" ? 15 : size === "large" ? 20 : 18;
+  const foamCm = climate === "mild" ? 2.5 : 5;
+  const strawCm = climate === "mild" ? 5 : climate === "cold" ? 10 : 15;
+  const strawLitres = Math.round(area * (strawCm / 100) * 1000);
+  const toIn = (cm: number) => Math.round(cm / 2.54);
+  return (
+    <CalculatorLayout
+      form={<div className="space-y-4">
+        <NumberField label={t("outdoor-cat-house-size-calculator.ui.numberOfCats")} value={cats} onChange={setCats} min={1} />
+        <SelectField label={t("outdoor-cat-house-size-calculator.ui.catSize")} value={size} onChange={setSize} options={["small", "average", "large"]} optionLabel={(o) => t(`outdoor-cat-house-size-calculator.ui.sizeOption.${o}`)} />
+        <SelectField label={t("outdoor-cat-house-size-calculator.ui.coldestNight")} value={climate} onChange={setClimate} options={["mild", "cold", "freezing"]} optionLabel={(o) => t(`outdoor-cat-house-size-calculator.ui.climateOption.${o}`)} />
+      </div>}
+      result={<div className="space-y-4">
+        <Big value={t("outdoor-cat-house-size-calculator.ui.interiorSizeText", { l: lengthCm, w: widthCm, li: toIn(lengthCm), wi: toIn(widthCm) })} label={t("outdoor-cat-house-size-calculator.ui.minimumInteriorSize")} />
+        <Rows items={[
+          { label: t("outdoor-cat-house-size-calculator.ui.interiorHeight"), value: `${heightCm} cm (${toIn(heightCm)} in)` },
+          { label: t("outdoor-cat-house-size-calculator.ui.entranceDiameter"), value: `${entranceCm} cm (${toIn(entranceCm)} in)` },
+          { label: t("outdoor-cat-house-size-calculator.ui.insulation"), value: t("outdoor-cat-house-size-calculator.ui.foamText", { cm: foamCm }) },
+          { label: t("outdoor-cat-house-size-calculator.ui.strawNeeded"), value: t("outdoor-cat-house-size-calculator.ui.strawText", { litres: strawLitres, cm: strawCm }) },
+        ]} />
+        <Note>{t("outdoor-cat-house-size-calculator.ui.heatNote")}</Note>
+        {climate === "freezing" && <Note>{t("outdoor-cat-house-size-calculator.ui.freezingNote")}</Note>}
+        <Note>{t("outdoor-cat-house-size-calculator.ui.placementNote")}</Note>
+      </div>}
+    />
+  );
+}
+
 /* ─────────── BIRDS ─────────── */
 interface BirdBathProfile {}
 
