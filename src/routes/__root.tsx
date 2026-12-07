@@ -7,7 +7,7 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { Suspense, lazy, useEffect, type ReactNode } from "react";
 import { I18nextProvider } from "react-i18next";
 import i18n from "@/lib/i18n";
 import { trackPageView } from "@/lib/analytics";
@@ -16,10 +16,20 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { CookieConsent } from "@/components/cookie-consent";
-import { PushPrompt } from "@/components/push-prompt";
 import { ThemeProvider } from "@/components/theme-provider";
-import { Toaster } from "@/components/ui/sonner";
+
+// Overlay-only UI (all render null on first paint) — keep them and the
+// sonner toast library out of the critical bundle; they load right after
+// hydration instead of competing with first paint / LCP.
+const CookieConsent = lazy(() =>
+  import("@/components/cookie-consent").then((m) => ({ default: m.CookieConsent })),
+);
+const PushPrompt = lazy(() =>
+  import("@/components/push-prompt").then((m) => ({ default: m.PushPrompt })),
+);
+const Toaster = lazy(() =>
+  import("@/components/ui/sonner").then((m) => ({ default: m.Toaster })),
+);
 import { SITE } from "@/lib/site";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
 
@@ -126,11 +136,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     scripts: [
       {
-        src: "https://www.googletagmanager.com/gtag/js?id=G-VEPJXBRF9V",
-        async: true,
-      },
-      {
-        children: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-VEPJXBRF9V');`,
+        // GA4: queue the config immediately, but only download gtag.js after
+        // the page has loaded and the main thread is idle — it no longer
+        // competes with first paint, LCP or hydration (TBT).
+        children: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-VEPJXBRF9V'); (function(){var load=function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-VEPJXBRF9V';document.head.appendChild(s);};var idle=function(){if('requestIdleCallback' in window){requestIdleCallback(load,{timeout:3000});}else{setTimeout(load,1500);}};if(document.readyState==='complete'){idle();}else{window.addEventListener('load',idle,{once:true});}})();`,
       },
       {
         type: "application/ld+json",
@@ -199,9 +208,11 @@ function RootComponent() {
               <SiteFooter />
             </div>
           )}
-          <Toaster />
-          <CookieConsent />
-          <PushPrompt />
+          <Suspense fallback={null}>
+            <Toaster />
+            <CookieConsent />
+            <PushPrompt />
+          </Suspense>
         </ThemeProvider>
       </QueryClientProvider>
     </I18nextProvider>

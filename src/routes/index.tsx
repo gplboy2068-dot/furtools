@@ -27,7 +27,7 @@ import { FeaturedTools, PopularTools } from "@/components/tool-sections";
 import { Faq } from "@/components/faq";
 import { useTranslatedCategories } from "@/lib/use-translated-categories";
 import { TOTAL_TOOLS_COUNT } from "@/data/tools-summary";
-import { AI_ASSISTANTS } from "@/data/ai-assistants";
+import { AI_ASSISTANTS_COUNT, FEATURED_AI_ASSISTANTS } from "@/data/ai-assistants-summary";
 import { SPECIES } from "@/data/species";
 import { SPECIES_CONFIG } from "@/data/species-config";
 import { SITE } from "@/lib/site";
@@ -55,7 +55,7 @@ export const Route = createFileRoute("/")({
   head: () =>
     buildHead({
       title: `${SITE.name} — ${TOTAL_TOOLS_COUNT}+ Free Pet Tools, Calculators & AI Guides`,
-      description: `${TOTAL_TOOLS_COUNT}+ free pet calculators, name generators, breed database, food safety checker, and ${AI_ASSISTANTS.length} AI care assistants for dogs, cats, birds, fish, reptiles, horses & farm animals. No signup.`,
+      description: `${TOTAL_TOOLS_COUNT}+ free pet calculators, name generators, breed database, food safety checker, and ${AI_ASSISTANTS_COUNT} AI care assistants for dogs, cats, birds, fish, reptiles, horses & farm animals. No signup.`,
       path: "/",
       type: "website",
       keywords: [
@@ -98,9 +98,9 @@ function Home() {
   const { t } = useTranslation("home");
   const categories = useTranslatedCategories();
   const toolCount = TOTAL_TOOLS_COUNT;
-  const aiCount = AI_ASSISTANTS.length;
+  const aiCount = AI_ASSISTANTS_COUNT;
   const speciesCount = Object.keys(SPECIES_CONFIG).length;
-  const featuredAi = AI_ASSISTANTS.slice(0, 8);
+  const featuredAi = FEATURED_AI_ASSISTANTS;
   const liveSpecies = SPECIES.filter((s) => s.live);
 
   return (
