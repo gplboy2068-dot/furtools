@@ -360,18 +360,33 @@ export default {
       }
     }
 
-    // Fast-path API: Phase 1 — public settings read + analytics events write
+    // Fast-path API: Phase 1 — public settings read + analytics events write.
+    // SECURITY: this endpoint is public, but site_settings also holds secret
+    // fields entered in admin (email.smtp_pass, ai.*_key, captcha secrets…).
+    // Never return credential-shaped keys here — the public site only needs
+    // general.* display settings. Admin reads settings via the gated
+    // /api/admin/data/site_settings route instead.
     if (url.pathname === "/api/settings" && request.method === "GET") {
       try {
         const { getD1 } = await import("./lib/cloudflare-context");
         const db = getD1();
         if (!db) return new Response(JSON.stringify({ settings: {} }), { headers: { "content-type": "application/json" } });
+        const SECRET_SETTING_KEYS = new Set([
+          "email.smtp_pass", "email.smtp_user",
+          "ai.openai_key", "ai.gemini_key", "ai.anthropic_key",
+          "ai.openrouter_key", "ai.deepseek_key", "ai.lovable_key",
+          "cache.redis_url", "security.recaptcha_secret",
+          "security.turnstile_secret", "api.webhook_secret", "api.keys",
+        ]);
+        const SECRET_SETTING_PATTERN = /(pass(word)?|secret|credential|_key$|\.keys$|redis_url)/i;
         const { results } = await db.prepare("SELECT key, value FROM site_settings").all();
         const settings: Record<string, unknown> = {};
         for (const r of results || []) {
+          const key = (r as any).key as string;
+          if (!key || SECRET_SETTING_KEYS.has(key) || SECRET_SETTING_PATTERN.test(key)) continue;
           let v: unknown = (r as any).value;
           if (typeof v === "string") { try { v = JSON.parse(v); } catch { /* keep string */ } }
-          settings[(r as any).key as string] = v;
+          settings[key] = v;
         }
         return new Response(JSON.stringify({ settings }), { headers: { "content-type": "application/json" } });
       } catch {
