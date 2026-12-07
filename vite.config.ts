@@ -56,7 +56,11 @@ export default defineConfig({
             groups: [
               { name: "data-blog-posts", test: /src\/data\/blog-posts\.ts$/ },
               { name: "data-tools", test: /src\/data\/(tools|[\w-]+-tools-content)\.ts$/ },
-              { name: "lucide", test: /node_modules\/lucide-react\// },
+              // Cap lucide chunk size: one pinned chunk made every page preload
+              // ~155KB wire of icons, and unpinned rolldown (CF bun build) still
+              // emits a single shared lucide chunk. maxSize splits icons into
+              // small chunks so each page loads only the ones it uses.
+              { name: "lucide", test: /node_modules\/lucide-react\//, maxSize: 32768 },
             ],
           },
         },
