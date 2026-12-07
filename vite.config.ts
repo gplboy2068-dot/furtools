@@ -11,6 +11,19 @@ export default defineConfig({
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    router: {
+      codeSplittingOptions: {
+        // Split loaders too (default splits only components): route loaders import
+        // the big static data modules, which otherwise land in the eager entry graph.
+        defaultBehavior: [
+          ["component"],
+          ["loader"],
+          ["pendingComponent"],
+          ["errorComponent"],
+          ["notFoundComponent"],
+        ],
+      },
+    },
   },
 
   nitro:
@@ -38,6 +51,15 @@ export default defineConfig({
     build: {
       chunkSizeWarningLimit: 2000,
       rolldownOptions: {
+        output: {
+          advancedChunks: {
+            groups: [
+              { name: "data-blog-posts", test: /src\/data\/blog-posts\.ts$/ },
+              { name: "data-tools", test: /src\/data\/(tools|[\w-]+-tools-content)\.ts$/ },
+              { name: "lucide", test: /node_modules\/lucide-react\// },
+            ],
+          },
+        },
         onwarn(warning, warn) {
           if (
             warning.code === "UNRESOLVED_IMPORT" ||
