@@ -2527,6 +2527,51 @@ export const ENRICHED_GENERAL_TOOLS: Record<string, EnrichedToolContent> = {
       }
     ]
   },
+  "heated-pet-bed-calculator": {
+    "howItWorks": "### Heated Pet Beds: Sizing the Bed, the Wattage and the Bill\n\n**Heated cat bed indoor** searches rose **250% in the US between 1 November and 1 December 2026** (Google Trends, reported by PETADD, 3 December 2026), with **self warming dog bed** and **self heating cat bed** each up 200% and **outdoor cat bed for winter** up 150%. Heated beds and outdoor cat houses are also among December's fastest-moving Amazon pet listings (Nolyn, 2 December 2026). This calculator answers the three questions behind those searches: what size, which type, and what will it cost to run?\n\n#### 1. Size First: Weight Band, Then Sleep Style\n\nA heated bed only warms the pet lying on it, so it should fit the pet, not the room. The calculator sizes from weight: cats get a **41 cm round bed under 4 kg, 46 cm at 4–6.5 kg and 51 cm above that**; dogs step from **51 × 41 cm** for a toy breed to **122 × 91 cm** for a giant. Pets that sleep **stretched out** get 15% extra length; curlers do better in a snug bolster bed that holds body heat around them. A bed far too big wastes heat on empty padding and, for outdoor pads, draws wattage you are paying to warm the garage.\n\n#### 2. Three Types, Three Jobs\n\n**Self-warming beds** have no heater at all — a reflective layer returns the pet's own body heat. No cord, no running cost, moderate warmth: the right answer for cord chewers, kittens and mildly cool rooms, and the reason self-warming searches are rising alongside electric ones. **Indoor electric beds** draw only **4–7 W** for cats and small-to-medium dogs; dual thermostats hold the surface about **6–8°C above room temperature when empty** and let it rise to roughly **body temperature, 38–39°C (100–102°F), when occupied**. **Outdoor-rated pads** are a different class entirely — **20 W for a small shelter pad up to 60 W for a large one** — with waterproof shells and steel-wrapped cords, because they must hold body temperature against freezing air. Never substitute a human heating pad: it can run far hotter than 39°C and has no pet-safe thermostat cap.\n\n#### 3. The Running Cost, Honestly\n\nWattage here is estimated from bed area — about **20 W per m² indoors** (a 46 × 46 cm cat bed works out to the **4 W** real models draw) and about **90 W per m² for shelter pads** (a large 105 × 64 cm pad works out to **60 W**). Because a thermostat cycles, the monthly figure applies a duty cycle: **50% in a heated room, 80% in a cold room, 90% in a shelter**. A 5 kg cat's indoor bed run 12 hours a day uses about **0.72 kWh a month — roughly $0.22** at $0.30/kWh. A 25 kg dog's shelter pad run around the clock uses about **38.9 kWh — roughly $11.66**. Warmth indoors is nearly free; warmth against winter is the real bill, and that is exactly the trade-off to see before buying.\n\n#### 4. Safety Rules That Matter\n\nChoose a **pet-specific, thermostat-controlled** bed, ideally safety-listed, and always leave floor space so your pet can move off the heat. **Cord chewers** get self-warming beds, full stop — or, in a shelter only, a steel-wrapped cord routed out of reach, inspected weekly. Indoor beds stay indoors; garages and porches need outdoor-rated pads on a protected outlet, never in standing water, and never on an extension cord the maker forbids. Seniors, thin-coated breeds and pets recovering from illness often seek the warm bed first — that is comfort, and it helps them rest, but stiffness, limping or pain still needs a vet, not just a warmer bed.\n\nSize the shelter itself with our [Outdoor Cat House Size Calculator](/tools/outdoor-cat-house-size-calculator), check how cold is too cold with the [Cold Weather Safety Score](/tools/cold-weather-safety-score), and plan winter care with our [winter care guide for senior dogs](/blog/winter-care-senior-dogs).\n\n*This guide is general care information, not veterinary advice. If a pet is ill, injured or struggling in cold weather, ask your vet.*",
+    "faqs": [
+      {
+        "q": "Are heated pet beds safe for cats and dogs?",
+        "a": "Pet-specific, thermostat-controlled beds cap the surface at about body temperature (around 39°C / 102°F) and only warm fully when the pet lies on them. Never use a human heating pad, which can run far hotter, and always leave room for your pet to move off the bed."
+      },
+      {
+        "q": "How much electricity does a heated cat bed use?",
+        "a": "Very little indoors. A typical indoor cat bed draws about 4 W, so 12 hours a day at a 50% thermostat duty cycle is roughly 0.72 kWh a month. Outdoor shelter pads draw far more (20–60 W) because they fight real cold."
+      },
+      {
+        "q": "What size heated bed does my cat need?",
+        "a": "About 41 cm round for a cat under 4 kg, 46 cm for a 4–6.5 kg cat and 51 cm for a larger cat. Cats that sleep stretched out do better with the next size up or a rectangular bed."
+      },
+      {
+        "q": "Heated bed or self-warming bed — which should I choose?",
+        "a": "Self-warming beds return your pet's own body heat with no cord and no running cost — right for cord chewers and mildly cool rooms. Electric beds give steady real warmth for cold rooms, seniors and thin-coated pets."
+      },
+      {
+        "q": "Can I use an indoor heated bed in a garage or porch?",
+        "a": "No. Indoor beds are not rated for damp or freezing air. Garages, porches and shelters need an outdoor-rated pad with a chew-resistant, steel-wrapped cord on a protected outlet, away from standing water."
+      },
+      {
+        "q": "Do senior or arthritic pets benefit from a heated bed?",
+        "a": "Warmth often helps stiff, older pets settle and sleep more comfortably. It is comfort care, not treatment — if your pet is stiff, limping or in pain, ask your vet."
+      },
+      {
+        "q": "What if my pet chews cords?",
+        "a": "Do not use a standard electric bed. Choose a self-warming bed, or — only in a shelter — an outdoor-rated pad with a steel-wrapped cord routed where teeth cannot reach it. Inspect any cord weekly."
+      },
+      {
+        "q": "How warm should a heated pet bed get?",
+        "a": "About body temperature: roughly 38–39°C (100–102°F) at the surface when occupied, and only 6–8°C above room temperature when empty. A bed that feels hot to your hand is the wrong product."
+      },
+      {
+        "q": "How long can I leave a heated pet bed on?",
+        "a": "Thermostat pet beds are designed to run continuously, cycling on and off to hold temperature — that is why the calculator applies a duty cycle rather than full wattage around the clock. Still inspect the cord and cover weekly."
+      },
+      {
+        "q": "Does a heated bed replace heating the room?",
+        "a": "For a healthy adult pet in a cool room, a warm bed plus a draught-free corner is usually enough. Puppies, kittens, seniors and unwell pets in a genuinely cold room need the room warmed too — ask your vet if you are unsure."
+      }
+    ]
+  },
   "fireworks-anxiety-prep": {
     "howItWorks": "### Canine Acoustics, Noise Phobia Neurobiology, and Fear-Free Storm Protocols\n\nNoise aversion and fireworks phobia affect over **40% to 50% of companion dogs**. Unlike human hearing, canine acoustic perception extends up to **65,000 Hz** and is capable of detecting sub-audible low-frequency atmospheric pressure vibrations.\n\nUnder clinical neuro-behavioral protocols published by the [American College of Veterinary Behaviorists (ACVB)](https://www.dacvb.org) and the [Fear Free Pets Initiative](https://fearfreepets.com):\n\n```\nThe Fear-Free Multimodal Acoustic Defense Protocol:\n1. Environmental Masking: Brown/white noise machines + reggae/classical music (Through a Dog's Ear) at 60 dB\n2. Physical Pressure Wrap: ThunderShirt snug compression wrap (releases calming endogenous oxytocin)\n3. Pheromone Therapy: Adaptil (Dog Appeasing Pheromone) diffusers plugged in 48 hours prior\n4. Prescription Neuropharmacology: Sileo (Dexmedetomidine oromucosal gel) or Trazodone / Gabapentin\n```\n\n### The Lethal Fallacy: Acepromazine for Noise Phobia\n\nHistorically, veterinarians prescribed the tranquilizer **Acepromazine** for storm phobias. **Acepromazine is a pure physical muscle paralytic that provides zero anti-anxiety relief**. \n- The dog remains 100% cognitively terrified and hyper-sensitive to sound, but is physically paralyzed and unable to move, intensifying the trauma.\n- **The Modern Standard**: Use true anxiolytics (**Sileo, Trazodone, Gabapentin, or Pexion**) prescribed by your veterinarian.\n\nPrepare emergency gear with [Pet Emergency Kit](/tools/pet-emergency-kit), score baseline fear via [Separation Anxiety Score](/tools/separation-anxiety-score), verify microchips using [Pet Microchip Checklist](/tools/pet-microchip-checklist), and explore Fear Free protocols at [Fear Free Pets](https://fearfreepets.com).",
     "faqs": [

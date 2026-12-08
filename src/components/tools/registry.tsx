@@ -38,7 +38,7 @@ import {
 } from "@/components/tools/species-tools";
 import {
   DogPoopBagCalculator, DogCrateSize, DogStrollerSize, DogBedStairsCalculator, MobileDogGroomingCostCalculator, DogCollarSize, DogEarCleaningSchedule, DogDentalSchedule,
-  CatHairballRisk, CatScratchingPostSelector, CatCarrierSize, CatCatioSize, OutdoorCatHouseSize,
+  CatHairballRisk, CatScratchingPostSelector, CatCarrierSize, CatCatioSize, OutdoorCatHouseSize, HeatedPetBedCalculator,
   BirdBathFrequency, BirdFlightSpace, BirdToyRotation,
   FishQuarantineTimer, AquariumPlantCount, AquariumSubstrate, AquariumCO2,
   HamsterWheelSize, FerretCageSize, GuineaPigCageSize, RabbitLitterTrainingGuide,
@@ -246,6 +246,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "cat-carrier-size-calculator": CatCarrierSize,
   "cat-catio-size-calculator": CatCatioSize,
   "outdoor-cat-house-size-calculator": OutdoorCatHouseSize,
+  "heated-pet-bed-calculator": HeatedPetBedCalculator,
   "bird-bath-frequency-guide": BirdBathFrequency,
   "bird-flight-space-calculator": BirdFlightSpace,
   "bird-toy-rotation-planner": BirdToyRotation,

@@ -3637,6 +3637,45 @@
       "placementNote": "Raise the house 10 cm off the ground, face the entrance away from the wind, and use straw only — never blankets or hay."
     }
   },
+  "heated-pet-bed-calculator": {
+    "name": "Heated Pet Bed Size & Running-Cost Calculator",
+    "description": "Size a heated or self-warming bed for your cat or dog, pick the safe type for the room it sleeps in, and see the typical wattage and monthly running cost.",
+    "ui": {
+      "pet": "Pet",
+      "petOption": { "cat": "cat", "dog": "dog" },
+      "weight": "Weight (kg)",
+      "sleepStyle": "Sleep style",
+      "styleOption": { "curled": "curled up", "stretched": "stretched out" },
+      "location": "Where the bed will live",
+      "locationOption": {
+        "heated-room": "heated room",
+        "cold-room": "cold / unheated room",
+        "shelter": "garage, porch or outdoor shelter"
+      },
+      "chewer": "Does your pet chew cords?",
+      "chewerOption": { "no": "no", "yes": "yes" },
+      "hours": "Hours plugged in per day",
+      "price": "Electricity price per kWh ($)",
+      "recommendedSize": "Recommended bed size",
+      "sizeText": "{{l}} × {{w}} cm ({{li}} × {{wi}} in)",
+      "bedType": "Bed type",
+      "typeOption": {
+        "selfWarming": "Self-warming bed (no electricity)",
+        "indoorElectric": "Indoor electric thermostat bed",
+        "outdoorPad": "Outdoor-rated heated pad"
+      },
+      "typicalWattage": "Typical wattage",
+      "wattText": "~{{watts}} W",
+      "monthlyUse": "Estimated monthly use",
+      "kwhText": "{{kwh}} kWh",
+      "monthlyCost": "Estimated monthly cost",
+      "costText": "${{cost}}",
+      "thermostatNote": "Choose a pet-specific thermostat bed capped at about body temperature (38–39°C / 100–102°F) — never a human heating pad — and always leave room for your pet to move off the heat.",
+      "chewerNote": "Cord chewers should not have a standard electric bed: a self-warming bed returns your pet's own body heat with no cord and no running cost.",
+      "shelterNote": "Garages and shelters need an outdoor-rated pad with a steel-wrapped cord on a protected outlet, away from standing water. Indoor beds are not rated for damp or freezing air.",
+      "vetNote": "Warmth is comfort care, not treatment. If your pet is stiff, limping, ill or struggling in the cold, ask your vet."
+    }
+  },
   "bird-bath-frequency-guide": {
     "name": "Bird Bathing Frequency Guide",
     "description": "Species-specific bathing schedule so your bird's feathers stay clean and preened.",

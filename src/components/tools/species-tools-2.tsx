@@ -476,6 +476,69 @@ export function OutdoorCatHouseSize() {
   );
 }
 
+
+export function HeatedPetBedCalculator() {
+  const { t } = useTranslation("tools");
+  const [pet, setPet] = useState("cat");
+  const [weight, setWeight] = useState(5);
+  const [style, setStyle] = useState("curled");
+  const [location, setLocation] = useState("heated-room");
+  const [chewer, setChewer] = useState("no");
+  const [hours, setHours] = useState(12);
+  const [price, setPrice] = useState(0.3);
+  // Size from weight band (cats round 41/46/51 cm; dogs 51x41 up to
+  // 122x91 cm), +15% length for stretched sleepers. Typical wattage from
+  // bed area: ~20 W/m2 indoor thermostat beds (46x46 cm cat bed -> 4 W,
+  // matching real models), ~90 W/m2 outdoor shelter pads (105x64 cm ->
+  // 60 W). Monthly use applies a thermostat duty cycle (heated room 50%,
+  // cold room 80%, shelter 90%). Cord chewers indoors get a self-warming
+  // bed (0 W); in a shelter only a steel-wrapped-cord outdoor pad.
+  const safeWeight = Math.min(90, Math.max(0.5, Number.isFinite(weight) ? weight : 5));
+  const safeHours = Math.min(24, Math.max(0, Number.isFinite(hours) ? hours : 12));
+  const safePrice = Math.max(0, Number.isFinite(price) ? price : 0.3);
+  const base: [number, number] = pet === "cat"
+    ? safeWeight < 4 ? [41, 41] : safeWeight < 6.5 ? [46, 46] : [51, 51]
+    : safeWeight < 5 ? [51, 41] : safeWeight < 10 ? [61, 46] : safeWeight < 18 ? [76, 51]
+    : safeWeight < 32 ? [91, 64] : safeWeight < 45 ? [107, 76] : [122, 91];
+  const lengthCm = Math.round(base[0] * (style === "stretched" ? 1.15 : 1));
+  const widthCm = base[1];
+  const areaM2 = (lengthCm * widthCm) / 10000;
+  const selfWarming = chewer === "yes" && location !== "shelter";
+  const watts = selfWarming ? 0 : Math.round(areaM2 * (location === "shelter" ? 90 : 20));
+  const duty = location === "shelter" ? 0.9 : location === "cold-room" ? 0.8 : 0.5;
+  const kwh = (watts / 1000) * safeHours * 30 * duty;
+  const cost = kwh * safePrice;
+  const typeKey = selfWarming ? "selfWarming" : location === "shelter" ? "outdoorPad" : "indoorElectric";
+  const toIn = (cm: number) => Math.round(cm / 2.54);
+  const k = (s: string) => `heated-pet-bed-calculator.ui.${s}`;
+  return (
+    <CalculatorLayout
+      form={<div className="space-y-4">
+        <SelectField label={t(k("pet"))} value={pet} onChange={setPet} options={["cat", "dog"]} optionLabel={(o) => t(k(`petOption.${o}`))} />
+        <NumberField label={t(k("weight"))} value={weight} onChange={setWeight} min={0} step={0.5} />
+        <SelectField label={t(k("sleepStyle"))} value={style} onChange={setStyle} options={["curled", "stretched"]} optionLabel={(o) => t(k(`styleOption.${o}`))} />
+        <SelectField label={t(k("location"))} value={location} onChange={setLocation} options={["heated-room", "cold-room", "shelter"]} optionLabel={(o) => t(k(`locationOption.${o}`))} />
+        <SelectField label={t(k("chewer"))} value={chewer} onChange={setChewer} options={["no", "yes"]} optionLabel={(o) => t(k(`chewerOption.${o}`))} />
+        <NumberField label={t(k("hours"))} value={hours} onChange={setHours} min={0} />
+        <NumberField label={t(k("price"))} value={price} onChange={setPrice} min={0} step={0.01} />
+      </div>}
+      result={<div className="space-y-4">
+        <Big value={t(k("sizeText"), { l: lengthCm, w: widthCm, li: toIn(lengthCm), wi: toIn(widthCm) })} label={t(k("recommendedSize"))} />
+        <Rows items={[
+          { label: t(k("bedType")), value: t(k(`typeOption.${typeKey}`)) },
+          { label: t(k("typicalWattage")), value: t(k("wattText"), { watts }) },
+          { label: t(k("monthlyUse")), value: t(k("kwhText"), { kwh: kwh.toFixed(2) }) },
+          { label: t(k("monthlyCost")), value: t(k("costText"), { cost: cost.toFixed(2) }) },
+        ]} />
+        <Note>{t(k("thermostatNote"))}</Note>
+        {selfWarming && <Note>{t(k("chewerNote"))}</Note>}
+        {location === "shelter" && <Note>{t(k("shelterNote"))}</Note>}
+        <Note>{t(k("vetNote"))}</Note>
+      </div>}
+    />
+  );
+}
+
 /* ─────────── BIRDS ─────────── */
 interface BirdBathProfile {}
 

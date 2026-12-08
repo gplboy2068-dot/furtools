@@ -2534,6 +2534,20 @@ export const TOOLS_SUMMARY: ToolSummary[] = [
     "popular": true
   },
   {
+    "slug": "heated-pet-bed-calculator",
+    "name": "Heated Pet Bed Size & Running-Cost Calculator",
+    "tagline": "Warm bed, right size, honest running cost",
+    "category": "general",
+    "keywords": [
+      "heated cat bed",
+      "heated dog bed",
+      "self warming pet bed",
+      "heated pet bed size",
+      "pet bed wattage"
+    ],
+    "layout": "calculator"
+  },
+  {
     "slug": "paw-pad-temperature-checker",
     "name": "Paw Pad Temperature Checker",
     "tagline": "Is that pavement too hot for your dog's paws?",
