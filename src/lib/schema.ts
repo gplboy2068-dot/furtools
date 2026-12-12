@@ -27,7 +27,7 @@ export function organizationSchema() {
     name: SITE.name,
     description: SITE.description,
     url: toAbsoluteUrl("/"),
-    logo: toAbsoluteUrl("/favicon.png"),
+    logo: toAbsoluteUrl("/logo.png"),
     founder: {
       "@type": "Person",
       name: DEFAULT_AUTHOR.name,
@@ -121,7 +121,7 @@ export function articleSchema(a: {
     publisher: {
       "@type": "Organization",
       name: SITE.name,
-      logo: { "@type": "ImageObject", url: toAbsoluteUrl("/favicon.png") },
+      logo: { "@type": "ImageObject", url: toAbsoluteUrl("/logo.png") },
     },
     articleSection: a.section,
     keywords: a.tags?.join(", "),

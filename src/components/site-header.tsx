@@ -1,6 +1,6 @@
 import { useEffect, useState, lazy, Suspense } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { LogIn, LogOut, Menu, PawPrint, Search, User as UserIcon, X } from "lucide-react";
+import { LogIn, LogOut, Menu, Search, User as UserIcon, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { ThemeSwitcher } from "./theme-switcher";
@@ -62,9 +62,7 @@ export function SiteHeader() {
       <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:px-6">
           <Link to="/" className="flex items-center gap-2 font-display text-xl font-semibold">
-            <span className="grid size-9 place-items-center rounded-full bg-primary text-primary-foreground">
-              <PawPrint className="size-5" />
-            </span>
+            <img src="/logo-mark.webp" alt="" width={224} height={184} className="h-11 w-auto" />
             <span>{SITE.name}</span>
           </Link>
           <nav className="ml-4 hidden items-center gap-1 md:flex" aria-label="Primary">

@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { PawPrint, Youtube } from "lucide-react";
+import { Youtube } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { SITE } from "@/lib/site";
 import { useTranslatedCategories } from "@/lib/use-translated-categories";
@@ -44,9 +44,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-4">
         <div>
           <Link to="/" className="flex items-center gap-2 font-display text-xl font-semibold">
-            <span className="grid size-9 place-items-center rounded-full bg-primary text-primary-foreground">
-              <PawPrint className="size-5" />
-            </span>
+            <img src="/logo-mark.webp" alt="" width={224} height={184} className="h-11 w-auto" />
             <span>{SITE.name}</span>
           </Link>
           <p className="mt-3 max-w-xs text-sm text-muted-foreground">{t("description")}</p>
