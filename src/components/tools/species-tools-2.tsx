@@ -539,6 +539,62 @@ export function HeatedPetBedCalculator() {
   );
 }
 
+export function SnuffleMatSizeCalculator() {
+  const { t } = useTranslation("tools");
+  const [weight, setWeight] = useState(10);
+  const [experience, setExperience] = useState("some");
+  const [style, setStyle] = useState("gentle");
+  const [sessions, setSessions] = useState(2);
+  // Mat size from weight band (real snuffle mats run 30x30 cm for toy dogs
+  // to 75x50 cm for giants). Treat budget: treats stay under 10% of daily
+  // calories (MER = 1.6 x RER for a typical adult dog, RER = 70 x kg^0.75),
+  // split across the day's sessions; pieces assume a 3 kcal training treat,
+  // kibble grams assume 3.6 kcal/g. Hiding spots scale with mat area and
+  // experience, capped at 30. DIY fleece strips: one 5x20 cm strip per
+  // 25 cm2 of mat. Guards: weight clamped, blank input never renders NaN.
+  const safeWeight = Math.min(90, Math.max(0.5, Number.isFinite(weight) ? weight : 10));
+  const safeSessions = Math.min(4, Math.max(1, Number.isFinite(sessions) ? Math.round(sessions) : 2));
+  const base: [number, number] = safeWeight < 5 ? [30, 30] : safeWeight < 10 ? [40, 30]
+    : safeWeight < 20 ? [50, 40] : safeWeight < 35 ? [60, 45] : [75, 50];
+  const area = base[0] * base[1];
+  const mer = 1.6 * 70 * Math.pow(safeWeight, 0.75);
+  const sessionKcal = Math.round((mer * 0.1) / safeSessions);
+  const pieces = Math.max(1, Math.round(sessionKcal / 3));
+  const kibbleG = Math.max(1, Math.round(sessionKcal / 3.6));
+  const spotFactor = experience === "first" ? 0.8 : experience === "pro" ? 1.8 : 1.2;
+  const spots = Math.min(30, Math.max(6, Math.round((area / 100) * spotFactor)));
+  const strips = Math.round(area / 25);
+  const minutes = experience === "first" ? "5-10" : experience === "pro" ? "15-20" : "10-15";
+  const materialKey = style === "destroyer" ? "silicone" : style === "enthusiastic" ? "sturdyFleece" : "fleece";
+  const difficultyKey = experience === "first" ? "easy" : experience === "pro" ? "hard" : "medium";
+  const toIn = (cm: number) => Math.round(cm / 2.54);
+  const k = (s: string) => `snuffle-mat-size-calculator.ui.${s}`;
+  return (
+    <CalculatorLayout
+      form={<div className="space-y-4">
+        <NumberField label={t(k("weight"))} value={weight} onChange={setWeight} min={0} step={0.5} />
+        <SelectField label={t(k("experience"))} value={experience} onChange={setExperience} options={["first", "some", "pro"]} optionLabel={(o) => t(k(`experienceOption.${o}`))} />
+        <SelectField label={t(k("style"))} value={style} onChange={setStyle} options={["gentle", "enthusiastic", "destroyer"]} optionLabel={(o) => t(k(`styleOption.${o}`))} />
+        <NumberField label={t(k("sessions"))} value={sessions} onChange={setSessions} min={1} />
+      </div>}
+      result={<div className="space-y-4">
+        <Big value={t(k("sizeText"), { l: base[0], w: base[1], li: toIn(base[0]), wi: toIn(base[1]) })} label={t(k("recommendedSize"))} />
+        <Rows items={[
+          { label: t(k("material")), value: t(k(`materialOption.${materialKey}`)) },
+          { label: t(k("treatBudget")), value: t(k("treatText"), { kcal: sessionKcal, pieces, grams: kibbleG }) },
+          { label: t(k("hidingSpots")), value: t(k("spotsText"), { spots }) },
+          { label: t(k("difficulty")), value: t(k(`difficultyOption.${difficultyKey}`)) },
+          { label: t(k("sessionLength")), value: t(k("minutesText"), { minutes }) },
+          { label: t(k("diyStrips")), value: t(k("stripsText"), { strips }) },
+        ]} />
+        <Note>{t(k("superviseNote"))}</Note>
+        {style === "destroyer" && <Note>{t(k("destroyerNote"))}</Note>}
+        <Note>{t(k("calorieNote"))}</Note>
+      </div>}
+    />
+  );
+}
+
 /* ─────────── BIRDS ─────────── */
 interface BirdBathProfile {}
 

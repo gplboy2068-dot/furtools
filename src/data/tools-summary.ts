@@ -2534,6 +2534,20 @@ export const TOOLS_SUMMARY: ToolSummary[] = [
     "popular": true
   },
   {
+    "slug": "snuffle-mat-size-calculator",
+    "name": "Snuffle Mat Size & Treat Planner",
+    "tagline": "Right-size mat, right number of treats",
+    "category": "dogs",
+    "keywords": [
+      "snuffle mat for dogs",
+      "snuffle mat size",
+      "dog enrichment",
+      "nose work mat",
+      "snuffle mat treats"
+    ],
+    "layout": "calculator"
+  },
+  {
     "slug": "heated-pet-bed-calculator",
     "name": "Heated Pet Bed Size & Running-Cost Calculator",
     "tagline": "Warm bed, right size, honest running cost",

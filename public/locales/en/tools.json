@@ -3637,6 +3637,51 @@
       "placementNote": "Raise the house 10 cm off the ground, face the entrance away from the wind, and use straw only — never blankets or hay."
     }
   },
+  "snuffle-mat-size-calculator": {
+    "name": "Snuffle Mat Size & Treat Planner",
+    "description": "Size a snuffle mat for your dog by weight, pick a material that survives their chewing style, and plan treats, hiding spots and session length by experience level.",
+    "ui": {
+      "weight": "Dog's weight (kg)",
+      "experience": "Snuffle experience",
+      "experienceOption": {
+        "first": "first time",
+        "some": "has done it before",
+        "pro": "pro snuffler"
+      },
+      "style": "Chewing style",
+      "styleOption": {
+        "gentle": "gentle sniffer",
+        "enthusiastic": "enthusiastic pawer",
+        "destroyer": "tears fabric / destroyer"
+      },
+      "sessions": "Sessions per day",
+      "recommendedSize": "Recommended mat size",
+      "sizeText": "{{l}} × {{w}} cm ({{li}} × {{wi}} in)",
+      "material": "Best material",
+      "materialOption": {
+        "fleece": "Fleece snuffle mat",
+        "sturdyFleece": "Sturdy fleece with non-slip base",
+        "silicone": "Silicone / rubber snuffle mat (no fabric)"
+      },
+      "treatBudget": "Treat budget per session",
+      "treatText": "~{{kcal}} kcal — about {{pieces}} small treats or {{grams}} g of kibble",
+      "hidingSpots": "Hiding spots",
+      "spotsText": "Hide food in about {{spots}} spots",
+      "difficulty": "Difficulty",
+      "difficultyOption": {
+        "easy": "Easy — sprinkle on top, some pieces visible",
+        "medium": "Medium — tuck pieces shallowly into the folds",
+        "hard": "Hard — push deep, then fold or roll the mat"
+      },
+      "sessionLength": "Session length",
+      "minutesText": "{{minutes}} minutes",
+      "diyStrips": "DIY fleece strips (5 × 20 cm)",
+      "stripsText": "About {{strips}} strips",
+      "superviseNote": "Always supervise snuffle sessions and put the mat away when the food is gone — a mat left down becomes a chew toy.",
+      "destroyerNote": "Dogs that tear fabric should not have a fleece mat: swallowed fleece can block the gut. Silicone or rubber mats give the same nose work with nothing to shred.",
+      "calorieNote": "Treats stay under 10% of daily calories here. Using part of the normal meal ration as the hidden food is even better — same sniffing, no extra calories."
+    }
+  },
   "heated-pet-bed-calculator": {
     "name": "Heated Pet Bed Size & Running-Cost Calculator",
     "description": "Size a heated or self-warming bed for your cat or dog, pick the safe type for the room it sleeps in, and see the typical wattage and monthly running cost.",

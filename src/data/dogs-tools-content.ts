@@ -1105,6 +1105,51 @@ export const ENRICHED_DOG_TOOLS: Record<string, EnrichedToolContent> = {
       }
     ]
   },
+  "snuffle-mat-size-calculator": {
+    "howItWorks": "### Snuffle Mats: Sizing the Mat, the Treats and the Difficulty\n\n**Snuffle mat** searches had a **Breakout in the US in November 2026** (Google Trends, reported by PETADD, 3 December 2026), and lick and snuffle mats are forecast to rise another **10–30% in December** — they have risen every December for four years. \"Snuffle mat for dogs\" draws about **6,600 searches a month** (Semrush US, November 2026). The appeal is simple: sniffing is how dogs read the world, and a mat full of hidden food turns thirty seconds of gulping into fifteen minutes of calm nose work. This planner answers the three questions behind the searches: what size, how much food, and how hard should it be?\n\n#### 1. Size Follows the Dog, Not the Shelf\n\nSnuffle mats are sold from about **30 × 30 cm to 75 × 50 cm**, and the right size tracks your dog's weight: **under 5 kg → 30 × 30 cm; 5–10 kg → 40 × 30 cm; 10–20 kg → 50 × 40 cm; 20–35 kg → 60 × 45 cm; over 35 kg → 75 × 50 cm**. A mat that is too big for a small dog hides food where a short muzzle and small paws cannot reach, and frustration replaces sniffing. A mat that is too small for a large dog is finished in a minute and invites pawing, flipping and tearing. If your dog is between sizes, size up for a confident snuffler and down for a nervous beginner.\n\n#### 2. Material Is a Safety Choice\n\n**Fleece mats** — hundreds of fabric strips tied or sewn to a base — are soft, quiet, washable and cheap, and they suit gentle sniffers. **Sturdy fleece with a non-slip base** suits enthusiastic pawers who push the mat around the floor. Dogs that **tear and eat fabric** should not have fleece at all: swallowed strips can cause a gut blockage that needs surgery. For them, **silicone or rubber snuffle mats** (grass-style blades or pocket grids) give the same foraging with nothing to shred, and they rinse clean. Whatever the material, supervise every session and put the mat away when the food is gone — a mat left on the floor becomes a chew toy.\n\n#### 3. How Much Food? The 10% Rule\n\nTreats should stay under **10% of daily calories**. The planner estimates daily need as MER = 1.6 × RER, where RER = 70 × (weight in kg)^0.75 — the standard resting-energy formula for a typical adult dog — then splits the 10% treat budget across your sessions per day. A 10 kg dog needs roughly 630 kcal a day, so the treat budget is about 63 kcal: two sessions of ~30 kcal, or about **10 small 3 kcal training treats** (or **8–9 g of kibble** at 3.6 kcal/g) per session. For a big dog the numbers get large — a 30 kg dog's single-session budget is ~144 kcal — which is exactly why the smartest snuffle filling is **part of the normal meal ration**: same sniffing, zero extra calories, and a dog that eats slowly instead of inhaling dinner.\n\n#### 4. Difficulty: Easy Wins First\n\nDifficulty matters more than size. **Beginners** should find food sprinkled on top, some pieces visible — a dog that cannot find anything in the first minute may give up or start tearing. **Experienced dogs** get food tucked shallowly into the folds. **Pros** get food pushed deep, then the mat folded or rolled so they must unfold it as they work. The planner scales hiding spots with mat area and experience, from a handful of easy finds up to about 30. Sessions run **5–10 minutes for beginners, 10–15 minutes once the game is known, 15–20 minutes for pros** — end while your dog is still enjoying it, and let them watch you hide the food at first so the game makes sense.\n\n#### 5. Making Your Own\n\nA DIY mat needs a rubber sink mat or anti-fatigue mat and fleece cut into **5 × 20 cm strips** — fleece does not fray, so no hemming. Tie one strip through each pair of holes until the surface is dense: roughly **one strip per 25 cm²**, so about **48 strips for a 40 × 30 cm mat and 80 for 50 × 40 cm**. Shake crumbs out after every session and machine-wash weekly; trapped food goes stale fast.\n\n> **Note:** This tool gives general enrichment guidance, not veterinary advice. If your dog guards food, eats non-food items, or has a medical diet, ask your vet before starting food-based enrichment.\n\nPlan the calories behind the treats with our [Dog Treat Calorie Calculator](/tools/dog-treat-calorie-calculator), compare long-lasting options in [Longest Lasting Dog Chews](/blog/longest-lasting-dog-chews), and read up on [Calming Signals in Dogs](/blog/calming-signals) to spot a relaxed, happy snuffler.",
+    "faqs": [
+      {
+        "q": "What size snuffle mat does my dog need?",
+        "a": "About 30 × 30 cm under 5 kg, 40 × 30 cm at 5–10 kg, 50 × 40 cm at 10–20 kg, 60 × 45 cm at 20–35 kg and 75 × 50 cm above that. Between sizes, go up for a confident dog and down for a nervous beginner."
+      },
+      {
+        "q": "How many treats should I hide in a snuffle mat?",
+        "a": "Keep all treats under 10% of daily calories. A 10 kg dog's budget is about 63 kcal a day — roughly 10 small 3 kcal treats per session if you play twice a day. Using part of the meal ration instead avoids extra calories entirely."
+      },
+      {
+        "q": "Are snuffle mats actually good for dogs?",
+        "a": "Yes. Sniffing and foraging are natural, calming behaviours, and nose work tires dogs mentally in a way a short walk does not. Snuffle mats suit puppies, seniors, dogs on restricted exercise and bad-weather days — as enrichment alongside walks and training, not instead of them."
+      },
+      {
+        "q": "Why does my dog flip or tear the mat?",
+        "a": "Usually the game is too hard (food hidden too deep too soon), the mat is too small, or the session ran past the food. Make finds easier, size up, supervise, and put the mat away when the food is gone. Dogs that eat fabric need a silicone or rubber mat, not fleece."
+      },
+      {
+        "q": "Can I use a snuffle mat for meals?",
+        "a": "Yes — feeding part or all of a kibble meal in the mat is one of its best uses, especially for fast eaters. It slows eating from seconds to minutes and adds mental work. Wet food does not belong in a fleece mat; use a lick mat for that."
+      },
+      {
+        "q": "How long should a snuffle session last?",
+        "a": "5–10 minutes for beginners, 10–15 minutes for dogs who know the game, 15–20 minutes for pros with food tucked deep. End while your dog is still enjoying it so the mat stays exciting."
+      },
+      {
+        "q": "Are snuffle mats safe for puppies?",
+        "a": "Yes, with supervision and easy hides. Puppies learn to use their nose and to settle. Use small, soft pieces, keep sessions short, and never leave a puppy alone with a fleece mat."
+      },
+      {
+        "q": "Snuffle mat or lick mat — which is better?",
+        "a": "They do different jobs. A snuffle mat is dry-food foraging and nose work; a lick mat is wet food spread thin for slow, repetitive licking, often used for calming during grooming or storms. Many owners use both — snuffle for meals and boredom, lick mat for settling."
+      },
+      {
+        "q": "How do I clean a snuffle mat?",
+        "a": "Shake out crumbs after every session. Machine-wash fleece weekly on cold and air-dry; silicone and rubber mats can be rinsed or dishwashed. A mat that smells stale is holding old food in the folds."
+      },
+      {
+        "q": "Can cats use a snuffle mat?",
+        "a": "Many cats enjoy a small one with a few treats or kibble hidden in the folds — it taps the same hunting-and-foraging instinct. Use the smallest size, supervise, and keep dog and cat sessions separate to avoid guarding."
+      }
+    ]
+  },
   "dog-stroller-size-calculator": {
     "howItWorks": "### Dog Stroller Sizing: Cabin Space, Weight Ratings, and Mobility Needs\n\nA dog stroller is not a luxury accessory for most of the dogs that use one — it is mobility equipment. Senior dogs with arthritis, puppies that tire after ten minutes, tiny breeds in crowded streets, and dogs recovering from surgery all stay part of family outings because a stroller carries them when their legs cannot. But a stroller that is too small leaves the dog cramped and stressed, and one rated below the dog's weight is unsafe.\n\nUnder sizing guidance used by stroller makers and veterinary rehabilitation specialists:\n\n```\nThe Dog Stroller Sizing Rules:\n- Cabin Length: Dog's Lying Length (nose tip to base of tail) + 10 cm (4 in) — room to stretch out fully\n- Cabin Width: At least 60% of lying length, minimum 30 cm (12 in) — room to turn and curl\n- Cabin Height: 35–60 cm by size class — enough to sit upright without hunching\n- Weight Capacity: Dog's Weight × 1.25, rounded up — the margin covers bedding, water bowl and bags\n- Size Classes: Toy (≤5 kg) | Small (≤10 kg) | Medium (≤15 kg) | Large (≤25 kg) | Extra Large (≤40 kg) | XXL (≤55 kg)\n```\n\n### Which Type Suits Your Outings\n\n- **Standard 4-wheel strollers** suit everyday walks, markets and vet visits — the best all-rounder for most dogs.\n- **All-terrain joggers** with large rubber wheels and suspension suit running, trails and uneven pavements; avoid them for very small or frail dogs, as the ride is firmer.\n- **Lightweight foldable 3-in-1 strollers** with a detachable carrier suit travel and public transport — the carrier doubles as a car seat or crate.\n- **Heavy-duty frames** matter above 25 kg: look for a reinforced base, steel frame and a weight rating comfortably above your dog, not exactly at it.\n\n### Safety Checks Before Every Ride\n\nAlways clip your dog to the stroller's internal tether — an unsecured dog can jump out into traffic. Never leave a dog unattended in a stroller on a slope, and never use a stroller as a substitute for walks: dogs still need to walk, sniff and exercise on their own legs as much as their health allows. If your dog has a medical condition, ask your vet whether stroller outings are appropriate and for how long.\n\nMeasure crate space with [Dog Crate Size Calculator](/tools/dog-crate-size-calculator), plan senior outings with [Dog Walking Calculator](/tools/dog-walking-calculator), and check travel packing with [Pet Travel Checklist](/tools/pet-travel-checklist).",
     "faqs": [
