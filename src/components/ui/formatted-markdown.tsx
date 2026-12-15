@@ -19,12 +19,20 @@ export function FormattedMarkdown({ content, className = "" }: FormattedMarkdown
           strong: ({ children }) => <strong className="font-semibold text-foreground">{children}</strong>,
           em: ({ children }) => <em className="italic">{children}</em>,
           a: ({ href, children }) => {
-            const isInternal = href?.startsWith("/") || href?.startsWith("#");
+            const isAffiliate = href?.startsWith("/go/");
+            const isInternal =
+              !isAffiliate && (href?.startsWith("/") || href?.startsWith("#"));
             return (
               <a
                 href={href}
                 target={isInternal ? undefined : "_blank"}
-                rel={isInternal ? undefined : "noopener noreferrer"}
+                rel={
+                  isAffiliate
+                    ? "sponsored nofollow noopener noreferrer"
+                    : isInternal
+                      ? undefined
+                      : "noopener noreferrer"
+                }
                 className="font-medium text-primary underline underline-offset-4 hover:text-primary/80 transition-colors"
               >
                 {children}

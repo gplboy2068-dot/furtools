@@ -39,6 +39,7 @@ import { Route as AiIndexRouteImport } from './routes/ai.index'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as ToolsSlugRouteImport } from './routes/tools.$slug'
 import { Route as TagIdRouteImport } from './routes/tag.$id'
+import { Route as GoSlugRouteImport } from './routes/go.$slug'
 import { Route as FoodsSlugRouteImport } from './routes/foods.$slug'
 import { Route as CategoriesSlugRouteImport } from './routes/categories.$slug'
 import { Route as BreedsSlugRouteImport } from './routes/breeds.$slug'
@@ -227,6 +228,11 @@ const ToolsSlugRoute = ToolsSlugRouteImport.update({
 const TagIdRoute = TagIdRouteImport.update({
   id: '/tag/$id',
   path: '/tag/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GoSlugRoute = GoSlugRouteImport.update({
+  id: '/go/$slug',
+  path: '/go/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FoodsSlugRoute = FoodsSlugRouteImport.update({
@@ -474,6 +480,7 @@ export interface FileRoutesByFullPath {
   '/breeds/$slug': typeof BreedsSlugRoute
   '/categories/$slug': typeof CategoriesSlugRoute
   '/foods/$slug': typeof FoodsSlugRoute
+  '/go/$slug': typeof GoSlugRoute
   '/tag/$id': typeof TagIdRoute
   '/tools/$slug': typeof ToolsSlugRoute
   '/admin/': typeof AdminIndexRoute
@@ -543,6 +550,7 @@ export interface FileRoutesByTo {
   '/breeds/$slug': typeof BreedsSlugRoute
   '/categories/$slug': typeof CategoriesSlugRoute
   '/foods/$slug': typeof FoodsSlugRoute
+  '/go/$slug': typeof GoSlugRoute
   '/tag/$id': typeof TagIdRoute
   '/tools/$slug': typeof ToolsSlugRoute
   '/admin': typeof AdminIndexRoute
@@ -614,6 +622,7 @@ export interface FileRoutesById {
   '/breeds/$slug': typeof BreedsSlugRoute
   '/categories/$slug': typeof CategoriesSlugRoute
   '/foods/$slug': typeof FoodsSlugRoute
+  '/go/$slug': typeof GoSlugRoute
   '/tag/$id': typeof TagIdRoute
   '/tools/$slug': typeof ToolsSlugRoute
   '/admin/': typeof AdminIndexRoute
@@ -686,6 +695,7 @@ export interface FileRouteTypes {
     | '/breeds/$slug'
     | '/categories/$slug'
     | '/foods/$slug'
+    | '/go/$slug'
     | '/tag/$id'
     | '/tools/$slug'
     | '/admin/'
@@ -755,6 +765,7 @@ export interface FileRouteTypes {
     | '/breeds/$slug'
     | '/categories/$slug'
     | '/foods/$slug'
+    | '/go/$slug'
     | '/tag/$id'
     | '/tools/$slug'
     | '/admin'
@@ -825,6 +836,7 @@ export interface FileRouteTypes {
     | '/breeds/$slug'
     | '/categories/$slug'
     | '/foods/$slug'
+    | '/go/$slug'
     | '/tag/$id'
     | '/tools/$slug'
     | '/admin/'
@@ -873,6 +885,7 @@ export interface RootRouteChildren {
   BreedsSlugRoute: typeof BreedsSlugRoute
   CategoriesSlugRoute: typeof CategoriesSlugRoute
   FoodsSlugRoute: typeof FoodsSlugRoute
+  GoSlugRoute: typeof GoSlugRoute
   TagIdRoute: typeof TagIdRoute
   ToolsSlugRoute: typeof ToolsSlugRoute
   AiIndexRoute: typeof AiIndexRoute
@@ -1098,6 +1111,13 @@ declare module '@tanstack/react-router' {
       path: '/tag/$id'
       fullPath: '/tag/$id'
       preLoaderRoute: typeof TagIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/go/$slug': {
+      id: '/go/$slug'
+      path: '/go/$slug'
+      fullPath: '/go/$slug'
+      preLoaderRoute: typeof GoSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/foods/$slug': {
@@ -1459,6 +1479,7 @@ const rootRouteChildren: RootRouteChildren = {
   BreedsSlugRoute: BreedsSlugRoute,
   CategoriesSlugRoute: CategoriesSlugRoute,
   FoodsSlugRoute: FoodsSlugRoute,
+  GoSlugRoute: GoSlugRoute,
   TagIdRoute: TagIdRoute,
   ToolsSlugRoute: ToolsSlugRoute,
   AiIndexRoute: AiIndexRoute,
