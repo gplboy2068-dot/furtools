@@ -3,10 +3,12 @@
 // Each key is the short slug used in review-page "Check price" links
 // (e.g. /go/greenies-dental-treats). Values are the outbound retailer URLs.
 //
-// NOTE (15 Dec 2026): no affiliate program is joined yet, so these are plain
-// Amazon search URLs with NO affiliate tag. When the Amazon Associates (or
-// other program) tag is available, add it to these URLs here — every review
-// page link updates at once, no content edits needed.
+// NOTE (15 Dec 2026): Amazon Associates joined (tag fur067-20). Amazon
+// links in review content are DIRECT amazon.com/dp/<ASIN>?tag=fur067-20
+// URLs in the page HTML — the tag must never sit behind this /go/
+// redirect (Amazon Redirecting Link rule). This map stays only for
+// future non-Amazon programs; the entries below are legacy plain Amazon
+// search URLs kept so old /go/ bookmarks still resolve.
 export const AFFILIATE_LINKS: Record<string, string> = {
   "greenies-dental-treats":
     "https://www.amazon.com/s?k=Greenies+Original+Dental+Dog+Treats",

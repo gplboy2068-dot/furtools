@@ -96,9 +96,10 @@ function ReviewsIndexPage() {
         <p className="mt-3 rounded-xl border border-border/70 bg-muted/30 px-4 py-3 text-xs leading-relaxed text-muted-foreground">
           <strong className="text-foreground">Affiliate disclosure:</strong>{" "}
           review pages contain affiliate links (the &ldquo;Check Price&rdquo;
-          buttons). If you buy through them, FurTools may earn a commission
-          at no extra cost to you. It never changes which products we pick
-          or how we rank them.
+          buttons). As an Amazon Associate I earn from qualifying purchases.
+          If you buy through them, FurTools may earn a commission at no
+          extra cost to you. It never changes which products we pick or how
+          we rank them.
         </p>
       </header>
 

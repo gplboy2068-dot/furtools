@@ -20,7 +20,12 @@ export function FormattedMarkdown({ content, className = "" }: FormattedMarkdown
           strong: ({ children }) => <strong className="font-semibold text-foreground">{children}</strong>,
           em: ({ children }) => <em className="italic">{children}</em>,
           a: ({ href, children }) => {
-            const isAffiliate = href?.startsWith("/go/");
+            const isAffiliate =
+              href?.startsWith("/go/") ||
+              // Direct Amazon Associates links (tag in URL) render as the
+              // same Check Price buttons — tag must stay visible in the
+              // page HTML, never hidden behind a redirect.
+              /^https:\/\/(www\.)?amazon\.[a-z.]+\//.test(href ?? "");
             const isInternal =
               !isAffiliate && (href?.startsWith("/") || href?.startsWith("#"));
             if (isAffiliate) {
