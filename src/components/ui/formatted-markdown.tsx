@@ -1,5 +1,6 @@
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { ShoppingCart } from "lucide-react";
 
 interface FormattedMarkdownProps {
   content: string;
@@ -22,17 +23,26 @@ export function FormattedMarkdown({ content, className = "" }: FormattedMarkdown
             const isAffiliate = href?.startsWith("/go/");
             const isInternal =
               !isAffiliate && (href?.startsWith("/") || href?.startsWith("#"));
+            if (isAffiliate) {
+              // Affiliate "Check Price" links render as prominent buttons
+              // on every review page (brand accent, full-width on mobile).
+              return (
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="sponsored nofollow noopener noreferrer"
+                  className="my-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-base font-bold text-primary-foreground no-underline shadow-md shadow-primary/25 transition hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/30 active:scale-[0.99] sm:w-auto sm:min-w-64"
+                >
+                  <ShoppingCart className="size-5 shrink-0" aria-hidden />
+                  {children}
+                </a>
+              );
+            }
             return (
               <a
                 href={href}
                 target={isInternal ? undefined : "_blank"}
-                rel={
-                  isAffiliate
-                    ? "sponsored nofollow noopener noreferrer"
-                    : isInternal
-                      ? undefined
-                      : "noopener noreferrer"
-                }
+                rel={isInternal ? undefined : "noopener noreferrer"}
                 className="font-medium text-primary underline underline-offset-4 hover:text-primary/80 transition-colors"
               >
                 {children}

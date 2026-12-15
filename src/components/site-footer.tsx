@@ -28,6 +28,7 @@ export function SiteFooter() {
     { to: "/names", key: "footer.nameFinder" },
     { to: "/care", key: "footer.careReminders" },
     { to: "/blog", key: "footer.blogGuides" },
+    { to: "/reviews", label: "Product Reviews" },
     { to: "/search", key: "footer.searchTools" },
   ] as const;
 

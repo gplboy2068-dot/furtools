@@ -4,6 +4,7 @@ import { TOOLS } from "@/data/tools";
 import { CATEGORIES } from "@/data/categories";
 import { supabase } from "@/integrations/supabase/client";
 import { STATIC_BLOG_POSTS } from "@/data/blog-posts";
+import { REVIEWS } from "@/data/reviews";
 import { SITE } from "@/lib/site";
 
 const BASE_URL = SITE.url;
@@ -111,6 +112,16 @@ export const Route = createFileRoute("/sitemap.xml")({
               priority: "0.6",
             });
           }
+        }
+
+        entries.push({ path: "/reviews", changefreq: "weekly", priority: "0.8" });
+        for (const review of Object.values(REVIEWS)) {
+          entries.push({
+            path: `/reviews/${review.slug}`,
+            lastmod: review.published_at.slice(0, 10),
+            changefreq: "monthly",
+            priority: "0.7",
+          });
         }
 
         const urls = entries.map((e) =>

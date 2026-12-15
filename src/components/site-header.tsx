@@ -20,6 +20,7 @@ const NAV_KEYS = [
   { to: "/names", key: "nav.names" },
   { to: "/dashboard", key: "nav.myPets" },
   { to: "/blog", key: "nav.blog" },
+  { to: "/reviews", key: "nav.reviews" },
 ] as const;
 
 export function SiteHeader() {

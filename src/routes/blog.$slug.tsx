@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { useSuspenseQuery, queryOptions } from "@tanstack/react-query";
 import { Suspense } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -7,6 +7,7 @@ import { FormattedMarkdown } from "@/components/ui/formatted-markdown";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { articleSchema, breadcrumbSchema, faqSchema } from "@/lib/schema";
 import { STATIC_BLOG_POSTS } from "@/data/blog-posts";
+import { REVIEWS } from "@/data/reviews";
 import { TOOLS_SUMMARY } from "@/data/tools-summary";
 import { RELATED_OVERRIDES } from "@/data/related-overrides";
 import { getRelatedGuides, getRelatedTools } from "@/lib/related-links";
@@ -99,8 +100,18 @@ const postQuery = (slug: string) =>
   });
 
 export const Route = createFileRoute("/blog/$slug")({
-  loader: ({ params, context }) =>
-    context.queryClient.ensureQueryData(postQuery(params.slug)),
+  loader: ({ params, context }) => {
+    // Product reviews moved out of the blog into /reviews (15 Dec 2026);
+    // old blog URLs 301 to the new review URL.
+    if (REVIEWS[params.slug]) {
+      throw redirect({
+        to: "/reviews/$slug",
+        params: { slug: params.slug },
+        statusCode: 301,
+      });
+    }
+    return context.queryClient.ensureQueryData(postQuery(params.slug));
+  },
   head: ({ loaderData, params }) => {
     if (!loaderData) {
       return { meta: [{ title: "Post not found — FurTools" }, { name: "robots", content: "noindex,nofollow" }] };

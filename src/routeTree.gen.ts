@@ -29,6 +29,7 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ToolsIndexRouteImport } from './routes/tools.index'
+import { Route as ReviewsIndexRouteImport } from './routes/reviews.index'
 import { Route as FoodsIndexRouteImport } from './routes/foods.index'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard.index'
 import { Route as CategoriesIndexRouteImport } from './routes/categories.index'
@@ -39,6 +40,7 @@ import { Route as AiIndexRouteImport } from './routes/ai.index'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as ToolsSlugRouteImport } from './routes/tools.$slug'
 import { Route as TagIdRouteImport } from './routes/tag.$id'
+import { Route as ReviewsSlugRouteImport } from './routes/reviews.$slug'
 import { Route as GoSlugRouteImport } from './routes/go.$slug'
 import { Route as FoodsSlugRouteImport } from './routes/foods.$slug'
 import { Route as CategoriesSlugRouteImport } from './routes/categories.$slug'
@@ -180,6 +182,11 @@ const ToolsIndexRoute = ToolsIndexRouteImport.update({
   path: '/tools/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReviewsIndexRoute = ReviewsIndexRouteImport.update({
+  id: '/reviews/',
+  path: '/reviews/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FoodsIndexRoute = FoodsIndexRouteImport.update({
   id: '/foods/',
   path: '/foods/',
@@ -228,6 +235,11 @@ const ToolsSlugRoute = ToolsSlugRouteImport.update({
 const TagIdRoute = TagIdRouteImport.update({
   id: '/tag/$id',
   path: '/tag/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReviewsSlugRoute = ReviewsSlugRouteImport.update({
+  id: '/reviews/$slug',
+  path: '/reviews/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GoSlugRoute = GoSlugRouteImport.update({
@@ -481,6 +493,7 @@ export interface FileRoutesByFullPath {
   '/categories/$slug': typeof CategoriesSlugRoute
   '/foods/$slug': typeof FoodsSlugRoute
   '/go/$slug': typeof GoSlugRoute
+  '/reviews/$slug': typeof ReviewsSlugRoute
   '/tag/$id': typeof TagIdRoute
   '/tools/$slug': typeof ToolsSlugRoute
   '/admin/': typeof AdminIndexRoute
@@ -491,6 +504,7 @@ export interface FileRoutesByFullPath {
   '/categories/': typeof CategoriesIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/foods/': typeof FoodsIndexRoute
+  '/reviews/': typeof ReviewsIndexRoute
   '/tools/': typeof ToolsIndexRoute
   '/admin/posts/$id': typeof AdminPostsIdRoute
   '/api/auth/google-verify': typeof ApiAuthGoogleVerifyRoute
@@ -551,6 +565,7 @@ export interface FileRoutesByTo {
   '/categories/$slug': typeof CategoriesSlugRoute
   '/foods/$slug': typeof FoodsSlugRoute
   '/go/$slug': typeof GoSlugRoute
+  '/reviews/$slug': typeof ReviewsSlugRoute
   '/tag/$id': typeof TagIdRoute
   '/tools/$slug': typeof ToolsSlugRoute
   '/admin': typeof AdminIndexRoute
@@ -561,6 +576,7 @@ export interface FileRoutesByTo {
   '/categories': typeof CategoriesIndexRoute
   '/dashboard': typeof DashboardIndexRoute
   '/foods': typeof FoodsIndexRoute
+  '/reviews': typeof ReviewsIndexRoute
   '/tools': typeof ToolsIndexRoute
   '/admin/posts/$id': typeof AdminPostsIdRoute
   '/api/auth/google-verify': typeof ApiAuthGoogleVerifyRoute
@@ -623,6 +639,7 @@ export interface FileRoutesById {
   '/categories/$slug': typeof CategoriesSlugRoute
   '/foods/$slug': typeof FoodsSlugRoute
   '/go/$slug': typeof GoSlugRoute
+  '/reviews/$slug': typeof ReviewsSlugRoute
   '/tag/$id': typeof TagIdRoute
   '/tools/$slug': typeof ToolsSlugRoute
   '/admin/': typeof AdminIndexRoute
@@ -633,6 +650,7 @@ export interface FileRoutesById {
   '/categories/': typeof CategoriesIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/foods/': typeof FoodsIndexRoute
+  '/reviews/': typeof ReviewsIndexRoute
   '/tools/': typeof ToolsIndexRoute
   '/admin/posts/$id': typeof AdminPostsIdRoute
   '/api/auth/google-verify': typeof ApiAuthGoogleVerifyRoute
@@ -696,6 +714,7 @@ export interface FileRouteTypes {
     | '/categories/$slug'
     | '/foods/$slug'
     | '/go/$slug'
+    | '/reviews/$slug'
     | '/tag/$id'
     | '/tools/$slug'
     | '/admin/'
@@ -706,6 +725,7 @@ export interface FileRouteTypes {
     | '/categories/'
     | '/dashboard/'
     | '/foods/'
+    | '/reviews/'
     | '/tools/'
     | '/admin/posts/$id'
     | '/api/auth/google-verify'
@@ -766,6 +786,7 @@ export interface FileRouteTypes {
     | '/categories/$slug'
     | '/foods/$slug'
     | '/go/$slug'
+    | '/reviews/$slug'
     | '/tag/$id'
     | '/tools/$slug'
     | '/admin'
@@ -776,6 +797,7 @@ export interface FileRouteTypes {
     | '/categories'
     | '/dashboard'
     | '/foods'
+    | '/reviews'
     | '/tools'
     | '/admin/posts/$id'
     | '/api/auth/google-verify'
@@ -837,6 +859,7 @@ export interface FileRouteTypes {
     | '/categories/$slug'
     | '/foods/$slug'
     | '/go/$slug'
+    | '/reviews/$slug'
     | '/tag/$id'
     | '/tools/$slug'
     | '/admin/'
@@ -847,6 +870,7 @@ export interface FileRouteTypes {
     | '/categories/'
     | '/dashboard/'
     | '/foods/'
+    | '/reviews/'
     | '/tools/'
     | '/admin/posts/$id'
     | '/api/auth/google-verify'
@@ -886,6 +910,7 @@ export interface RootRouteChildren {
   CategoriesSlugRoute: typeof CategoriesSlugRoute
   FoodsSlugRoute: typeof FoodsSlugRoute
   GoSlugRoute: typeof GoSlugRoute
+  ReviewsSlugRoute: typeof ReviewsSlugRoute
   TagIdRoute: typeof TagIdRoute
   ToolsSlugRoute: typeof ToolsSlugRoute
   AiIndexRoute: typeof AiIndexRoute
@@ -895,6 +920,7 @@ export interface RootRouteChildren {
   CategoriesIndexRoute: typeof CategoriesIndexRoute
   DashboardIndexRoute: typeof DashboardIndexRoute
   FoodsIndexRoute: typeof FoodsIndexRoute
+  ReviewsIndexRoute: typeof ReviewsIndexRoute
   ToolsIndexRoute: typeof ToolsIndexRoute
   ApiAuthGoogleVerifyRoute: typeof ApiAuthGoogleVerifyRoute
   DashboardPetsIdRoute: typeof DashboardPetsIdRoute
@@ -1043,6 +1069,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ToolsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reviews/': {
+      id: '/reviews/'
+      path: '/reviews'
+      fullPath: '/reviews/'
+      preLoaderRoute: typeof ReviewsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/foods/': {
       id: '/foods/'
       path: '/foods'
@@ -1111,6 +1144,13 @@ declare module '@tanstack/react-router' {
       path: '/tag/$id'
       fullPath: '/tag/$id'
       preLoaderRoute: typeof TagIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reviews/$slug': {
+      id: '/reviews/$slug'
+      path: '/reviews/$slug'
+      fullPath: '/reviews/$slug'
+      preLoaderRoute: typeof ReviewsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/go/$slug': {
@@ -1480,6 +1520,7 @@ const rootRouteChildren: RootRouteChildren = {
   CategoriesSlugRoute: CategoriesSlugRoute,
   FoodsSlugRoute: FoodsSlugRoute,
   GoSlugRoute: GoSlugRoute,
+  ReviewsSlugRoute: ReviewsSlugRoute,
   TagIdRoute: TagIdRoute,
   ToolsSlugRoute: ToolsSlugRoute,
   AiIndexRoute: AiIndexRoute,
@@ -1489,6 +1530,7 @@ const rootRouteChildren: RootRouteChildren = {
   CategoriesIndexRoute: CategoriesIndexRoute,
   DashboardIndexRoute: DashboardIndexRoute,
   FoodsIndexRoute: FoodsIndexRoute,
+  ReviewsIndexRoute: ReviewsIndexRoute,
   ToolsIndexRoute: ToolsIndexRoute,
   ApiAuthGoogleVerifyRoute: ApiAuthGoogleVerifyRoute,
   DashboardPetsIdRoute: DashboardPetsIdRoute,
