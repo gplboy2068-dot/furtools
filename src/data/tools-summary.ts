@@ -2534,6 +2534,20 @@ export const TOOLS_SUMMARY: ToolSummary[] = [
     "popular": true
   },
   {
+    "slug": "dog-coat-size-calculator",
+    "name": "Dog Winter Coat Size Calculator",
+    "tagline": "Right coat size, right warmth for the weather",
+    "category": "dogs",
+    "keywords": [
+      "dog winter coat",
+      "dog coat size",
+      "dog jacket size chart",
+      "does my dog need a coat",
+      "dog sweater size"
+    ],
+    "layout": "calculator"
+  },
+  {
     "slug": "snuffle-mat-size-calculator",
     "name": "Snuffle Mat Size & Treat Planner",
     "tagline": "Right-size mat, right number of treats",

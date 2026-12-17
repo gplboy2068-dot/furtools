@@ -595,6 +595,81 @@ export function SnuffleMatSizeCalculator() {
   );
 }
 
+export function DogCoatSizeCalculator() {
+  const { t } = useTranslation("tools");
+  const [back, setBack] = useState(40);
+  const [chest, setChest] = useState(56);
+  const [weight, setWeight] = useState(10);
+  const [coat, setCoat] = useState("short");
+  const [age, setAge] = useState("adult");
+  const [temp, setTemp] = useState(0);
+  const [weather, setWeather] = useState("dry");
+  // Size bands follow common dog-coat sizing: back length (base of neck to
+  // base of tail) picks the size, chest girth (widest point, behind the
+  // front legs) must fit inside that size's chest range. A deep-chested dog
+  // whose chest exceeds the range sizes UP - chest fit decides, a slightly
+  // long back is the lesser problem. Coat level follows published cold
+  // guidance: small, thin-coated, puppy/senior dogs feel cold from about
+  // 7C (45F), most dogs benefit from a layer below 0C (32F), and below
+  // -7C (20F) outings should be short for every dog. Wet/windy weather is
+  // treated as 5C colder. Guards: inputs clamped, blank never renders NaN.
+  const safeBack = Math.min(100, Math.max(10, Number.isFinite(back) ? back : 40));
+  const safeChest = Math.min(130, Math.max(15, Number.isFinite(chest) ? chest : 56));
+  const safeWeight = Math.min(90, Math.max(0.5, Number.isFinite(weight) ? weight : 10));
+  const safeTemp = Math.min(30, Math.max(-35, Number.isFinite(temp) ? temp : 0));
+  const sizes = [
+    { key: "xs", maxBack: 25, chestMin: 28, chestMax: 40 },
+    { key: "s", maxBack: 35, chestMin: 40, chestMax: 52 },
+    { key: "m", maxBack: 45, chestMin: 52, chestMax: 64 },
+    { key: "l", maxBack: 55, chestMin: 64, chestMax: 76 },
+    { key: "xl", maxBack: 65, chestMin: 76, chestMax: 90 },
+    { key: "xxl", maxBack: 999, chestMin: 90, chestMax: 110 },
+  ];
+  let idx = sizes.findIndex((s) => safeBack <= s.maxBack);
+  if (idx < 0) idx = sizes.length - 1;
+  const deepChest = safeChest > sizes[idx].chestMax && idx < sizes.length - 1;
+  if (deepChest) idx += 1;
+  const size = sizes[idx];
+  const slimChest = safeChest < size.chestMin;
+  const vuln = (coat === "short" ? 2 : coat === "medium" ? 1 : 0)
+    + (safeWeight < 7 ? 1 : 0) + (age === "vulnerable" ? 1 : 0);
+  const eff = safeTemp - (weather === "wetWindy" ? 5 : 0);
+  const levelKey = eff <= -18 ? "extreme"
+    : eff <= -7 ? "insulated"
+    : eff <= 0 ? (vuln >= 1 ? "insulated" : "fleece")
+    : eff <= 7 ? (vuln >= 3 ? "insulated" : vuln >= 1 ? "fleece" : weather === "wetWindy" ? "rainshell" : "optional")
+    : eff <= 10 && vuln >= 3 ? "fleece" : "none";
+  const walkKey = eff <= -18 ? "bathroomOnly" : eff <= -7 ? "shortOutings" : eff <= 0 ? "watchDog" : "normal";
+  const toIn = (cm: number) => Math.round(cm / 2.54);
+  const k = (s: string) => `dog-coat-size-calculator.ui.${s}`;
+  return (
+    <CalculatorLayout
+      form={<div className="space-y-4">
+        <NumberField label={t(k("back"))} value={back} onChange={setBack} min={0} />
+        <NumberField label={t(k("chest"))} value={chest} onChange={setChest} min={0} />
+        <NumberField label={t(k("weight"))} value={weight} onChange={setWeight} min={0} step={0.5} />
+        <SelectField label={t(k("coat"))} value={coat} onChange={setCoat} options={["short", "medium", "thick"]} optionLabel={(o) => t(k(`coatOption.${o}`))} />
+        <SelectField label={t(k("age"))} value={age} onChange={setAge} options={["adult", "vulnerable"]} optionLabel={(o) => t(k(`ageOption.${o}`))} />
+        <NumberField label={t(k("temp"))} value={temp} onChange={setTemp} />
+        <SelectField label={t(k("weather"))} value={weather} onChange={setWeather} options={["dry", "wetWindy"]} optionLabel={(o) => t(k(`weatherOption.${o}`))} />
+      </div>}
+      result={<div className="space-y-4">
+        <Big value={t(k(`sizeOption.${size.key}`))} label={t(k("recommendedSize"))} />
+        <Rows items={[
+          { label: t(k("chestRange")), value: t(k("chestRangeText"), { min: size.chestMin, max: size.chestMax, mini: toIn(size.chestMin), maxi: toIn(size.chestMax) }) },
+          { label: t(k("coatLevel")), value: t(k(`levelOption.${levelKey}`)) },
+          { label: t(k("walkGuide")), value: t(k(`walkOption.${walkKey}`)) },
+        ]} />
+        {deepChest && <Note>{t(k("deepChestNote"))}</Note>}
+        {slimChest && <Note>{t(k("slimChestNote"))}</Note>}
+        {weather === "wetWindy" && levelKey !== "none" && <Note>{t(k("waterproofNote"))}</Note>}
+        <Note>{t(k("fitNote"))}</Note>
+        <Note>{t(k("vetNote"))}</Note>
+      </div>}
+    />
+  );
+}
+
 /* ─────────── BIRDS ─────────── */
 interface BirdBathProfile {}
 

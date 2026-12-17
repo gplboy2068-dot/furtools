@@ -3637,6 +3637,64 @@
       "placementNote": "Raise the house 10 cm off the ground, face the entrance away from the wind, and use straw only — never blankets or hay."
     }
   },
+  "dog-coat-size-calculator": {
+    "name": "Dog Winter Coat Size Calculator",
+    "description": "Measure your dog's back length and chest girth to get the right winter coat size, then check whether they need a fleece, an insulated coat or no coat at all for the temperature outside.",
+    "ui": {
+      "back": "Back length, neck to tail base (cm)",
+      "chest": "Chest girth, widest point (cm)",
+      "weight": "Dog's weight (kg)",
+      "coat": "Natural coat type",
+      "coatOption": {
+        "short": "short / thin / hairless",
+        "medium": "medium single coat",
+        "thick": "thick double coat"
+      },
+      "age": "Age and health",
+      "ageOption": {
+        "adult": "healthy adult",
+        "vulnerable": "puppy, senior or unwell"
+      },
+      "temp": "Coldest temperature on walks (°C)",
+      "weather": "Typical walk weather",
+      "weatherOption": {
+        "dry": "mostly dry and calm",
+        "wetWindy": "often wet and/or windy"
+      },
+      "recommendedSize": "Recommended coat size",
+      "sizeOption": {
+        "xs": "XS",
+        "s": "S",
+        "m": "M",
+        "l": "L",
+        "xl": "XL",
+        "xxl": "XXL"
+      },
+      "chestRange": "Chest range for this size",
+      "chestRangeText": "{{min}}–{{max}} cm ({{mini}}–{{maxi}} in)",
+      "coatLevel": "Warmth your dog needs",
+      "levelOption": {
+        "none": "No coat needed at this temperature",
+        "optional": "Coat optional — comfort, not necessity",
+        "rainshell": "Waterproof rain shell (warmth is fine)",
+        "fleece": "Fleece or sweater layer",
+        "insulated": "Insulated winter coat",
+        "extreme": "Insulated coat — and keep it very short outside"
+      },
+      "walkGuide": "Time outside",
+      "walkOption": {
+        "normal": "Normal walk length is fine",
+        "watchDog": "Normal walks, but watch for shivering or paw-lifting",
+        "shortOutings": "Short outings (about 15–20 minutes), then warm up indoors",
+        "bathroomOnly": "Bathroom breaks only at this temperature"
+      },
+      "deepChestNote": "Your dog's chest is deep for their back length, so we sized up — chest fit decides. Check the extra back length does not hang over the tail or block toileting, and use the belly strap to take up slack.",
+      "slimChestNote": "Your dog's chest is slim for this size — look for adjustable chest straps or a slim-fit cut so the coat does not twist around while walking.",
+      "waterproofNote": "Wet and windy weather strips warmth fast: choose a waterproof or water-resistant shell, and dry your dog before the next outing — a damp coat insulates poorly.",
+      "fitNote": "Fit check: two fingers of room at the chest, shoulders free to move, back covered to the tail base, no rubbing behind the front legs. Let your dog walk, sit and shake in it before you commit.",
+      "vetNote": "General guidance only, not veterinary advice. Puppies, seniors and dogs with heart, kidney, thyroid or joint problems feel cold sooner — ask your vet how much cold is safe for your dog."
+    }
+  },
   "snuffle-mat-size-calculator": {
     "name": "Snuffle Mat Size & Treat Planner",
     "description": "Size a snuffle mat for your dog by weight, pick a material that survives their chewing style, and plan treats, hiding spots and session length by experience level.",
