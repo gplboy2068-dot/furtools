@@ -1088,6 +1088,45 @@
       "mealItem": "Meal {{n}} — {{time}}"
     }
   },
+  "pet-water-fountain-size-calculator": {
+    "name": "Pet Water Fountain Size Calculator",
+    "description": "Work out the right pet water fountain capacity for your cat or dog from their weight, diet and how often you want to refill — plus how long a fountain you are considering will really last between fills.",
+    "ui": {
+      "species": "Pet",
+      "speciesOption": {
+        "cat": "cat(s)",
+        "dog": "dog(s)"
+      },
+      "count": "Number of pets sharing it",
+      "weight": "Average weight per pet (kg)",
+      "diet": "Main diet",
+      "dietOption": {
+        "dry": "mostly dry food",
+        "mixed": "mixed wet and dry",
+        "wet": "mostly wet food"
+      },
+      "refillDays": "Days you want between refills",
+      "capacity": "Fountain size you are considering (litres)",
+      "recommendedSize": "Recommended fountain size",
+      "litres": "{{v}} L",
+      "over15": "Over 15 L",
+      "dailyDrinking": "Water they drink per day",
+      "mlPerDay": "{{ml}} ml/day",
+      "minimumCapacity": "Minimum capacity for your refill gap",
+      "chosenLasts": "The size you entered lasts",
+      "days": "{{v}} days",
+      "filterChange": "Change the filter",
+      "filterOption": {
+        "twoWeeks": "every 2 weeks",
+        "fourWeeks": "every 4 weeks"
+      },
+      "twoStationsNote": "That is more water than one fountain sensibly holds. Use two stations in different spots instead of one huge tank — fresher water, shorter queues, and a backup if one pump fails.",
+      "multiPetNote": "With several pets sharing, a wide drinking surface matters as much as litres — and a second water station stops one pet guarding the only source.",
+      "weeklyWashNote": "Your fountain holds more than a week of water, but do not stretch it that far: wash it and change the water at least weekly, because biofilm builds up even with a filter.",
+      "cleaningNote": "Top up before the level reaches the minimum line, wash the whole fountain (pump included) weekly, and always keep a plain bowl of fresh water as backup.",
+      "vetNote": "General guidance only, not veterinary advice. A sudden lasting rise in thirst can signal kidney, thyroid or diabetes problems — talk to your vet instead of just sizing up."
+    }
+  },
   "automatic-pet-feeder-planner": {
     "name": "Automatic Pet Feeder Planner",
     "description": "Plan timed-feeder meals for a cat or dog: daily portions from weight, grams per meal, and how many days your feeder's hopper actually covers — plus the minimum hopper size for your trip.",

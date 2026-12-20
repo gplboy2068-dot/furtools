@@ -2195,3 +2195,60 @@ export function TrainingTreatPlanner() {
     />
   );
 }
+
+export function PetWaterFountainCalculator() {
+  const { t } = useTranslation("tools");
+  const [species, setSpecies] = useState("cat");
+  const [count, setCount] = useState(1);
+  const [weight, setWeight] = useState(4.5);
+  const [diet, setDiet] = useState("dry");
+  const [refillDays, setRefillDays] = useState(3);
+  const [capacity, setCapacity] = useState(2.4);
+  // Daily water need uses the same baselines as the Pet Hydration
+  // Calculator (cats 55 ml/kg, dogs 60 ml/kg). Only part of that comes
+  // from drinking: dry food is ~10% moisture so ~90% must be drunk,
+  // mixed feeding ~60%, wet food (75-82% moisture) only ~35%.
+  // A fountain loses ~15% extra to evaporation, splashing and the
+  // filter, and only ~80% of its nominal capacity is usable before
+  // the pump runs near the minimum level - so nominal size must be
+  // daily x 1.15 x days / 0.8. Guards: inputs clamped, never NaN.
+  const safeCount = Math.min(10, Math.max(1, Math.round(Number.isFinite(count) ? count : 1)));
+  const safeWeight = Math.min(90, Math.max(0.5, Number.isFinite(weight) ? weight : 4.5));
+  const safeDays = Math.min(14, Math.max(1, Math.round(Number.isFinite(refillDays) ? refillDays : 3)));
+  const safeCapacity = Math.min(30, Math.max(0.5, Number.isFinite(capacity) ? capacity : 2.4));
+  const mlPerKg = species === "dog" ? 60 : 55;
+  const drinkShare = diet === "wet" ? 0.35 : diet === "mixed" ? 0.6 : 0.9;
+  const dailyMl = safeCount * safeWeight * mlPerKg * drinkShare;
+  const neededL = (dailyMl * 1.15 * safeDays) / 800;
+  const commonSizes = [1.5, 2, 2.4, 3, 3.2, 4, 5, 7, 10, 12, 15];
+  const recommended = commonSizes.find((s) => s >= neededL);
+  const lastsDays = (safeCapacity * 800) / (dailyMl * 1.15);
+  const filterKey = safeCount >= 3 ? "twoWeeks" : "fourWeeks";
+  const k = (s: string) => `pet-water-fountain-size-calculator.ui.${s}`;
+  return (
+    <CalculatorLayout
+      form={<div className="space-y-4">
+        <SelectField label={t(k("species"))} value={species} onChange={setSpecies} options={["cat", "dog"]} optionLabel={(o) => t(k(`speciesOption.${o}`))} />
+        <NumberField label={t(k("count"))} value={count} onChange={setCount} min={1} />
+        <NumberField label={t(k("weight"))} value={weight} onChange={setWeight} min={0} step={0.5} />
+        <SelectField label={t(k("diet"))} value={diet} onChange={setDiet} options={["dry", "mixed", "wet"]} optionLabel={(o) => t(k(`dietOption.${o}`))} />
+        <NumberField label={t(k("refillDays"))} value={refillDays} onChange={setRefillDays} min={1} />
+        <NumberField label={t(k("capacity"))} value={capacity} onChange={setCapacity} min={0} step={0.1} />
+      </div>}
+      result={<div className="space-y-4">
+        <Big value={recommended ? t(k("litres"), { v: recommended }) : t(k("over15"))} label={t(k("recommendedSize"))} />
+        <Rows items={[
+          { label: t(k("dailyDrinking")), value: t(k("mlPerDay"), { ml: Math.round(dailyMl) }) },
+          { label: t(k("minimumCapacity")), value: t(k("litres"), { v: Math.round(neededL * 10) / 10 }) },
+          { label: t(k("chosenLasts")), value: t(k("days"), { v: Math.round(lastsDays * 10) / 10 }) },
+          { label: t(k("filterChange")), value: t(k(`filterOption.${filterKey}`)) },
+        ]} />
+        {!recommended && <Note>{t(k("twoStationsNote"))}</Note>}
+        {safeCount >= 2 && <Note>{t(k("multiPetNote"))}</Note>}
+        {lastsDays > 7 && <Note>{t(k("weeklyWashNote"))}</Note>}
+        <Note>{t(k("cleaningNote"))}</Note>
+        <Note>{t(k("vetNote"))}</Note>
+      </div>}
+    />
+  );
+}

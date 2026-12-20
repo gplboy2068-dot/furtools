@@ -542,6 +542,20 @@ export const TOOLS_SUMMARY: ToolSummary[] = [
     "layout": "generator"
   },
   {
+    "slug": "pet-water-fountain-size-calculator",
+    "name": "Pet Water Fountain Size Calculator",
+    "tagline": "How many litres your cat or dog actually needs",
+    "category": "general",
+    "keywords": [
+      "pet water fountain",
+      "cat water fountain size",
+      "dog water fountain",
+      "how big a water fountain for a cat",
+      "pet fountain capacity"
+    ],
+    "layout": "calculator"
+  },
+  {
     "slug": "automatic-pet-feeder-planner",
     "name": "Automatic Pet Feeder Planner",
     "tagline": "Will your feeder last the trip?",

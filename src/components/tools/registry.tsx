@@ -45,7 +45,7 @@ import {
   ReptileHumidityGuide, ReptileBaskingGuide, BeardedDragonFood,
   HorseBlanketSize, HorseStallSize, HorseHoofTrimming,
   ChickenFeed, GoatWater, SheepFeed, DuckFeed,
-  PetHydrationCalculator, TrainingTreatPlanner,
+  PetHydrationCalculator, TrainingTreatPlanner, PetWaterFountainCalculator,
 } from "@/components/tools/species-tools-2";
 import {
   DogSwimTimeCalculator, DogCarTravelPlanner, DogParkVisitTracker, DogCrateTrainingSchedule,
@@ -272,6 +272,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "duck-feed-calculator": DuckFeed,
   "pet-hydration-calculator": PetHydrationCalculator,
   "training-treat-planner": TrainingTreatPlanner,
+  "pet-water-fountain-size-calculator": PetWaterFountainCalculator,
 
   // Batch 4 — +20 tools
   "dog-swim-time-calculator": DogSwimTimeCalculator,
