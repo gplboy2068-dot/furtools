@@ -3734,6 +3734,52 @@
       "vetNote": "General guidance only, not veterinary advice. Puppies, seniors and dogs with heart, kidney, thyroid or joint problems feel cold sooner — ask your vet how much cold is safe for your dog."
     }
   },
+  "dog-playpen-size-calculator": {
+    "name": "Dog Playpen Size Calculator",
+    "description": "Work out the right dog playpen size from your dog's weight, age and how the pen will be used — floor area, panel height, how many panels to buy and which material survives your dog.",
+    "ui": {
+      "weight": "Dog's weight (kg) — adult weight for a puppy",
+      "age": "Age",
+      "ageOption": {
+        "puppy": "puppy",
+        "adult": "adult",
+        "senior": "senior"
+      },
+      "use": "How will the pen be used?",
+      "useOption": {
+        "pottyPlay": "puppy potty-and-play pen",
+        "confinement": "indoor safe space",
+        "outdoor": "outdoor pen"
+      },
+      "hours": "Longest stretch in the pen (hours)",
+      "jumper": "Jumping and climbing",
+      "jumperOption": {
+        "calm": "calm, stays put",
+        "normal": "normal",
+        "jumper": "jumper or climber"
+      },
+      "dogs": "Number of dogs in the pen",
+      "panelWidth": "Panel width (cm) — 61 is standard",
+      "recommended": "Panels you need",
+      "panelsValue": "{{panels}} panels (buy a {{set}}-panel set)",
+      "floorArea": "Floor area",
+      "areaText": "{{area}} m² (about {{side}} × {{side}} m square)",
+      "height": "Panel height",
+      "heightText": "{{cm}} cm ({{inch}} in)",
+      "material": "Material",
+      "materialOption": {
+        "metal": "metal wire, anchored",
+        "metalOrHeavyPlastic": "metal wire or heavy plastic",
+        "fabricOrMetal": "fabric (calm puppies only) or metal"
+      },
+      "jumperNote": "For a jumper or climber, height alone may not hold them: anchor the pen so it cannot tip or walk, keep furniture they can launch from away from the sides, and consider a pen with a top cover — or a crate — if they keep getting out.",
+      "puppyNote": "Size the height for the adult dog, not today's puppy, and set the pen up in zones: bed at one end, toilet area as far from the bed as possible. Check bar spacing — a puppy head must not fit through.",
+      "seniorNote": "For a senior dog choose a pen with a low-threshold door they can step through without jumping, non-slip flooring inside, and room to turn without backing up.",
+      "outdoorNote": "Outdoors, anchor the pen with stakes or weights, always provide shade and water, and supervise: a playpen is not a fence and will not stop digging under or climbing over.",
+      "longHoursNote": "That is a long stretch alone even in a big pen. Arrange a midday break for toilet, water and company — a pen buys space, not time.",
+      "safetyNote": "Remove collars with dangling tags that can snag on bars, keep cords out of reach, and check daily for bent bars and loose clips. General guidance only — a dog that panics or injures itself escaping needs a vet or qualified behaviourist, not a taller pen."
+    }
+  },
   "snuffle-mat-size-calculator": {
     "name": "Snuffle Mat Size & Treat Planner",
     "description": "Size a snuffle mat for your dog by weight, pick a material that survives their chewing style, and plan treats, hiding spots and session length by experience level.",

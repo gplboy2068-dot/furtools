@@ -2562,6 +2562,20 @@ export const TOOLS_SUMMARY: ToolSummary[] = [
     "layout": "calculator"
   },
   {
+    "slug": "dog-playpen-size-calculator",
+    "name": "Dog Playpen Size Calculator",
+    "tagline": "How many panels, how tall, how much floor space",
+    "category": "dogs",
+    "keywords": [
+      "dog playpen",
+      "puppy playpen",
+      "dog playpen size",
+      "how big should a puppy pen be",
+      "dog pen panels"
+    ],
+    "layout": "calculator"
+  },
+  {
     "slug": "snuffle-mat-size-calculator",
     "name": "Snuffle Mat Size & Treat Planner",
     "tagline": "Right-size mat, right number of treats",

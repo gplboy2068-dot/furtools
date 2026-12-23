@@ -670,6 +670,73 @@ export function DogCoatSizeCalculator() {
   );
 }
 
+export function DogPlaypenSizeCalculator() {
+  const { t } = useTranslation("tools");
+  const [weight, setWeight] = useState(12);
+  const [age, setAge] = useState("adult");
+  const [use, setUse] = useState("confinement");
+  const [hours, setHours] = useState(3);
+  const [jumper, setJumper] = useState("normal");
+  const [dogs, setDogs] = useState(1);
+  const [panelWidth, setPanelWidth] = useState(61);
+  // Floor area starts from a weight band (room to stand, turn, lie fully
+  // stretched and move away from a water bowl), then scales for how the
+  // pen is used: a puppy potty-and-play pen needs separate sleep and
+  // toilet zones (+40%), an outdoor pen is for moving around (+30%), and
+  // longer stretches alone need more room (+10% over 2h, +25% over 4h,
+  // +40% over 6h). Each extra dog adds 60% - dogs share space but still
+  // need their own resting spot. Height follows weight, +15 cm for a
+  // known jumper or climber, snapped up to the common panel heights
+  // (61/76/91/107/122 cm = 24/30/36/42/48 in). Panels assume a square
+  // layout; sets are usually sold as 8 or 16. Guards: clamped, no NaN.
+  const safeWeight = Math.min(90, Math.max(0.5, Number.isFinite(weight) ? weight : 12));
+  const safeHours = Math.min(12, Math.max(0.5, Number.isFinite(hours) ? hours : 3));
+  const safeDogs = Math.min(6, Math.max(1, Math.round(Number.isFinite(dogs) ? dogs : 1)));
+  const safePanel = Math.min(120, Math.max(30, Number.isFinite(panelWidth) ? panelWidth : 61));
+  const baseArea = safeWeight < 5 ? 1.0 : safeWeight < 10 ? 1.8 : safeWeight < 20 ? 2.7 : safeWeight < 35 ? 3.6 : 4.5;
+  const useMult = use === "pottyPlay" ? 1.4 : use === "outdoor" ? 1.3 : 1.0;
+  const hoursMult = safeHours > 6 ? 1.4 : safeHours > 4 ? 1.25 : safeHours > 2 ? 1.1 : 1.0;
+  const area = baseArea * useMult * hoursMult * (1 + (safeDogs - 1) * 0.6);
+  const side = Math.sqrt(area);
+  const panels = Math.ceil((4 * side * 100) / safePanel);
+  const buySet = Math.ceil(panels / 8) * 8;
+  const baseHeight = safeWeight < 5 ? 60 : safeWeight < 15 ? 75 : safeWeight < 30 ? 90 : 105;
+  const needHeight = baseHeight + (jumper === "jumper" ? 15 : 0);
+  const commonHeights = [61, 76, 91, 107, 122];
+  const height = commonHeights.find((h) => h >= needHeight) ?? 122;
+  const materialKey = use === "outdoor" || safeWeight >= 20 || jumper === "jumper" ? "metal"
+    : safeWeight < 10 ? "fabricOrMetal" : "metalOrHeavyPlastic";
+  const k = (s: string) => `dog-playpen-size-calculator.ui.${s}`;
+  const r1 = (v: number) => Math.round(v * 10) / 10;
+  return (
+    <CalculatorLayout
+      form={<div className="space-y-4">
+        <NumberField label={t(k("weight"))} value={weight} onChange={setWeight} min={0} step={0.5} />
+        <SelectField label={t(k("age"))} value={age} onChange={setAge} options={["puppy", "adult", "senior"]} optionLabel={(o) => t(k(`ageOption.${o}`))} />
+        <SelectField label={t(k("use"))} value={use} onChange={setUse} options={["pottyPlay", "confinement", "outdoor"]} optionLabel={(o) => t(k(`useOption.${o}`))} />
+        <NumberField label={t(k("hours"))} value={hours} onChange={setHours} min={0} step={0.5} />
+        <SelectField label={t(k("jumper"))} value={jumper} onChange={setJumper} options={["calm", "normal", "jumper"]} optionLabel={(o) => t(k(`jumperOption.${o}`))} />
+        <NumberField label={t(k("dogs"))} value={dogs} onChange={setDogs} min={1} />
+        <NumberField label={t(k("panelWidth"))} value={panelWidth} onChange={setPanelWidth} min={0} />
+      </div>}
+      result={<div className="space-y-4">
+        <Big value={t(k("panelsValue"), { panels, set: buySet })} label={t(k("recommended"))} />
+        <Rows items={[
+          { label: t(k("floorArea")), value: t(k("areaText"), { area: r1(area), side: r1(side) }) },
+          { label: t(k("height")), value: t(k("heightText"), { cm: height, inch: Math.round(height / 2.54) }) },
+          { label: t(k("material")), value: t(k(`materialOption.${materialKey}`)) },
+        ]} />
+        {jumper === "jumper" && <Note>{t(k("jumperNote"))}</Note>}
+        {age === "puppy" && <Note>{t(k("puppyNote"))}</Note>}
+        {age === "senior" && <Note>{t(k("seniorNote"))}</Note>}
+        {use === "outdoor" && <Note>{t(k("outdoorNote"))}</Note>}
+        {safeHours > 6 && <Note>{t(k("longHoursNote"))}</Note>}
+        <Note>{t(k("safetyNote"))}</Note>
+      </div>}
+    />
+  );
+}
+
 /* ─────────── BIRDS ─────────── */
 interface BirdBathProfile {}
 
