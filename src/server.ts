@@ -79,9 +79,21 @@ export default {
     //   Google still chase it under /tools/ where it 404s.
     // - /tools/paw-licking-causes: a long-removed tool URL; the symptom checker
     //   is the closest live equivalent (paw licking is a symptom it covers).
+    // 2026-12-25 GSC cleanup (258-URL drilldown; the rest was /assets/*.js
+    // and route-pattern junk where 404 is correct):
+    // - /tools/wet-vs-dry-cat-food: comparison lives as a blog post.
+    // - /tools/rabbit-litter-box-size: covered by the rabbit litter boxes review.
+    // - /foods/crab-cakes: no such food page; crab is the closest live page.
+    // - /en, /de, /ar: bare locale roots with no pages behind them.
     const LEGACY_REDIRECTS: Record<string, string> = {
       "/tools/pet-emergency-kit-guide": "/blog/pet-emergency-kit-guide",
       "/tools/paw-licking-causes": "/tools/pet-symptom-checker",
+      "/tools/wet-vs-dry-cat-food": "/blog/wet-vs-dry-cat-food",
+      "/tools/rabbit-litter-box-size": "/reviews/best-rabbit-litter-boxes",
+      "/foods/crab-cakes": "/foods/crab",
+      "/en": "/",
+      "/de": "/",
+      "/ar": "/",
     };
     const legacyTarget = LEGACY_REDIRECTS[url.pathname];
     if (legacyTarget) {
