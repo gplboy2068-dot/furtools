@@ -737,6 +737,80 @@ export function DogPlaypenSizeCalculator() {
   );
 }
 
+export function LitterBoxSizeCalculator() {
+  const { t } = useTranslation("tools");
+  const [weight, setWeight] = useState(4);
+  const [bodyLength, setBodyLength] = useState(0);
+  const [cats, setCats] = useState(1);
+  const [age, setAge] = useState("adult");
+  const [style, setStyle] = useState("open");
+  const [digging, setDigging] = useState("normal");
+  const [material, setMaterial] = useState("either");
+  // Vet guidance (AAFP / International Cat Care): the box interior should be
+  // at least 1.5x the cat's body length, nose to base of tail, so the cat can
+  // turn, dig and cover without touching the sides; width about 0.62x that
+  // length. Body length is estimated from weight when not measured. The
+  // result snaps up to the sizes boxes are actually sold in (S 45x35 ...
+  // XXL 76x56 cm); beyond XXL a storage tote is the honest answer. Wall
+  // height follows style, +8 cm for a litter-kicker in an open box. Litter
+  // depth 5/6/8 cm by digging style gives volume and weight per fill
+  // (clumping clay ~0.9 kg/L). Boxes = cats + 1. Material maths: plastic
+  // ~$15 replaced yearly as scratches hold odour, stainless ~$45 once -
+  // payback about 3 years. Guards: clamped, no NaN.
+  const safeWeight = Math.min(20, Math.max(0.3, Number.isFinite(weight) ? weight : 4));
+  const safeBody = Math.min(90, Math.max(0, Number.isFinite(bodyLength) ? bodyLength : 0));
+  const safeCats = Math.min(10, Math.max(1, Math.round(Number.isFinite(cats) ? cats : 1)));
+  const estBody = safeWeight <= 1.5 ? 26 : safeWeight <= 2.5 ? 33 : safeWeight <= 4 ? 40
+    : safeWeight <= 5.5 ? 44 : safeWeight <= 7.5 ? 50 : safeWeight <= 10 ? 56 : 62;
+  const body = safeBody > 0 ? safeBody : estBody;
+  const minLength = Math.ceil(1.5 * body);
+  const minWidth = Math.ceil(0.62 * 1.5 * body);
+  const sizes: Array<[number, number, string]> = [
+    [45, 35, "S"], [52, 40, "M"], [60, 46, "L"], [66, 51, "XL"], [76, 56, "XXL"],
+  ];
+  const found = sizes.find(([l, w]) => l >= minLength && w >= minWidth);
+  const [boxL, boxW, sizeName] = found ?? [76, 56, "XXL+"];
+  const baseWall = style === "highSided" ? 25 : style === "covered" ? 40 : style === "topEntry" ? 38 : 13;
+  const wall = baseWall + (digging === "kicker" && (style === "open" || style === "highSided") ? 8 : 0);
+  const depth = digging === "kicker" ? 8 : digging === "gentle" ? 5 : 6;
+  const litres = (boxL * boxW * depth) / 1000;
+  const kg = litres * 0.9;
+  const boxes = safeCats + 1;
+  const materialKey = material === "stainless" ? "stainlessPick" : material === "plastic" ? "plasticPick" : "eitherPick";
+  const k = (s: string) => `litter-box-size-calculator.ui.${s}`;
+  const r1 = (v: number) => Math.round(v * 10) / 10;
+  return (
+    <CalculatorLayout
+      form={<div className="space-y-4">
+        <NumberField label={t(k("weight"))} value={weight} onChange={setWeight} min={0} step={0.1} />
+        <NumberField label={t(k("bodyLength"))} value={bodyLength} onChange={setBodyLength} min={0} />
+        <NumberField label={t(k("cats"))} value={cats} onChange={setCats} min={1} />
+        <SelectField label={t(k("age"))} value={age} onChange={setAge} options={["kitten", "adult", "senior"]} optionLabel={(o) => t(k(`ageOption.${o}`))} />
+        <SelectField label={t(k("style"))} value={style} onChange={setStyle} options={["open", "highSided", "covered", "topEntry"]} optionLabel={(o) => t(k(`styleOption.${o}`))} />
+        <SelectField label={t(k("digging"))} value={digging} onChange={setDigging} options={["gentle", "normal", "kicker"]} optionLabel={(o) => t(k(`diggingOption.${o}`))} />
+        <SelectField label={t(k("material"))} value={material} onChange={setMaterial} options={["either", "stainless", "plastic"]} optionLabel={(o) => t(k(`materialOption.${o}`))} />
+      </div>}
+      result={<div className="space-y-4">
+        <Big value={t(k("sizeValue"), { l: boxL, w: boxW, size: sizeName })} label={t(k("recommended"))} />
+        <Rows items={[
+          { label: t(k("minimum")), value: t(k("minimumText"), { l: minLength, w: minWidth, body }) },
+          { label: t(k("wall")), value: t(k("wallText"), { cm: wall }) },
+          { label: t(k("litterPerFill")), value: t(k("litterText"), { depth, litres: r1(litres), kg: r1(kg) }) },
+          { label: t(k("boxes")), value: t(k("boxesText"), { boxes, cats: safeCats }) },
+          { label: t(k("materialVerdict")), value: t(k(materialKey)) },
+          { label: t(k("fiveYear")), value: t(k("fiveYearText")) },
+        ]} />
+        {!found && <Note>{t(k("toteNote"))}</Note>}
+        {age === "kitten" && <Note>{t(k("kittenNote"))}</Note>}
+        {age === "senior" && <Note>{t(k("seniorNote"))}</Note>}
+        {(style === "covered" || style === "topEntry") && <Note>{t(k("coveredNote"))}</Note>}
+        {digging === "kicker" && <Note>{t(k("kickerNote"))}</Note>}
+        <Note>{t(k("vetNote"))}</Note>
+      </div>}
+    />
+  );
+}
+
 /* ─────────── BIRDS ─────────── */
 interface BirdBathProfile {}
 

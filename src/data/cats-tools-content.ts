@@ -727,6 +727,51 @@ export const ENRICHED_CAT_TOOLS: Record<string, EnrichedToolContent> = {
       }
     ]
   },
+  "litter-box-size-calculator": {
+    "howItWorks": "### Litter Box Size: The 1.5x Rule, and Why Stainless Steel Is Trending\n\n\"Stainless steel litter box\" reached about **90,500 US searches in November 2026, up 22% year on year**, and topped December's trending pet-product lists — because owners have worked out two things at once: most litter boxes are **too small**, and plastic boxes **hold smell** no matter how you scrub them. This calculator sizes the box properly first, then runs the material maths.\n\n#### 1. The 1.5x Rule: Size From the Cat, Not the Shelf\n\nVet guidance from the AAFP and International Cat Care is simple: the **inside** of the box should be at least **1.5 times your cat's body length, nose to base of tail**, so the cat can turn around, dig and cover without touching the sides. Width should be roughly 0.62 times that length. Measure your cat if you can; otherwise body length tracks weight closely enough:\n\n```\n1.2 kg kitten:  ~26 cm body → 39 cm minimum → Small 45x35\n4 kg adult:     ~40 cm body → 60 cm minimum → Large 60x46\n5 kg adult:     ~44 cm body → 66 cm minimum → XL 66x51\n8 kg Maine Coon: ~56 cm body → 84 cm minimum → beyond XXL\n```\n\nThe uncomfortable part: most boxes sold as \"large\" measure 50-55 cm inside, which suits a cat of about 3 kg. An average 4-5 kg cat in a standard box is toileting in a space it cannot properly turn in, and a box that feels cramped or smells wrong is one of the commonest reasons cats start going elsewhere. Always check **interior** dimensions — rims and lids inflate the numbers on the listing. For a Maine Coon or other giant breed, even XXL 76x56 cm stainless boxes fall short of the rule; the honest answer is the largest XXL you can find or a smooth-sided storage tote with a low entry cut into one side.\n\n#### 2. Walls, Depth and the Litter Budget\n\nWall height follows style and digging: about **13 cm** for a plain open tray, **25 cm** for high-sided, around **38-40 cm** for covered and top-entry, plus **8 cm** if your cat kicks litter out of an open box. Kittens need a low entry of about 8 cm they can climb over; seniors and arthritic cats need a low front around 10 cm and no jumping — a senior missing the box may be in pain, not being difficult.\n\nLitter depth should be **5-8 cm**: 5 for gentle diggers, 6 as standard, 8 for kickers, so the cat can dig and cover without hitting the bottom. Depth in a big box adds up — a Large 60x46 cm box at 6 cm holds about **16.6 litres, roughly 15 kg of clumping clay**, per fill. That is the number to budget litter purchases against, and a reason to scoop daily and top up rather than dump and refill.\n\n#### 3. How Many Boxes, and Where\n\nThe rule is **one box per cat plus one spare**, in different quiet locations — two boxes side by side count as one to a cat. Multi-floor homes need at least one per floor, away from food and water, somewhere the cat cannot be ambushed by a dog or another cat. Every box should be sized for the biggest cat who uses it. Our [Cat Litter Box Count Calculator](/tools/cat-litter-box-count-calculator) covers placement in more detail.\n\n#### 4. Stainless Steel vs Plastic: The Three-Year Payback\n\nPlastic is cheap and light, but claws scratch it, and the scratches hold odour and bacteria that washing cannot remove. Cats smell that long before you do, which is why a plastic box should be **replaced roughly every year**. Stainless steel does not scratch or absorb smell, rinses clean, and does not need replacing:\n\n```\nPlastic:   ~$15 a box, replaced yearly  → about $75 over 5 years\nStainless: ~$45 a box, bought once      → about $45 over 5 years\nPayback:   roughly 3 years, then stainless keeps saving\n```\n\nThe trade-offs are real: stainless is heavier, feels colder underfoot at first, and comes in fewer covered or top-entry shapes — most are open or high-sided trays, which happens to be what most cats prefer anyway. Covered and top-entry boxes trap odour inside and some cats refuse them outright; whatever style you choose, keep at least one plain open box available. If you stay with plastic, replace it on schedule and treat any smell that survives washing as the box telling you it is done.\n\n#### 5. When Size Is Not the Problem\n\nA sudden change in litter habits is not always about the box. Straining, crying, frequent small wees, blood in urine, or a male cat who **cannot urinate at all** need a vet promptly — the last is an emergency. Arthritis, kidney disease and urinary infection all show up first at the litter box. Size the box right, keep it clean and quiet, and let a vet rule out the medical side.\n\n> **Note:** This tool gives general sizing guidance, not veterinary advice. Sudden litter-box changes, straining or inability to urinate need a vet — a blocked male cat is an emergency.\n\nCount and place boxes with the [Cat Litter Box Count Calculator](/tools/cat-litter-box-count-calculator), budget litter with the [Cat Litter Calculator](/tools/cat-litter-calculator), learn the warning signs in [Cat Litter Red Flags](/blog/cat-litter-red-flags), and size the water side with the [Pet Water Fountain Size Calculator](/tools/pet-water-fountain-size-calculator).",
+    "faqs": [
+      {
+        "q": "How big should a litter box be?",
+        "a": "At least 1.5 times your cat's body length (nose to base of tail) inside — 60 cm for a 4 kg cat, 66 cm at 5 kg. Most 'large' boxes are 50-55 cm inside, too small for most adults. Measure the interior, not the rim."
+      },
+      {
+        "q": "Are stainless steel litter boxes worth it?",
+        "a": "Usually yes: about 90,500 US searches a month in November 2026, up 22% year on year. Plastic scratches and holds odour, so it needs replacing roughly yearly (~$15); stainless (~$45) does not scratch or absorb smell and pays for itself in about three years."
+      },
+      {
+        "q": "How many litter boxes do I need?",
+        "a": "One per cat plus one spare, in different quiet locations — side-by-side boxes count as one. At least one per floor in multi-floor homes, sized for the biggest cat."
+      },
+      {
+        "q": "How deep should litter be?",
+        "a": "5-8 cm: 5 for gentle diggers, 6 standard, 8 for kickers. A Large 60x46 cm box at 6 cm holds about 16.6 litres, roughly 15 kg of clumping clay per fill."
+      },
+      {
+        "q": "Open, covered or top-entry?",
+        "a": "Most cats prefer open — they can see around them and odour does not concentrate. Covered and top-entry suit owners but trap smell and some cats refuse them. Keep at least one plain open box."
+      },
+      {
+        "q": "My cat kicks litter everywhere. What helps?",
+        "a": "Higher walls (25 cm+), deeper litter, a mat at the exit, and enough floor area that digging is not against a wall. A too-small box is a common hidden cause of scatter."
+      },
+      {
+        "q": "What size for a Maine Coon?",
+        "a": "An 8 kg Maine Coon needs about 84 cm of interior length by the 1.5x rule — beyond almost every box sold. Use the largest XXL stainless (76x56 cm) or a storage tote with a low entry cut in one side."
+      },
+      {
+        "q": "Kitten and senior boxes — what changes?",
+        "a": "Kittens: low entry about 8 cm, size up as they grow or buy adult size with a step. Seniors: low front entry about 10 cm, no top-entry, a box on every floor. Missing the box can be pain."
+      },
+      {
+        "q": "How often should I replace a plastic litter box?",
+        "a": "Roughly every year, sooner if it smells after washing or shows deep scratches — scratches hold odour and bacteria cats can smell. Stainless steel avoids the cycle and can last the cat's lifetime."
+      },
+      {
+        "q": "My cat stopped using the box. Is it the size?",
+        "a": "It can be — too small, dirty, badly placed or a disliked cover. But sudden changes can be medical: infection, crystals, arthritis, kidney disease. Straining or a male cat unable to urinate needs a vet now. General information, not veterinary advice."
+      }
+    ]
+  },
   "cat-litter-box-count-calculator": {
     "howItWorks": "### Feline Elimination Ethology, Territorial Resource Dispersion, and Inappropriate Urination\n\nIn feline behavioral medicine, litter box configuration is the primary environmental determinant of urinary health. Domestic cats are both solitary predators and prey animals; **elimination is a vulnerable behavioral state that requires unobstructed sightlines, rapid escape routes, and scent-neutral territories**.\n\nInappropriate elimination (urinating or defecating outside the box) is the **#1 behavioral reason cats are relinquished to shelters**, almost always stemming from **box deficit, poor spatial distribution, or unaddressed medical pain**.\n\nUnder clinical feline environmental guidelines established by the [American Association of Feline Practitioners (AAFP)](https://catvets.com) and the [International Cat Care (iCatCare)](https://icatcare.org):\n\n```\nThe Golden Feline Litter Box Architecture Matrix:\n- The Mandatory N+1 Rule: Total Litter Boxes = Total Cats + 1 (e.g., 2 cats = 3 boxes | 3 cats = 4 boxes)\n- Multi-Floor Spatial Distribution: At least ONE box per floor/level of the home\n- Minimum Box Dimensions: Length ≥ 1.5× Cat's Length (from nose to base of tail)\n- Entry Height: Standard adult 4–6 inches | Senior/Arthritic 2.5–3.0 inches\n```\n\n### The Multi-Box Distribution Fallacy\n\nPlacing three litter boxes side-by-side in the same basement or laundry room **counts as only ONE single litter box location in a cat's territorial perception**:\n- A dominant cat can easily block the doorway or hallway, trapping subordinate cats and forcing them to eliminate on upstairs carpets.\n- **The Rule**: Boxes must be placed in **completely separate, visually isolated rooms** on different levels of the home.\n\nCalculate monthly substrate needs with [Cat Litter Calculator](/tools/cat-litter-calculator), evaluate multi-cat household budgets via [Cat Cost Calculator](/tools/cat-cost-calculator), manage senior care using [Cat Age Calculator](/tools/cat-age-calculator), and explore feline environmental needs at [AAFP](https://catvets.com).",
     "faqs": [

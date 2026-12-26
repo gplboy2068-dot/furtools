@@ -38,7 +38,7 @@ import {
 } from "@/components/tools/species-tools";
 import {
   DogPoopBagCalculator, DogCrateSize, DogStrollerSize, DogBedStairsCalculator, MobileDogGroomingCostCalculator, DogCollarSize, DogEarCleaningSchedule, DogDentalSchedule,
-  CatHairballRisk, CatScratchingPostSelector, CatCarrierSize, CatCatioSize, OutdoorCatHouseSize, HeatedPetBedCalculator, SnuffleMatSizeCalculator, DogCoatSizeCalculator, DogPlaypenSizeCalculator,
+  CatHairballRisk, CatScratchingPostSelector, CatCarrierSize, CatCatioSize, OutdoorCatHouseSize, HeatedPetBedCalculator, SnuffleMatSizeCalculator, DogCoatSizeCalculator, DogPlaypenSizeCalculator, LitterBoxSizeCalculator,
   BirdBathFrequency, BirdFlightSpace, BirdToyRotation,
   FishQuarantineTimer, AquariumPlantCount, AquariumSubstrate, AquariumCO2,
   HamsterWheelSize, FerretCageSize, GuineaPigCageSize, RabbitLitterTrainingGuide,
@@ -154,6 +154,7 @@ export const TOOL_COMPONENTS: Record<string, ComponentType> = {
   "cat-grooming-schedule": () => <GroomingSchedule species="cat" slug="cat-grooming-schedule" />,
   "cat-play-time-calculator": CatPlayTimeCalculator,
   "cat-litter-box-count-calculator": CatLitterBoxCount,
+  "litter-box-size-calculator": LitterBoxSizeCalculator,
 
   // Birds
   "bird-cage-size-calculator": BirdCageSize,

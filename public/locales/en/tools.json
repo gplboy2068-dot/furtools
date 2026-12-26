@@ -3329,6 +3329,62 @@
       "refHypothermiaBody": "Use fluid warmers or warm IV lines when administering fluids post-surgery to prevent anesthesia-induced hypothermia, which delays drug clearance and prolongs recovery times."
     }
   },
+  "litter-box-size-calculator": {
+    "name": "Litter Box Size Calculator",
+    "description": "Work out the litter box size your cat actually needs from body length and weight — minimum interior dimensions, wall height, litter per fill, how many boxes, and whether a stainless steel litter box beats plastic on cost.",
+    "ui": {
+      "weight": "Cat's weight (kg) — biggest cat if several",
+      "bodyLength": "Body length, nose to tail base (cm) — 0 to estimate from weight",
+      "cats": "Number of cats",
+      "age": "Age and mobility",
+      "ageOption": {
+        "kitten": "kitten",
+        "adult": "adult",
+        "senior": "senior / stiff joints"
+      },
+      "style": "Box style",
+      "styleOption": {
+        "open": "open tray",
+        "highSided": "high-sided open",
+        "covered": "covered / hooded",
+        "topEntry": "top-entry"
+      },
+      "digging": "Digging style",
+      "diggingOption": {
+        "gentle": "gentle",
+        "normal": "normal",
+        "kicker": "kicks litter out"
+      },
+      "material": "Material",
+      "materialOption": {
+        "either": "not sure — advise me",
+        "stainless": "stainless steel",
+        "plastic": "plastic"
+      },
+      "recommended": "Recommended box size (interior)",
+      "sizeValue": "{{l}} × {{w}} cm ({{size}})",
+      "minimum": "Minimum interior",
+      "minimumText": "{{l}} × {{w}} cm for a {{body}} cm body (1.5× rule)",
+      "wall": "Wall height",
+      "wallText": "{{cm}} cm",
+      "litterPerFill": "Litter per fill",
+      "litterText": "{{depth}} cm deep ≈ {{litres}} L (about {{kg}} kg clumping clay)",
+      "boxes": "Boxes to have",
+      "boxesText": "{{boxes}} boxes for {{cats}} cat(s) — cats + 1 rule",
+      "materialVerdict": "Material verdict",
+      "stainlessPick": "Stainless steel — no scratches, no absorbed odour, rinses clean",
+      "plasticPick": "Plastic — replace about yearly as scratches hold odour",
+      "eitherPick": "Stainless steel usually wins — see the 5-year cost",
+      "fiveYear": "5-year cost per box",
+      "fiveYearText": "Plastic ≈ $75 (5 × $15) vs stainless ≈ $45 once — payback about 3 years",
+      "toteNote": "Your cat is bigger than the largest litter boxes sold. Use the biggest XXL stainless box you can find (76 × 56 cm) or a smooth-sided storage tote with a low entry cut into one side, and replace a plastic tote when it scratches.",
+      "kittenNote": "Kittens need a low entry they can climb over (about 8 cm) and will outgrow a small box within months — buy the adult size with a step, or plan to size up. Keep a box near where the kitten sleeps and plays.",
+      "seniorNote": "For a senior or arthritic cat, choose a low front entry (about 10 cm), avoid top-entry and high jumps, and put a box on every floor the cat uses. Missing the box can be pain, not behaviour.",
+      "coveredNote": "Covered and top-entry boxes trap odour inside and some cats refuse them. Keep at least one plain open box available, and if toileting elsewhere starts, remove the cover first.",
+      "kickerNote": "For a litter kicker: higher walls, deeper litter, a mat at the exit, and enough floor area that digging does not happen against a wall. A too-small box is a common hidden cause of scatter.",
+      "vetNote": "General information only, not veterinary advice. A sudden change in litter habits can be medical — straining, crying, frequent small wees or blood need a vet promptly, and a male cat who cannot urinate is an emergency."
+    }
+  },
   "cat-litter-box-count-calculator": {
     "name": "Cat Litter Box Count Calculator",
     "description": "The classic rule is 1 box per cat + 1 spare — spread across floors and quiet areas.",

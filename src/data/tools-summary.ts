@@ -1270,6 +1270,20 @@ export const TOOLS_SUMMARY: ToolSummary[] = [
     "layout": "calculator"
   },
   {
+    "slug": "litter-box-size-calculator",
+    "name": "Litter Box Size Calculator",
+    "tagline": "The right box size, wall height and material for your cat",
+    "category": "cats",
+    "keywords": [
+      "litter box size",
+      "stainless steel litter box",
+      "how big should a litter box be",
+      "large litter box for big cats",
+      "litter box dimensions"
+    ],
+    "layout": "calculator"
+  },
+  {
     "slug": "cat-litter-box-count-calculator",
     "name": "Cat Litter Box Count Calculator",
     "tagline": "How many boxes you need",
