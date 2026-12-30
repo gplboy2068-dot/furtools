@@ -1258,7 +1258,22 @@ export default {
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      const normalized = await normalizeCatastrophicSsrResponse(response);
+      // HTML kabhi cache mat karo (30 Dec 2026 stale-chunk fix): purana
+      // cached HTML delete ho chuke hashed chunks mangta hai aur page
+      // toot jata hai. Hashed /assets/* files static layer se long
+      // immutable cache par rehti hain, unhe yahan chhua nahi gaya.
+      const contentType = normalized.headers.get("content-type") || "";
+      if (contentType.includes("text/html")) {
+        const headers = new Headers(normalized.headers);
+        headers.set("cache-control", "no-cache, must-revalidate");
+        return new Response(normalized.body, {
+          status: normalized.status,
+          statusText: normalized.statusText,
+          headers,
+        });
+      }
+      return normalized;
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {
