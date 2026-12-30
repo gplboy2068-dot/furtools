@@ -1,5 +1,6 @@
 // Cloudflare D1 Database Client and Helper functions
 import { getD1 } from "./cloudflare-context";
+import { FOOD_CONTENT_OVERRIDES } from "@/data/food-content-overrides";
 
 export interface D1BlogPost {
   id: string;
@@ -136,6 +137,15 @@ export async function getDbBreedBySlug(slug: string): Promise<any | null> {
   }
 }
 
+
+// Deep-content overrides (src/data/food-content-overrides.ts) win over the D1
+// row for content fields; identity fields (id/slug/name/category/image) stay
+// from D1. See that file for why overrides exist instead of D1 writes.
+function applyFoodOverride(f: any): any {
+  const o = FOOD_CONTENT_OVERRIDES[f?.slug as string];
+  return o ? { ...f, ...o } : f;
+}
+
 export async function getDbFoods(): Promise<any[]> {
   const db = getD1();
   if (!db) return [];
@@ -150,7 +160,7 @@ export async function getDbFoods(): Promise<any[]> {
       related_food_slugs: typeof f.related_food_slugs === 'string' ? safeJsonParse(f.related_food_slugs, []) : (f.related_food_slugs || []),
       faqs: typeof f.faqs === 'string' ? safeJsonParse(f.faqs, []) : (f.faqs || []),
       keywords: typeof f.keywords === 'string' ? safeJsonParse(f.keywords, []) : (f.keywords || []),
-    }));
+    })).map(applyFoodOverride);
   } catch (err) {
     console.warn("D1 getDbFoods error:", err);
     return [];
@@ -166,7 +176,7 @@ export async function getDbFoodBySlug(slug: string): Promise<any | null> {
       .bind(slug)
       .first();
     if (!f) return null;
-    return {
+    const parsed = {
       ...f,
       species_safety: typeof f.species_safety === 'string' ? safeJsonParse(f.species_safety, {}) : (f.species_safety || {}),
       alternatives: typeof f.alternatives === 'string' ? safeJsonParse(f.alternatives, []) : (f.alternatives || []),
@@ -174,6 +184,7 @@ export async function getDbFoodBySlug(slug: string): Promise<any | null> {
       faqs: typeof f.faqs === 'string' ? safeJsonParse(f.faqs, []) : (f.faqs || []),
       keywords: typeof f.keywords === 'string' ? safeJsonParse(f.keywords, []) : (f.keywords || []),
     };
+    return applyFoodOverride(parsed);
   } catch (err) {
     console.warn(`D1 getDbFoodBySlug error (${slug}):`, err);
     return null;

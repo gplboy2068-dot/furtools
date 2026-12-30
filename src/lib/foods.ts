@@ -32,6 +32,13 @@ const COLS =
   "id,slug,name,category,image_url,species_safety,short_answer,benefits,risks,symptoms,vet_advice,alternatives,related_food_slugs,faqs,keywords,updated_at";
 
 import { FALLBACK_FOODS } from "@/data/fallback-foods";
+import { FOOD_CONTENT_OVERRIDES } from "@/data/food-content-overrides";
+
+// Fallback rows get the same deep-content overrides as D1 rows (src/lib/d1.ts).
+const FALLBACK_FOODS_DEEP = FALLBACK_FOODS.map((f) => {
+  const o = FOOD_CONTENT_OVERRIDES[f.slug];
+  return o ? { ...f, ...o } : f;
+});
 
 export const foodsListQuery = queryOptions({
   queryKey: ["foods", "list"],
@@ -49,7 +56,7 @@ export const foodsListQuery = queryOptions({
       } catch (err) {
         console.warn("Client fetch /api/foods failed, using fallback:", err);
       }
-      return FALLBACK_FOODS;
+      return FALLBACK_FOODS_DEEP;
     }
 
     // 2. Server-side D1 query
@@ -64,7 +71,7 @@ export const foodsListQuery = queryOptions({
     }
 
     // 3. Fallback data
-    return FALLBACK_FOODS;
+    return FALLBACK_FOODS_DEEP;
   },
 });
 
@@ -84,7 +91,7 @@ export const foodDetailQuery = (slug: string) =>
         } catch {
           // ignore
         }
-        return FALLBACK_FOODS.find((f) => f.slug === slug) ?? null;
+        return FALLBACK_FOODS_DEEP.find((f) => f.slug === slug) ?? null;
       }
 
       // 2. Server-side D1 query
@@ -98,7 +105,7 @@ export const foodDetailQuery = (slug: string) =>
         console.warn(`D1 food detail query error (${slug}):`, d1Err);
       }
 
-      return FALLBACK_FOODS.find((f) => f.slug === slug) ?? null;
+      return FALLBACK_FOODS_DEEP.find((f) => f.slug === slug) ?? null;
     },
   });
 
