@@ -911,4 +911,594 @@ export const FOOD_CONTENT_OVERRIDES: Record<string, FoodContentOverride> = {
       },
     ],
   },
+
+  "salt": {
+    species_safety: {
+      dog: "moderation",
+      cat: "moderation",
+      rabbit: "unknown",
+      bird: "unknown",
+      hamster: "unknown",
+      guinea_pig: "unknown",
+      ferret: "unknown",
+      horse: "unknown",
+      turtle: "unknown",
+      fish: "unknown",
+    },
+    short_answer:
+      "Salt is essential for dogs and cats only in the tiny amounts already present in a complete diet; never add it to their food. Excess salt causes sodium ion poisoning (hypernatraemia), which can progress from vomiting and extreme thirst to tremors, seizures and death.",
+    benefits:
+      "Sodium, the active part of salt (sodium chloride), is a genuine nutrient: Pet Poison Helpline notes it helps keep body fluids in balance and supports normal muscle and nerve function. That need is already met by a complete, balanced pet food, so there is no benefit in sprinkling extra salt on meals or offering salty human snacks. The benefit is in the trace amount in the diet, not in salt as a treat or seasoning, and more is not better.",
+    risks:
+      "The danger is a sudden excess of sodium, especially without enough fresh water. Pet Poison Helpline lists the usual culprits: homemade salt-dough ornaments and salt play dough, snow or ground treated with salt de-icer (often licked off paws), drinking excessive ocean water, and very salty snacks such as pretzels. Table salt, rock salt, kosher salt and sea salt are all sodium chloride, so 'natural' salts carry the same risk. Pets with kidney disease may be affected more easily because the kidneys regulate electrolytes. Never use salt or salt water to make a pet vomit: that alone can cause salt poisoning.",
+    symptoms:
+      "Pet Poison Helpline says signs can appear within 30 minutes to 4 hours of eating too much salt. Early signs include vomiting, diarrhoea, loss of appetite, excessive thirst and excessive urination, and lethargy. As poisoning worsens, pets may become wobbly or uncoordinated, disoriented or weak, then develop muscle tremors and seizures. Severe cases can lead to coma and, rarely, death. A pet that keeps trying to drink fresh water after a salty meal or beach swim is showing an early warning sign worth taking seriously.",
+    vet_advice:
+      "Do not add salt to pet food and keep salt dough, play dough, de-icing salt and salty snacks out of reach; at the beach, bring fresh water and discourage drinking seawater, and wipe salty paws after winter walks. If your pet ate a large amount of salt, salt dough or de-icer, or drank a lot of seawater, contact your vet or a poison helpline straight away rather than waiting for signs: ASPCA Animal Poison Control 888-426-4435 or Pet Poison Helpline 855-764-7661. Do not induce vomiting, and never give salt to induce it, unless a vet specifically tells you to. Treatment usually means carefully managed IV fluids, because lowering blood sodium too quickly can itself cause brain swelling, which is why this is not a home remedy situation. Remember that salt hides in ordinary human food too: crisps, pretzels, cured meats, soy sauce and takeaway meals can carry far more sodium than a pet should have, so sharing table scraps is a quieter route to the same problem. Fresh water should always be available, particularly after exercise, in hot weather and on beach trips.",
+    alternatives: ["Carrot", "Cucumber", "Green Beans"],
+    related_food_slugs: ["peanuts-salted", "chips-potato", "blue-cheese"],
+    faqs: [
+      {
+        question: "Can dogs eat salt?",
+        answer:
+          "Dogs need only the small amount of sodium already in complete dog food. Never add salt to their meals or share salty snacks, because excess salt can cause sodium ion poisoning with vomiting, tremors and seizures.",
+      },
+      {
+        question: "Can cats eat salt?",
+        answer:
+          "Cats likewise get enough sodium from a complete diet and should never be given added salt or salty human food. Too much salt is toxic to cats as well as dogs, so keep salty items out of reach.",
+      },
+      {
+        question: "How much salt is too much for a dog?",
+        answer:
+          "There is no safe amount to add deliberately, and risk depends on the amount eaten, the dog's size and access to water. If a dog ate more than a lick of salt, salt dough or de-icer, call your vet or a poison helpline for advice based on its weight.",
+      },
+      {
+        question: "Is sea salt or rock salt safer than table salt?",
+        answer:
+          "No. Table, sea, kosher and rock salt are all sodium chloride, and Pet Poison Helpline lists them together. Rock salt used as de-icer is a particular hazard when pets lick it from paws or eat treated snow.",
+      },
+      {
+        question: "Can puppies and kittens have salty food?",
+        answer:
+          "No. Puppies and kittens are small, so a given amount of salt is a bigger dose for their body weight, and their complete puppy or kitten food already contains the sodium they need. Keep salty snacks and salt dough away from them.",
+      },
+      {
+        question: "My dog ate salt dough or drank seawater — what should I do?",
+        answer:
+          "Contact your vet, ASPCA Animal Poison Control (888-426-4435) or Pet Poison Helpline (855-764-7661) immediately, even if your dog seems fine, and make sure fresh water is available. Do not induce vomiting unless a vet tells you to, and never use salt to do it.",
+      },
+    ],
+  },
+
+  "mushroom-wild": {
+    species_safety: {
+      dog: "unsafe",
+      cat: "unsafe",
+      rabbit: "unknown",
+      bird: "unknown",
+      hamster: "unknown",
+      guinea_pig: "unknown",
+      ferret: "unknown",
+      horse: "unknown",
+      turtle: "unknown",
+      fish: "unknown",
+    },
+    short_answer:
+      "Never feed wild mushrooms to dogs or cats, and treat any wild mushroom a pet eats as a potential emergency. Most wild mushrooms cause only stomach upset, but a few, such as Amanita species, contain amatoxins that can destroy the liver days later, and owners cannot reliably identify them.",
+    benefits:
+      "There is no benefit to feeding wild mushrooms: they offer nothing a complete pet diet lacks, and any possible nutrients are far outweighed by the identification risk. This page is about wild mushrooms found in gardens, lawns and woods, not the plain cultivated mushrooms sold for human food; even so, there is no need to share mushrooms with pets, and a mushroom picked outdoors should never be offered on the assumption that it looks like a shop-bought one.",
+    risks:
+      "The core problem is identification: harmless and deadly species can look alike, and even experts need the whole specimen, including the base of the stalk. The most dangerous are amatoxin-containing species such as death cap and destroying angel (Amanita species) and some Galerina and Lepiota species; their toxins damage liver and sometimes kidney cells. Other wild mushrooms cause different syndromes, including severe gastrointestinal irritation, drooling and other muscarinic effects, or nervous-system signs such as tremors. Because the species is usually unknown when a pet eats one, veterinary sources advise treating every wild mushroom ingestion as an emergency until it is identified.",
+    symptoms:
+      "Timing depends on the toxin, which is what makes amatoxin poisoning so deceptive. With death cap-type mushrooms there may be no signs for 6 to 24 hours, then vomiting, diarrhoea and abdominal pain, sometimes followed by a day of apparent recovery while liver damage progresses; liver failure, jaundice, bleeding problems and collapse can follow around 36 to 72 hours after eating. Other mushrooms act faster, causing vomiting, diarrhoea, drooling, lethargy, wobbliness or tremors within hours. A pet that looks fine a few hours after eating a wild mushroom is not necessarily safe.",
+    vet_advice:
+      "Keep pets away from mushrooms growing in lawns, mulch and woods, and remove wild mushrooms from areas your pet uses. If your dog or cat eats or may have eaten a wild mushroom, call your vet, an emergency clinic, ASPCA Animal Poison Control (888-426-4435) or Pet Poison Helpline (855-764-7661) immediately — do not wait for symptoms, because early treatment gives the best chance. If you can do so safely, photograph the mushroom and keep a sample (including the stalk base) in a paper bag for identification, and note when it was eaten. Do not induce vomiting unless a vet tells you to. There is no home antidote; vets may use decontamination, fluids and liver monitoring depending on the species and timing. Mushrooms also appear after rain in compost, mulch and around tree stumps, exactly where curious dogs sniff and graze, so a quick garden check after wet weather is worthwhile. Never taste-test or rely on colour, smell or whether wildlife has eaten a mushroom to judge safety for a pet.",
+    alternatives: ["Carrot", "Green Beans", "Pumpkin"],
+    related_food_slugs: ["potato-raw-green", "tomato-green-plant", "onion"],
+    faqs: [
+      {
+        question: "Can dogs eat wild mushrooms?",
+        answer:
+          "No. Never feed wild mushrooms to dogs, because owners cannot reliably tell harmless species from deadly Amanita species whose amatoxins cause delayed liver failure. Treat any wild mushroom a dog eats as an emergency.",
+      },
+      {
+        question: "Can cats eat wild mushrooms?",
+        answer:
+          "No. Wild mushrooms are unsafe for cats for the same reason: the species, and therefore the toxin, is usually unknown. If a cat eats one, contact a vet or poison helpline straight away rather than waiting for signs.",
+      },
+      {
+        question: "How many wild mushrooms are dangerous?",
+        answer:
+          "Even a small amount of an amatoxin-containing mushroom can be dangerous, while a larger amount of a harmless species may only upset the stomach. Because you cannot know which you are dealing with, any amount eaten warrants an immediate call.",
+      },
+      {
+        question: "Are shop-bought mushrooms the same as wild mushrooms?",
+        answer:
+          "No: this page concerns wild mushrooms, whose species is uncertain. Plain cultivated mushrooms are a different, identified food, but pets do not need them, and a mushroom picked outdoors should never be assumed to be the same as a shop-bought one.",
+      },
+      {
+        question: "Can puppies or kittens eat wild mushrooms?",
+        answer:
+          "Absolutely not. Puppies and kittens explore with their mouths and their small size makes any toxin a larger dose. Keep them away from lawn and woodland mushrooms and call a vet immediately if one is eaten.",
+      },
+      {
+        question: "My dog ate a mushroom in the garden and seems fine — what should I do?",
+        answer:
+          "Call your vet, ASPCA Animal Poison Control (888-426-4435) or Pet Poison Helpline (855-764-7661) now anyway: the deadliest mushrooms often cause no signs for 6 to 24 hours. Photograph and keep a sample for identification, and do not induce vomiting unless told to.",
+      },
+    ],
+  },
+
+  "tomato-green-plant": {
+    species_safety: {
+      dog: "unsafe",
+      cat: "unsafe",
+      rabbit: "unknown",
+      bird: "unknown",
+      hamster: "unknown",
+      guinea_pig: "unknown",
+      ferret: "unknown",
+      horse: "unsafe",
+      turtle: "unknown",
+      fish: "unknown",
+    },
+    short_answer:
+      "Green, unripe tomatoes and all green parts of the tomato plant — leaves, stems and vines — are toxic to dogs, cats and horses and should never be fed. Only fully ripe red tomato flesh is considered non-toxic, and then only plain and in small amounts.",
+    benefits:
+      "There is no benefit in the green parts of the plant; they are the toxic part and should be kept away from pets entirely. The nutritional value people associate with tomatoes belongs to the ripe red fruit, which the AKC notes provides fibre, potassium, vitamin C, vitamin K and folate, and which the ASPCA describes as a safe, non-toxic treat in moderation once ripe. Cats do not need tomato in any form, even though ripe fruit is not the hazard that the plant is.",
+    risks:
+      "Tomatoes are nightshades, and the green parts contain the glycoalkaloid toxins tomatine and solanine. The ASPCA lists the tomato plant as toxic to dogs, cats and horses, naming solanine as a toxic principle, while noting that ripe fruit is non-toxic; the AKC likewise says dogs should never ingest leaves or stems and should avoid young, green tomatoes. As the fruit ripens and turns fully red, tomatine levels fall dramatically, which is why ripeness is the dividing line. Tomato-based foods are a separate problem: sauces and ketchup often contain onion, garlic, salt or sugar, so they should not be shared even though ripe tomato itself is non-toxic.",
+    symptoms:
+      "The AKC lists signs of tomatine poisoning in dogs as loss of coordination, loss of appetite, muscle weakness, drooling, dilated pupils, tremors or seizures, lethargy, abdominal pain, irregular heartbeat, and vomiting or diarrhoea; ASPCA plant listings describe similar signs including severe gastrointestinal upset, depression, weakness and a slow heart rate. Poisoning is rare and usually requires a large amount, and most dogs recover fully, but small breeds and puppies can be affected by a smaller amount because of their size. Any of these signs after chewing plant material warrants prompt veterinary advice.",
+    vet_advice:
+      "Fence or supervise access to tomato plants, clear fallen green fruit, and never let pets chew leaves, stems or vines. If you share ripe tomato with a dog, remove every green part, dice the flesh, serve it plain in a small amount as an occasional treat, and cut cherry tomatoes small to reduce choking risk. If your pet ate green tomato or plant material in quantity, or shows drooling, vomiting, weakness, tremors or an irregular heartbeat, contact your vet, ASPCA Animal Poison Control (888-426-4435) or Pet Poison Helpline (855-764-7661). Do not induce vomiting unless a vet tells you to. Gardeners should also clear pruned tomato foliage and fallen unripe fruit from paths and compost areas pets can reach, rather than leaving trimmings where a dog can chew them. A partly green tomato is still an unripe tomato: wait for full, even ripeness before considering even a small piece of flesh.",
+    alternatives: ["Carrot", "Cucumber", "Bell Pepper"],
+    related_food_slugs: ["potato-raw-green", "mushroom-wild", "tomato-sauce", "onion"],
+    faqs: [
+      {
+        question: "Can dogs eat green tomatoes?",
+        answer:
+          "No. Green, unripe tomatoes contain tomatine and solanine, and the AKC says dogs should avoid young, green tomatoes and never eat the leaves or stems. Only fully ripe red tomato flesh, plain and in small amounts, is considered non-toxic.",
+      },
+      {
+        question: "Can cats eat tomato plants?",
+        answer:
+          "No. The ASPCA lists the tomato plant as toxic to cats as well as dogs and horses. Keep cats away from leaves, stems, vines and green fruit; ripe fruit is non-toxic but is not something cats need.",
+      },
+      {
+        question: "How much green tomato is dangerous?",
+        answer:
+          "Poisoning usually takes a large amount and is rare, but small dogs and puppies can be affected by less. There is no safe serving of green tomato or plant, so call a vet if a pet ate a noticeable amount or shows any signs.",
+      },
+      {
+        question: "Are ripe red tomatoes safe, raw or cooked?",
+        answer:
+          "Fully ripe red tomato flesh is considered non-toxic for dogs in small, plain amounts, raw or cooked, with all green parts removed. Tomato sauce and ketchup are different: they often contain onion, garlic, salt or sugar and should not be shared.",
+      },
+      {
+        question: "Can puppies or kittens eat tomatoes?",
+        answer:
+          "Never give puppies or kittens green tomato or any plant material; their small size means a smaller amount can poison them. A tiny piece of ripe red flesh is not toxic for a puppy, but it is unnecessary, and kittens do not need tomato at all.",
+      },
+      {
+        question: "My dog chewed tomato leaves — what should I do?",
+        answer:
+          "Note roughly how much was eaten and watch for drooling, vomiting, diarrhoea, weakness, tremors or loss of coordination. Contact your vet, ASPCA Animal Poison Control (888-426-4435) or Pet Poison Helpline (855-764-7661) for advice, and do not induce vomiting unless told to.",
+      },
+    ],
+  },
+
+  "potato-raw-green": {
+    species_safety: {
+      dog: "unsafe",
+      cat: "unsafe",
+      rabbit: "unknown",
+      bird: "unknown",
+      hamster: "unknown",
+      guinea_pig: "unknown",
+      ferret: "unknown",
+      horse: "unknown",
+      turtle: "unknown",
+      fish: "unknown",
+    },
+    short_answer:
+      "Raw, green or sprouted potato is unsafe for dogs and cats and should never be fed: green skin, sprouts and the plant carry the toxin solanine. Plain, fully cooked, non-green potato flesh is a different food and is safe for dogs in small amounts.",
+    benefits:
+      "There is no benefit in raw or green potato, and it should be thrown away rather than fed to any pet. The nutrients associated with potato belong to the cooked flesh: the AKC notes cooked white potato provides vitamin C, vitamin B6, iron, magnesium, fibre and some protein, and that plain mashed or soft cooked potato is fine for dogs in small amounts without butter or spices. Even then it is a starchy treat, not a meal replacement, and a complete diet already supplies what a dog needs.",
+    risks:
+      "Potatoes are nightshades, and raw potato contains solanine, a naturally occurring toxin. The AKC warns that when potatoes are exposed to light they can develop green spots indicating increased solanine, that green skins should be avoided altogether, and that raw or green potatoes are unsafe and potentially toxic; cooking lessens the compound, which is why only cooked potato is recommended. Sprouts, eyes, green skin and the leafy plant are the parts of greatest concern. Finished potato dishes add separate hazards: butter can trigger pancreatitis in dogs, and mashed potato or fries often contain salt, garlic or onion, which are themselves harmful.",
+    symptoms:
+      "The AKC advises seeking a veterinarian immediately if a pet that ate green potato is vomiting, has diarrhoea, shows lethargy or muscle weakness. Solanine-type poisoning from nightshade plants can also involve drooling, loss of appetite, severe gastrointestinal upset, drowsiness, confusion, dilated pupils and a slow heart rate. How unwell a pet becomes depends on its size, how much was eaten and how green or sprouted the potato was, so a large amount eaten by a small dog deserves a call even before signs appear.",
+    vet_advice:
+      "Store potatoes away from pets, discard green, sprouted or soft ones, and never toss raw peelings or chunks to a dog while cooking. If you share potato with a dog, choose a firm, non-green potato, cook it plain until soft enough to mash, serve a small amount with no butter, salt, oil or seasoning, and keep treats occasional. If your pet ate raw, green or sprouted potato or chewed the plant, contact your vet, ASPCA Animal Poison Control (888-426-4435) or Pet Poison Helpline (855-764-7661), especially if there is vomiting, diarrhoea, lethargy or weakness. Do not induce vomiting unless a vet tells you to. The same caution applies in the garden, where dug-up potatoes, peelings in compost and the leafy tops of potato plants should be kept away from pets. A potato that has greened in storage should be discarded whole rather than trimmed and shared, because the green colour signals increased solanine in and under the skin, and no amount of trimming makes a green potato a safe treat for a dog or cat.",
+    alternatives: ["Sweet Potato", "Pumpkin", "Carrot"],
+    related_food_slugs: ["tomato-green-plant", "mushroom-wild", "sweet-potato", "chips-potato"],
+    faqs: [
+      {
+        question: "Can dogs eat raw potato?",
+        answer:
+          "No. The AKC states that raw or green potatoes are unsafe and potentially toxic for dogs because of solanine. Only plain, fully cooked, non-green potato in small amounts is considered safe.",
+      },
+      {
+        question: "Can cats eat raw or green potato?",
+        answer:
+          "No, keep raw, green and sprouted potato away from cats too; green potato toxins are dangerous for pets generally. Cats do not need potato in any form, cooked or otherwise.",
+      },
+      {
+        question: "How much raw or green potato is dangerous?",
+        answer:
+          "Risk depends on the pet's size, the amount eaten and how green or sprouted the potato was, so there is no safe serving to aim for. Call a vet if a pet ate a noticeable amount, or shows vomiting, diarrhoea, lethargy or weakness.",
+      },
+      {
+        question: "Is cooked potato safe for dogs?",
+        answer:
+          "Yes, in moderation: plain boiled or baked potato, cooked until soft, with no butter, salt or seasoning, is fine in small amounts. Avoid fries, chips and mashed potato made with butter, milk, garlic or onion.",
+      },
+      {
+        question: "Can puppies or kittens eat potato?",
+        answer:
+          "Never give puppies or kittens raw, green or sprouted potato; their small size makes any solanine a bigger dose. A puppy may have a tiny amount of plain cooked potato, but it is not needed, and kittens do not need potato.",
+      },
+      {
+        question: "My dog ate green potato peelings — what should I do?",
+        answer:
+          "Contact your vet, ASPCA Animal Poison Control (888-426-4435) or Pet Poison Helpline (855-764-7661) for advice based on how much was eaten and your dog's size, and watch for vomiting, diarrhoea, lethargy or muscle weakness. Do not induce vomiting unless told to.",
+      },
+    ],
+  },
+
+  "blue-cheese": {
+    species_safety: {
+      dog: "unsafe",
+      cat: "unsafe",
+      rabbit: "unknown",
+      bird: "unknown",
+      hamster: "unknown",
+      guinea_pig: "unknown",
+      ferret: "unknown",
+      horse: "unknown",
+      turtle: "unknown",
+      fish: "unknown",
+    },
+    short_answer:
+      "Do not feed blue cheese to dogs or cats. Blue-veined cheeses such as Roquefort, Stilton and Gorgonzola are ripened with Penicillium mould that can produce roquefortine C, a tremorgenic mycotoxin, and they are also very high in fat and salt.",
+    benefits:
+      "There is no benefit that justifies feeding blue cheese to a pet. Like other cheeses it contains protein and calcium, but it delivers them with a mould toxin risk, a high fat load and a high salt content, and a complete pet diet already provides the nutrients a dog or cat needs. If you want to give a cheesy treat, choose a safer plain option in a tiny amount instead; blue cheese itself should be treated as off-limits in every form, including dressings, dips and cooked dishes.",
+    risks:
+      "The blue or green veins in Roquefort, Stilton, Gorgonzola and Danish blue come from Penicillium roqueforti or similar moulds, which can produce roquefortine C. Veterinary sources describe roquefortine C as a tremorgenic mycotoxin — one that affects the nervous system — and note dogs may be particularly sensitive to it; the Merck Veterinary Manual lists it among the tremorgenic mycotoxins found in mouldy food, including dairy products. The amount in any given wedge cannot be judged by looking at it, and the mould is cultured through the whole cheese, so it cannot be trimmed off. On top of the toxin, the fat can upset the stomach and may trigger pancreatitis in susceptible dogs, and the salt adds a further burden, especially for small pets or those with heart or kidney disease.",
+    symptoms:
+      "Signs can appear within hours of eating a significant amount. Early signs include vomiting, diarrhoea, drooling, restlessness and panting, sometimes with a raised body temperature. More serious nervous-system signs are muscle twitching or tremors, an unsteady or stiff gait, agitation, and in severe cases seizures. A single small crumb in a large dog often causes no more than mild stomach upset, but trembling, wobbliness or repeated vomiting after blue cheese should be treated as an emergency rather than watched at home.",
+    vet_advice:
+      "Keep blue cheese, cheese boards and leftovers out of reach, and check dressings and dips, which may also contain onion or garlic powder. If your pet ate more than a crumb, is small, or shows vomiting, restlessness, twitching or tremors, contact your vet, an emergency clinic, ASPCA Animal Poison Control (888-426-4435) or Pet Poison Helpline (855-764-7661) straight away; go in immediately if there are tremors or seizures. Do not induce vomiting unless a vet tells you to. Vets may use decontamination, fluids and medication to control tremors and temperature, and earlier treatment gives a better outcome. Because blue cheese is soft and strongly scented, it is easily stolen from boards, salads and crackers, and crumbs in bin bags or compost carry the same mould concerns as a fresh wedge. Store it sealed and out of reach, and clear plates promptly when pets are in the room.",
+    alternatives: ["Cottage Cheese", "Mozzarella Cheese", "Carrot"],
+    related_food_slugs: ["cheese-cheddar", "brie-cheese", "feta-cheese", "salt"],
+    faqs: [
+      {
+        question: "Can dogs eat blue cheese?",
+        answer:
+          "No. Blue cheeses such as Roquefort, Stilton and Gorgonzola are ripened with Penicillium mould that can produce roquefortine C, a toxin linked to vomiting, tremors and seizures in dogs. They are also very fatty and salty.",
+      },
+      {
+        question: "Can cats eat blue cheese?",
+        answer:
+          "No, blue cheese should be kept away from cats as well. It carries the same mould-toxin, fat and salt concerns, and cats have no need for cheese in their diet.",
+      },
+      {
+        question: "How much blue cheese is dangerous for a dog?",
+        answer:
+          "There is no established safe amount, because the roquefortine C content of a wedge cannot be judged by eye. A crumb in a large dog often causes only mild upset, but call a vet if more than a crumb was eaten, the dog is small, or any trembling appears.",
+      },
+      {
+        question: "Is cooked blue cheese or blue cheese dressing safer?",
+        answer:
+          "No. The mould is cultured through the whole cheese rather than sitting on the surface, so it cannot be trimmed away, and cooking or diluting it in a dressing does not make it a safe pet food. Dressings may also contain onion or garlic powder.",
+      },
+      {
+        question: "Can puppies or kittens have blue cheese?",
+        answer:
+          "Never. Puppies and kittens are small, so any toxin, fat and salt is a larger dose for their body weight. Keep cheese boards and leftovers well out of their reach.",
+      },
+      {
+        question: "My dog ate blue cheese — what should I do?",
+        answer:
+          "Contact your vet, ASPCA Animal Poison Control (888-426-4435) or Pet Poison Helpline (855-764-7661) for advice, and watch closely for vomiting, restlessness, twitching or tremors over the next several hours. Go to an emergency vet immediately if tremors or seizures start, and do not induce vomiting unless told to.",
+      },
+    ],
+  },
+
+  "apple": {
+    species_safety: {
+      dog: "safe",
+      cat: "safe",
+      rabbit: "moderation",
+      bird: "safe",
+      hamster: "moderation",
+      guinea_pig: "moderation",
+      ferret: "unsafe",
+      horse: "safe",
+      turtle: "moderation",
+      fish: "unknown",
+    },
+    short_answer:
+      "Yes — plain apple flesh is a safe, crunchy treat for most dogs and cats in small pieces. Always remove the core, seeds and stem first, and keep portions small because apple is sugary: a whole medium apple has about 19 grams of sugar.",
+    benefits:
+      "Apple flesh provides fibre, vitamin C, vitamin A, potassium and antioxidants, and it is low in fat. Much of the fibre sits in the peel, so washed peel can stay on for dogs, although some owners peel it for cats and small pets. The crunch makes slices a satisfying low-calorie alternative to fatty commercial treats, and the water content helps it feel filling. It is still only a treat, not a nutrient your pet is missing: a complete dog or cat food already covers daily vitamin needs, and dogs make their own vitamin C. For rabbits, guinea pigs, hamsters and birds it is likewise an occasional sweet extra, not a staple.",
+    risks:
+      "The seeds contain amygdalin, a cyanogenic compound that can release cyanide when seeds are chewed or crushed. Dose matters: veterinary sources say a dog would need to eat a very large quantity of seeds to be poisoned, and one or two swallowed seeds are unlikely to cause harm — but there is no reason to feed them, so core every apple. The tougher everyday risk is the core itself, which can choke a small dog or, swallowed in a large piece, contribute to a gut blockage; the stem is another small choking hazard. Sugar is the third limit, especially for overweight or diabetic pets, rabbits and guinea pigs, and dwarf hamsters, which are prone to diabetes. Apple pie, sweetened applesauce, apple juice and sugary dried apple add sugar, fat or spices such as nutmeg and should be skipped. Ferrets should not get apple at all: they are obligate carnivores that handle fruit sugar and fibre poorly.",
+    symptoms:
+      "After too much apple, expect digestive upset rather than poisoning: gas, a bellyache, soft stool or diarrhoea, and sometimes vomiting, usually within a day. Choking looks different — gagging, pawing at the mouth, repeated coughing or difficulty breathing — and needs urgent veterinary help. Repeated vomiting, a swollen or painful belly, straining without passing stool, or refusing food after eating a core can signal a blockage. Cyanide poisoning from a few seeds is very unlikely; if a pet ate many cores or a large amount of seeds and seems weak, breathless or distressed, contact a vet or poison helpline straight away.",
+    vet_advice:
+      "Wash the apple, cut the flesh away from the core, discard seeds and stem, and slice into bite-size pieces. Treats of all kinds should stay under about 10% of daily calories; the ASPCA suggests snacks nearer 5%. As a cautious starting point, give a small dog one or two thin slices and a large dog up to half a medium apple occasionally, not daily by default. Cats need only a teaspoon-sized piece of chopped flesh, if they are interested at all. Puppies and kittens can have a tiny piece once they are eating solid food, introduced slowly. Plain homemade apple chips — thin cored slices baked with nothing added — are fine in a couple of pieces; avoid shop-bought dried apple with added sugar or preservatives. Horses can have one or two sliced apples, cut small to reduce choke risk; horses with insulin problems or laminitis history need veterinary advice first.",
+    alternatives: ["Blueberries", "Pear", "Strawberries"],
+    related_food_slugs: ["pear", "banana", "blueberries", "strawberries"],
+    faqs: [
+      {
+        question: "Can dogs eat apples?",
+        answer:
+          "Yes. Plain apple flesh, sliced and with the core, seeds and stem removed, is a safe low-fat treat for most dogs. Keep it to a slice or two for a small dog and up to half an apple for a large dog, occasionally.",
+      },
+      {
+        question: "Can cats eat apples?",
+        answer:
+          "Yes, in a tiny amount. A teaspoon-sized piece of plain flesh without seeds or core is fine for most cats, but cats do not need fruit, so a bite is plenty and many cats will ignore it.",
+      },
+      {
+        question: "Are apple seeds poisonous to dogs?",
+        answer:
+          "They contain amygdalin, which can release cyanide when chewed, but the amount in a few seeds is very small and poisoning would take a very large quantity. Remove seeds and core every time anyway, mainly to avoid choking and blockage.",
+      },
+      {
+        question: "Can dogs eat apple peel?",
+        answer:
+          "Yes, washed peel is safe for most dogs and holds much of the fibre. Peel it if your dog has a sensitive stomach, and always wash the fruit first to remove dirt and surface residues.",
+      },
+      {
+        question: "Can puppies eat apple?",
+        answer:
+          "Yes, a tiny piece of cored apple once a puppy is eating solid food. Start with one small cube, watch for loose stool, and count it inside the day's treat allowance rather than adding it on top.",
+      },
+      {
+        question: "My dog ate an apple core — what should I do?",
+        answer:
+          "Do not panic over the seeds; a single core is very unlikely to cause cyanide poisoning. Watch for gagging, repeated vomiting, belly pain or straining, which can mean the core is causing trouble, and call your vet if any of those appear.",
+      },
+    ],
+  },
+
+  "banana": {
+    species_safety: {
+      dog: "safe",
+      cat: "safe",
+      rabbit: "moderation",
+      bird: "moderation",
+      hamster: "moderation",
+      guinea_pig: "moderation",
+      ferret: "unsafe",
+      horse: "safe",
+      turtle: "moderation",
+      fish: "unknown",
+    },
+    short_answer:
+      "Yes — peeled, ripe banana flesh is safe for most dogs and cats as an occasional treat. It is one of the sugariest fruits you can share, so think slices, not whole bananas, and always remove the peel.",
+    benefits:
+      "Banana brings potassium, vitamin B6, vitamin C, magnesium and fibre, and it is low in fat and sodium compared with many commercial treats. The soft texture suits older dogs, dogs with sore mouths, and hiding a pill in a small mashed piece. A medium banana has roughly 105 calories and about 14 grams of sugar, which is why its benefits come with a strict portion. A healthy dog or cat on complete food is not short of potassium or vitamin C, so banana earns its place through taste and texture, not as a supplement. For rabbits, guinea pigs, hamsters and birds it is likewise a sweet occasional extra in a very small piece.",
+    risks:
+      "The peel is not toxic, but it is tough and hard to digest; swallowed peel can cause vomiting and, especially in a small dog, an intestinal blockage, so bin it out of reach. Sugar and calories are the main limit in the flesh itself: too much can upset the gut and, fed often, add weight, and diabetic or overweight pets should only have it with veterinary approval. Banana can push stools either way — its soluble fibre may firm loose stool in some dogs, while a large or very ripe portion, or a less ripe banana with more resistant starch, can cause diarrhoea in others or constipation, particularly without enough water. Banana bread and muffins add sugar and butter and sometimes raisins, chocolate, nuts or xylitol, so skip them. Ferrets should not be fed banana: as obligate carnivores they handle fruit sugar poorly.",
+    symptoms:
+      "After too much banana, the usual signs are gas, vomiting, loose stool or diarrhoea within hours, or the opposite — straining and constipation over the next day or two. A swallowed peel that is causing trouble may show as repeated vomiting, belly pain, loss of appetite or no stool. Those blockage signs, vomiting or diarrhoea lasting more than a day, blood in the stool, or a small pet that stops eating all warrant a call to the vet. A single small piece of flesh causing no signs needs no action beyond returning to normal food.",
+    vet_advice:
+      "Peel the banana, and slice or mash the flesh so pieces cannot be gulped whole; frozen slices are a cooling treat if cut small. Keep all treats under about 10% of daily calories and do not make banana an everyday habit. As cautious starting points for a healthy adult dog: one or two thin slices for a toy or small dog, up to about a third of a banana for a medium dog, and up to half for a large dog, a few times a week at most. Cats need only a thin slice cut into bits. Puppies can have a little mashed banana once eating solid food, starting with a teaspoon. Plain banana baby food is acceptable only if the label shows banana with no added sugar, sweeteners, onion or garlic; check every label, because some baby-food blends contain onion powder.",
+    alternatives: ["Blueberries", "Strawberries", "Watermelon"],
+    related_food_slugs: ["apple", "strawberries", "blueberries", "mango"],
+    faqs: [
+      {
+        question: "Can dogs eat bananas?",
+        answer:
+          "Yes. Peeled ripe banana in small slices is a safe occasional treat for most dogs. A couple of slices suit a small dog and up to half a banana a large dog, a few times a week at most.",
+      },
+      {
+        question: "Can cats eat bananas?",
+        answer:
+          "Yes, a tiny piece. A thin slice of peeled banana cut into bits is fine for most cats, but it is sugary and cats do not need fruit, so keep it rare and small, especially for overweight cats.",
+      },
+      {
+        question: "Can dogs eat banana peel?",
+        answer:
+          "No. The peel is not poisonous, but it is hard to digest and can cause vomiting or a gut blockage, particularly in small dogs. Peel every banana and put the peel in a lidded bin.",
+      },
+      {
+        question: "Do bananas cause constipation or diarrhoea in dogs?",
+        answer:
+          "Either can happen when the portion is too big. Soluble fibre may firm stool in some dogs, while excess sugar and fibre loosen it in others, and less ripe banana can contribute to constipation. Small portions avoid both.",
+      },
+      {
+        question: "Can puppies eat banana?",
+        answer:
+          "Yes, a little mashed banana once a puppy is eating solid food. Start with about a teaspoon, watch the stool, and keep it occasional because of the sugar.",
+      },
+      {
+        question: "Can dogs eat banana bread or banana baby food?",
+        answer:
+          "Skip banana bread: it adds sugar and butter and may contain raisins, chocolate or xylitol. Plain banana baby food is fine in a spoonful only if the label lists no added sugar, sweeteners, onion or garlic.",
+      },
+    ],
+  },
+
+  "carrot": {
+    species_safety: {
+      dog: "safe",
+      cat: "safe",
+      rabbit: "moderation",
+      bird: "safe",
+      hamster: "moderation",
+      guinea_pig: "moderation",
+      ferret: "unsafe",
+      horse: "safe",
+      turtle: "safe",
+      fish: "unknown",
+    },
+    short_answer:
+      "Yes — plain carrot, raw or cooked, is one of the safest vegetable treats for dogs, and a small piece is fine for cats too. Cut it to a size your pet cannot choke on; that, not toxicity, is the main risk.",
+    benefits:
+      "Carrots supply beta-carotene, which the body converts to vitamin A, plus potassium and fibre, at very few calories — about four calories in a baby carrot. That makes them a useful crunchy substitute for fatty treats in dogs watching their weight. Chewing raw carrot can help scrape plaque from teeth, although it does not replace brushing or dental care. Cooking softens the carrot and breaks down its cell walls, making more beta-carotene available and suiting senior dogs, puppies and cats that struggle with hard pieces. For rabbits and guinea pigs carrot is a sweet treat rather than a daily vegetable, and for birds and turtles it is a useful vitamin A source in small pieces.",
+    risks:
+      "Carrot is not toxic to dogs or cats, so the risks are physical and portion-related. Whole carrots, thick sticks and whole baby carrots are a choking hazard, especially for small dogs and dogs that gulp without chewing; large swallowed chunks can also cause vomiting or, rarely, a blockage. Orange flecks in the stool after raw carrot are normal and simply show incomplete chewing. Carrots contain natural sugar, so rabbits, guinea pigs and hamsters should get only small pieces occasionally — dwarf hamsters are prone to diabetes — and diabetic dogs need veterinary approval for regular portions. Seasoned, glazed or buttered carrots, carrot cake, and carrots cooked with onion or garlic are not suitable. Ferrets should not be fed carrot, as obligate carnivores digest vegetables poorly. Frozen-solid carrot divides opinion: some vets suggest cold carrot for teething puppies, while others warn it can choke or damage teeth, so chilled pieces under supervision are the safer middle ground.",
+    symptoms:
+      "A dog that has eaten too much carrot may show gas, soft stool or orange bits in the stool for a day or two, which usually settles on its own. Choking is the emergency: gagging, pawing at the mouth, repeated coughing, distress or trouble breathing needs immediate veterinary help, and even after a piece comes up a vet check of the mouth and throat is wise. Repeated vomiting, belly pain, straining or refusing food after swallowing a large chunk can signal a blockage. Rabbits or guinea pigs that stop eating after a sugary treat need prompt veterinary attention, as their guts must keep moving.",
+    vet_advice:
+      "Wash and peel carrots, then cut whole carrots and sticks into bite-size chunks; slice baby carrots lengthwise or into thin coins, especially for small or gulping dogs. Raw carrot gives crunch, while plain steamed or boiled carrot, with no salt, butter or seasoning, is softer and easier to digest. As cautious starting points, one baby carrot a day suits a toy dog, a few coins a small dog, and one or two medium carrots a large dog, counted inside the roughly 10% daily treat allowance. Cats do best with a teaspoon or two of finely chopped cooked carrot. Puppies can have tiny pieces, and a chilled piece can soothe teething under supervision. Horses can have one or two medium carrots cut into sticks; horses with insulin problems or laminitis history need veterinary advice first.",
+    alternatives: ["Green Beans", "Cucumber", "Pumpkin"],
+    related_food_slugs: ["sweet-potato", "pumpkin", "celery", "peas"],
+    faqs: [
+      {
+        question: "Can dogs eat carrots?",
+        answer:
+          "Yes. Plain raw or cooked carrot, cut into bite-size pieces, is a safe low-calorie treat for most dogs. One baby carrot suits a toy dog and one or two medium carrots a large dog.",
+      },
+      {
+        question: "Can cats eat carrots?",
+        answer:
+          "Yes, a small amount. A teaspoon or two of finely chopped plain cooked carrot is fine for most cats; raw carrot is hard for cats to chew, and they gain little from it, so keep it occasional.",
+      },
+      {
+        question: "Are raw or cooked carrots better for dogs?",
+        answer:
+          "Both are safe. Raw carrot gives crunch that can help teeth, while cooked carrot is softer, easier to digest and releases more beta-carotene. Serve cooked carrot plain, without butter, salt or seasoning.",
+      },
+      {
+        question: "Can puppies eat carrots?",
+        answer:
+          "Yes, in tiny pieces to prevent choking. A chilled small piece can help a teething puppy under supervision, but avoid rock-hard frozen carrot, which some vets warn can damage teeth.",
+      },
+      {
+        question: "Are baby carrots safe for small dogs?",
+        answer:
+          "Only cut up. A whole baby carrot is about the size and shape that can lodge in a small or gulping dog's throat, so slice it lengthwise or into thin coins before feeding.",
+      },
+      {
+        question: "How much carrot can rabbits and guinea pigs have?",
+        answer:
+          "Treat carrot like fruit for them because of its sugar: a small slice or a piece of baby carrot occasionally, not a daily vegetable. Their diet should centre on hay and leafy greens.",
+      },
+    ],
+  },
+
+  "cooked-chicken": {
+    species_safety: {
+      dog: "safe",
+      cat: "safe",
+      rabbit: "unsafe",
+      bird: "moderation",
+      hamster: "moderation",
+      guinea_pig: "unsafe",
+      ferret: "safe",
+      horse: "unsafe",
+      turtle: "moderation",
+      fish: "unknown",
+    },
+    short_answer:
+      "Yes — plain, fully cooked, boneless and skinless chicken is a safe, lean protein treat for most dogs and cats. The danger is never the meat itself but what comes with it: cooked bones, skin, fat and seasoning.",
+    benefits:
+      "Chicken is a highly digestible source of protein and essential amino acids, which is why it is a main ingredient in many dog and cat foods. Skinless breast is the leanest cut, useful as a high-value training treat, a meal topper, or part of a short bland diet when a vet advises one. For cats, chicken also supplies taurine, an amino acid cats must get from animal tissue, although plain muscle meat alone is not a complete diet: it is low in calcium and some vitamins, and cooking reduces taurine, so it cannot replace complete cat food. Small plain pieces are also suitable occasional protein for ferrets, hamsters and omnivorous turtles, and a tiny piece for pet birds.",
+    risks:
+      "Never feed cooked chicken bones: cooking makes them brittle, and they splinter into shards that can choke a pet or puncture the mouth, throat, stomach or intestines. Skin and fatty cuts carry a lot of fat, which can cause stomach upset and, in susceptible dogs, pancreatitis. Seasoning is the hidden risk — onion, garlic, chives and leeks, fresh or powdered, are toxic to dogs and cats and damage red blood cells, and heavy salt is harmful too. That rules out most rotisserie and deli chicken, which is typically brined, salted through the meat and seasoned, often with garlic or onion powder; deli slices add sodium and preservatives. Fried chicken and nuggets add oil and coating. Raw chicken carries Salmonella and other bacteria that can sicken pets and people. Some dogs and cats are allergic to chicken — it ranks among the more common food allergens in dogs — so itchy skin, ear infections or recurring gut upset after chicken should be discussed with a vet. Rabbits, guinea pigs and horses are herbivores and should not be fed chicken.",
+    symptoms:
+      "After plain chicken, most pets show nothing; too much, or fatty skin, may bring vomiting, loose stool or loss of appetite within a day. Signs that need prompt veterinary care include gagging or drooling after eating bone, repeated vomiting, belly pain or swelling, straining, blood in vomit or stool, black stool, lethargy, or refusing food — all possible signs of a lodged or splintered bone or pancreatitis. Pale gums, weakness or dark urine a few days after eating onion- or garlic-seasoned chicken can signal red-blood-cell damage and is urgent. Do not try to make your pet vomit unless a vet tells you to.",
+    vet_advice:
+      "Cook chicken thoroughly with no salt, oil, butter or seasoning — boiled, poached, baked or grilled — then remove every bone and the skin and cut the meat into small pieces. As cautious starting points for an occasional treat or topper, about a tablespoon suits a dog under about 9 kg, up to a quarter cup a medium dog, and up to half a cup a large dog, counted inside the roughly 10% daily treat allowance unless a vet has built it into a meal plan. Cats need only a tablespoon or two of shredded meat. Puppies and kittens can have a few small shreds once eating solid food. If you share rotisserie chicken at all, check the label for onion and garlic in any form, remove skin and bones, and keep the portion smaller than plain chicken because the meat is salted; when in doubt, skip it and cook plain chicken instead.",
+    alternatives: ["Cooked Turkey", "Cooked Beef", "Eggs (Cooked)"],
+    related_food_slugs: ["cooked-turkey", "cooked-beef", "eggs-cooked", "lamb-cooked"],
+    faqs: [
+      {
+        question: "Can dogs eat cooked chicken?",
+        answer:
+          "Yes. Plain, fully cooked, boneless and skinless chicken is a safe lean treat for most dogs — about a tablespoon for a small dog and up to half a cup for a large dog, occasionally.",
+      },
+      {
+        question: "Can cats eat cooked chicken?",
+        answer:
+          "Yes. A tablespoon or two of plain cooked boneless, skinless chicken is a good treat for most cats. It supplies protein and some taurine but is not a complete diet on its own.",
+      },
+      {
+        question: "Can dogs eat chicken bones?",
+        answer:
+          "No. Cooked chicken bones splinter into sharp shards that can choke a dog or puncture the gut. Take all meat off the bone, and bin carcasses where your dog cannot reach them.",
+      },
+      {
+        question: "Can dogs eat rotisserie or deli chicken?",
+        answer:
+          "Best avoided. Rotisserie chicken is usually salted through the meat and seasoned, often with garlic or onion powder, and deli chicken is high in sodium. Plain home-cooked chicken is the safer choice.",
+      },
+      {
+        question: "Can puppies and kittens eat cooked chicken?",
+        answer:
+          "Yes, a few small shreds of plain cooked boneless chicken once they are eating solid food. Introduce it slowly and watch for loose stool or itching, which can signal sensitivity.",
+      },
+      {
+        question: "My dog ate a cooked chicken bone — what should I do?",
+        answer:
+          "Call your vet for advice straight away, especially for a small dog or a large piece. Watch for gagging, drooling, repeated vomiting, belly pain, straining or blood in the stool, and do not induce vomiting unless a vet says to.",
+      },
+    ],
+  },
+
+  "eggs-cooked": {
+    species_safety: {
+      dog: "safe",
+      cat: "safe",
+      rabbit: "unsafe",
+      bird: "moderation",
+      hamster: "moderation",
+      guinea_pig: "unsafe",
+      ferret: "safe",
+      horse: "unsafe",
+      turtle: "moderation",
+      fish: "unknown",
+    },
+    short_answer:
+      "Yes — plain, fully cooked egg, hard-boiled or scrambled with nothing added, is a safe and nutritious occasional treat for most dogs and cats. Raw egg is the version to avoid.",
+    benefits:
+      "Egg is a complete protein, supplying all the essential amino acids, plus fatty acids, riboflavin, selenium, vitamin A, vitamin B12, folate and iron. The white is almost pure lean protein, while the yolk carries most of the fat, calories and fat-soluble vitamins, so a whole egg is richer than it looks: one large egg has roughly 70 to 78 calories and about 5 grams of fat. For cats, cooked egg is a palatable animal-protein treat, though like plain chicken it is not a complete diet by itself. Small plain pieces also suit ferrets, hamsters, pet birds and omnivorous turtles as occasional protein. Because complete pet food already covers these nutrients, egg is best treated as a nutritious extra, not a daily requirement.",
+    risks:
+      "Cooking is what makes egg safe. Raw egg can carry Salmonella, which can cause fever, vomiting, diarrhoea and lethargy in pets and expose people handling it, and raw egg white contains avidin, a protein that binds the B vitamin biotin; fed often, raw whites can contribute to skin and coat problems, while cooking destroys avidin. Runny yolks carry the same bacterial risk as raw egg, so cook egg through. Butter, oil, salt, cheese, bacon and especially onion, garlic or chives turn a safe food into a risky one, ruling out most omelettes and devilled eggs. The yolk's fat can upset sensitive stomachs and is a concern for dogs with pancreatitis or high blood fats, who may do better with cooked white only, if their vet agrees. Dietary cholesterol does not affect dogs as it does people, so fat and calories, not cholesterol, are the practical limit. Egg allergy is uncommon but real, showing as itching, ear infections or gut upset. Whole or broken shell has sharp edges that can injure the throat or gut; shell is mostly calcium carbonate, but a pet on complete food does not need extra calcium, so skip it unless a vet advises finely ground, heat-treated shell for a specific diet. Rabbits, guinea pigs and horses should not be fed egg.",
+    symptoms:
+      "Too much egg usually means gas, soft stool or vomiting within a day. After raw egg, watch over the next few days for fever, vomiting, diarrhoea and lethargy, which can indicate salmonellosis, and call a vet if they appear, particularly for puppies, kittens, older pets or households with vulnerable people. Repeated vomiting, belly pain, hunched posture or refusing food after a fatty egg dish can signal pancreatitis and needs prompt care. Itching, hives, swelling or ear flare-ups after egg suggest allergy; stop feeding it and discuss it with your vet.",
+    vet_advice:
+      "Hard-boil egg or scramble it in a dry non-stick pan, fully cooked, with no butter, oil, salt, milk or seasoning, then cool and chop it. Count egg inside the roughly 10% daily treat allowance. As cautious starting points, a quarter of a large egg suits a toy or small dog, half an egg a medium dog, and one whole egg a large dog, once or twice a week rather than daily. Cats need only a tablespoon or two of chopped egg. Puppies and kittens can have a small amount of plain cooked egg once eating solid food, introduced slowly. For a dog that must avoid fat, ask your vet about cooked egg white only. Peel hard-boiled eggs fully and bin the shell where pets cannot raid it.",
+    alternatives: ["Cooked Chicken", "Cooked Turkey", "Sardines (in Water)"],
+    related_food_slugs: ["cooked-chicken", "liver-beef-chicken", "cooked-salmon", "sardines-in-water"],
+    faqs: [
+      {
+        question: "Can dogs eat cooked eggs?",
+        answer:
+          "Yes. Plain hard-boiled or scrambled egg, fully cooked with no butter, salt or seasoning, is a safe occasional treat — about a quarter egg for a small dog and one whole egg for a large dog.",
+      },
+      {
+        question: "Can cats eat cooked eggs?",
+        answer:
+          "Yes. A tablespoon or two of plain fully cooked egg is a good protein treat for most cats. Never serve it raw, and do not add butter, salt or seasoning.",
+      },
+      {
+        question: "Can dogs eat raw eggs?",
+        answer:
+          "No, it is not recommended. Raw egg can carry Salmonella and its white contains avidin, which blocks biotin absorption. Cooking removes both risks and keeps the nutrition.",
+      },
+      {
+        question: "Can dogs eat eggshells for calcium?",
+        answer:
+          "It is best skipped. Broken shell has sharp edges, and a dog on complete food already gets enough calcium. Only use finely ground, heat-treated shell if a vet advises it for a specific diet.",
+      },
+      {
+        question: "Can puppies and kittens eat cooked egg?",
+        answer:
+          "Yes, a small amount of plain fully cooked egg once they are eating solid food. Start with a teaspoon or two, watch for loose stool or itching, and keep it occasional.",
+      },
+      {
+        question: "How often can dogs eat eggs?",
+        answer:
+          "Once or twice a week is a sensible rhythm for most healthy dogs, in the portion for their size. Egg is calorie-dense, so count it in the day's treats rather than adding it on top.",
+      },
+    ],
+  },
 };
