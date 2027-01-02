@@ -37,11 +37,34 @@ function AboutPage() {
           About {settings.companyName}
         </h1>
         <p className="mt-4 text-xl leading-relaxed text-muted-foreground">
-          {settings.companyName} is an independent, specialized digital ecosystem dedicated to empowering pet parents, caregivers, and animal enthusiasts across the globe. We build intuitive calculators, evidence-informed guides, interactive tracking dashboards, and artificial intelligence powered tools designed to make everyday pet ownership simpler, safer, and far more rewarding.
+          Welcome to {settings.companyName}! If you have ever stood in your kitchen wondering &ldquo;how much should I actually feed my dog?&rdquo; or searched at midnight whether a food is safe for your cat — this page, and this whole website, was made for you.
         </p>
       </div>
 
       <div className="prose prose-neutral mt-10 max-w-none dark:prose-invert">
+        {/* Our Story */}
+        <section id="our-story" className="scroll-mt-20">
+          <h2 className="flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-foreground">
+            <Heart className="size-6 text-primary" />
+            Our Story
+          </h2>
+          <p>
+            Hi, I&apos;m Firoz Khan, the person behind {settings.companyName}. This website did not start as a business plan. It started with a simple frustration that I think every pet parent knows well.
+          </p>
+          <p>
+            Caring for a pet means a hundred small questions. How much food is right for this weight? What size crate, litter box, or coat do I need? Can my cat eat this, or is it dangerous? What should I name the new puppy? How do I train her without doing it wrong? None of these questions is big on its own — but finding a clear answer used to mean opening ten different websites, scrolling past endless ads, hitting a paywall, or being asked to create an account before seeing a single number. And half the time, two websites gave two different answers, with no way to know which one to trust.
+          </p>
+          <p>
+            I kept thinking: it should not be this hard. A pet parent who just wants to do right by their animal should be able to get a straight, honest answer in seconds — free, without signing up for anything.
+          </p>
+          <p>
+            So I started building it myself. One calculator became ten. Ten became a hundred. Today {settings.companyName} has 245+ free tools — feeding and weight calculators, size planners, food-safety pages, breed guides, name generators, training planners — along with honest product reviews and guides, all in one place. Every tool is built around one idea: you ask a small, real question, and you get a clear answer you can actually use.
+          </p>
+          <p>
+            The best part? Hearing from pet parents who found exactly what they needed — the right portion, the right size, a name that finally felt right. That is the moment this website was built for, and it is why I keep adding to it, tool by tool, page by page.
+          </p>
+        </section>
+
         {/* Section 1: What FurTools Is */}
         <section id="what-is-furtools" className="scroll-mt-20">
           <h2 className="flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-foreground">
@@ -362,6 +385,53 @@ function AboutPage() {
           </p>
           <p>
             Our roadmap includes enhanced offline progressive web application (PWA) capabilities, expanded multi-language localizations, comprehensive pet health export files for veterinary visits, and customizable reminders for medication and vaccination care.
+          </p>
+        </section>
+
+        {/* Why People Love FurTools */}
+        <section id="why-people-love-furtools" className="mt-12 scroll-mt-20">
+          <h2 className="flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-foreground">
+            <Sparkles className="size-6 text-primary" />
+            Why Pet Parents Love {settings.companyName}
+          </h2>
+          <ul>
+            <li>
+              <strong>Everything is free.</strong> All 245+ tools, guides, and reviews are free to use — no subscription, no paywall hiding the answer.
+            </li>
+            <li>
+              <strong>No login needed.</strong> Open a tool, enter your pet&apos;s details, get your answer. That&apos;s it. (An account only exists if you want to save your pets and trackers.)
+            </li>
+            <li>
+              <strong>Fast, straight answers.</strong> Tools are built to give you the number or the checklist in seconds, in plain language — not a long article you have to dig through.
+            </li>
+            <li>
+              <strong>Honest reviews.</strong> Our product reviews are research-based comparisons, clearly labelled as such — we never pretend we tested something we didn&apos;t. Where a review contains affiliate links, we say so openly: as an Amazon Associate I earn from qualifying purchases, at no extra cost to you.
+            </li>
+          </ul>
+        </section>
+
+        {/* My Promise */}
+        <section id="my-promise" className="mt-12 scroll-mt-20">
+          <h2 className="flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-foreground">
+            <ShieldCheck className="size-6 text-primary" />
+            My Promise
+          </h2>
+          <p>
+            My promise is simple: {settings.companyName}&apos;s tools will stay free and usable without a login, the information here will stay clear and honest, and when we don&apos;t know something for sure, we will say so instead of guessing. Your pet&apos;s health always comes before a click — which is why our guides point you to your veterinarian whenever a question needs a professional, not a website.
+          </p>
+        </section>
+
+        {/* Thank You */}
+        <section id="thank-you" className="mt-12 scroll-mt-20">
+          <h2 className="flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-foreground">
+            <Heart className="size-6 text-primary" />
+            Thank You
+          </h2>
+          <p>
+            Thank you for trusting {settings.companyName} with a small part of your pet&apos;s care. Every visit, every tool you use, and every suggestion you send helps this little project grow into something more useful for pet parents everywhere. Give your furry friend a scratch behind the ears from us.
+          </p>
+          <p>
+            — <strong>Firoz Khan</strong>, founder of {settings.companyName}
           </p>
         </section>
 
