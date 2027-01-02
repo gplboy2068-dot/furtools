@@ -1501,4 +1501,594 @@ export const FOOD_CONTENT_OVERRIDES: Record<string, FoodContentOverride> = {
       },
     ],
   },
+
+  "cheese-cheddar": {
+    species_safety: {
+      dog: "moderation",
+      cat: "moderation",
+      rabbit: "unsafe",
+      bird: "unsafe",
+      hamster: "moderation",
+      guinea_pig: "unsafe",
+      ferret: "unsafe",
+      horse: "unsafe",
+      turtle: "unsafe",
+      fish: "unknown",
+    },
+    short_answer:
+      "Plain cheddar is an occasional treat for most dogs and cats, not a health food. Aged cheddar is very low in lactose, but it is roughly one-third fat, salty and calorie-dense, so only a tiny cube or a few shreds. Never give flavoured cheddar, or cheese with onion, garlic or chives.",
+    benefits:
+      "Cheddar provides concentrated protein and calcium, and because it is aged, most of its lactose is lost during cheesemaking, which is why many dogs and cats tolerate a small cube better than milk. The ASPCA lists a small cube of cheese as a suitable snack or pill disguise, offered sparingly. That usefulness is practical rather than nutritional: a complete pet food already supplies calcium and protein, and cheddar adds far more fat and sodium than a pet needs. Lower-fat plain options such as mozzarella or cottage cheese are generally better choices if cheese is used at all, though cottage cheese can contain more lactose.",
+    risks:
+      "The main risks are fat, salt and lactose. Overfeeding high-fat cheese can cause weight gain and, in susceptible dogs, pancreatitis, a serious inflammation of the pancreas. Pets produce little lactase, so dairy can cause gas and diarrhoea, and severely lactose-intolerant animals may react even to small amounts. Flavoured cheddars and cheese dishes may contain onion, garlic or chives, which are toxic to dogs and cats, and blue or mouldy cheese should never be fed. Rabbits, guinea pigs, ferrets, horses, turtles and birds should not be given cheddar: herbivores are not adapted to dairy, ferrets are lactose-intolerant obligate carnivores, adult horses digest dairy poorly, turtles lack lactase, and birds do not produce lactase.",
+    symptoms:
+      "Mild intolerance usually shows as gas, bloating, loose stools or vomiting within hours of eating cheese. Larger fatty servings can cause repeated vomiting, diarrhoea, loss of appetite and abdominal pain, which may signal pancreatitis and needs prompt veterinary care. Excess salt can increase thirst and urination; in large amounts salt poisoning can cause vomiting, tremors and seizures. If cheese contained onion, garlic or chives, watch for lethargy, pale gums, rapid breathing or collapse over the following days and contact a vet immediately, as red-blood-cell damage can be delayed.",
+    vet_advice:
+      "Serve plain cheddar only, in crumbs rather than slices, and count it inside the treat budget: all treats together should stay under about 10% of daily calories. A pea-sized piece is enough for a small dog or a cat, a small die-sized cube for a medium dog, and one or two such cubes for a large dog, only occasionally. The first time, give a tiny piece and watch stools for a day. Skip cheddar for pets with pancreatitis, obesity, dairy allergy, kidney or heart disease, or a prescription diet unless your vet agrees. If a pet eats a large amount, or any onion/garlic cheese, call your vet or a poison helpline; do not induce vomiting unless a vet tells you to.",
+    alternatives: ["Cottage Cheese", "Mozzarella Cheese", "Carrot"],
+    related_food_slugs: ["cottage-cheese", "mozzarella-cheese", "cooked-chicken"],
+    faqs: [
+      {
+        question: "Can dogs eat cheddar cheese?",
+        answer:
+          "Yes, most dogs can have a small cube of plain cheddar occasionally. It is low in lactose but high in fat and salt, so keep portions tiny and avoid flavoured varieties or cheese containing onion, garlic or chives.",
+      },
+      {
+        question: "Can cats eat cheddar cheese?",
+        answer:
+          "A pea-sized piece of plain hard cheddar is tolerated by many cats, but it is not needed in their diet. Many adult cats are lactose-intolerant, so stop if it causes gas, vomiting or loose stools.",
+      },
+      {
+        question: "How much cheddar can I give my dog?",
+        answer:
+          "Think crumbs, not slices: a pea-sized piece for small dogs, a die-sized cube for medium dogs and one or two cubes for large dogs, occasionally. Keep all treats under about 10% of daily calories.",
+      },
+      {
+        question: "Is cheddar safe for puppies and kittens?",
+        answer:
+          "Tiny pieces are sometimes used in puppy training, but cheese is rich and can upset young stomachs. Introduce only a crumb, watch for loose stools, and rely on complete puppy or kitten food for nutrition.",
+      },
+      {
+        question: "Why is cheddar easier to tolerate than milk?",
+        answer:
+          "Ageing removes most lactose from cheddar, while milk contains much more. Pets have little lactase, the enzyme that digests lactose, so milk commonly causes diarrhoea even when a small cheese cube does not.",
+      },
+      {
+        question: "My dog ate a lot of cheddar. What should I do?",
+        answer:
+          "Check whether it was plain or contained onion, garlic, chives or mould, and note roughly how much was eaten. Call your vet for advice, especially for vomiting, abdominal pain or lethargy, and do not induce vomiting unless instructed.",
+      },
+    ],
+  },
+
+  "peanut-butter-xylitol-free": {
+    species_safety: {
+      dog: "moderation",
+      cat: "unsafe",
+      rabbit: "unsafe",
+      bird: "moderation",
+      hamster: "unsafe",
+      guinea_pig: "unsafe",
+      ferret: "unsafe",
+      horse: "moderation",
+      turtle: "unknown",
+      fish: "unknown",
+    },
+    short_answer:
+      "Plain peanut butter with absolutely no xylitol (also called birch sugar) can be an occasional treat for dogs, in small measured amounts. Xylitol in some sugar-free, low-sugar and high-protein peanut butters is an emergency poison for dogs. Cats gain nothing from peanut butter and it is best kept away from them.",
+    benefits:
+      "Xylitol-free peanut butter is energy-dense, providing fat, plant protein, niacin and vitamin E, and its sticky texture makes it useful for hiding pills or filling a puzzle toy for dogs. The ASPCA accepts peanut butter for pets in small quantities while warning about xylitol and fat. Those benefits are modest: peanut butter is about half fat by weight, so a tablespoon carries roughly 90-100 calories, a large share of a small dog's day. Choose a jar listing peanuts only, ideally unsalted and unsweetened, and treat it as a flavouring rather than a food group.",
+    risks:
+      "Xylitol is the central danger. In dogs it triggers a rapid insulin surge, blood sugar can crash within 10 to 60 minutes, and larger doses can cause liver failure over the following days. It may be labelled birch sugar, wood sugar, birch bark extract or E967, so read the full ingredient list of every new jar, even a familiar brand, because formulas change. Other sweeteners such as erythritol, sorbitol, stevia and sucralose do not cause the same insulin surge, but sweetened spreads are still unsuitable. Salt, added sugar and high fat add risks of thirst, weight gain, stomach upset and pancreatitis. Mouldy peanuts can carry aflatoxin, a liver toxin, so discard old or musty-smelling product. Rabbits, guinea pigs and hamsters should not get peanut butter; it is fatty, sticky in cheek pouches, and nuts are not recommended for rabbits or guinea pigs. Ferrets, as obligate carnivores, should not be fed sugary plant spreads.",
+    symptoms:
+      "After xylitol, dogs may vomit, become weak, wobbly or unusually quiet, stagger, tremble, collapse or have seizures, often within an hour. Liver injury can follow later, with loss of appetite, vomiting, jaundice (yellow gums or eyes) or bruising. A large serving of ordinary peanut butter more typically causes vomiting, diarrhoea, gas and abdominal discomfort; repeated vomiting, pain or refusal to eat needs veterinary assessment for pancreatitis. Aflatoxin poisoning from mouldy peanuts can cause sluggishness, appetite loss, vomiting, jaundice, bruising and diarrhoea.",
+    vet_advice:
+      "Before any serving, confirm the ingredients contain no xylitol or birch sugar; if in doubt, do not feed it. For dogs, use a smear rather than a spoonful: about half a teaspoon for a small dog and up to a tablespoon only for a large dog, occasionally and within the 10% daily treat-calorie limit. Spread it thinly so it cannot form a sticky bolus. If a dog or cat eats peanut butter that contains, or might contain, xylitol, call your vet, an emergency clinic or a poison helpline immediately, even if the pet looks normal, and take the jar with you. Do not wait for symptoms and do not induce vomiting unless a vet instructs you.",
+    alternatives: ["Pumpkin", "Blueberries", "Carrot"],
+    related_food_slugs: ["pumpkin", "blueberries", "apple"],
+    faqs: [
+      {
+        question: "Can dogs eat peanut butter?",
+        answer:
+          "Yes, in small amounts, but only plain peanut butter with no xylitol or birch sugar. Check every jar's ingredient list, choose unsalted and unsweetened where possible, and keep portions small because it is very high in fat.",
+      },
+      {
+        question: "Can cats eat peanut butter?",
+        answer:
+          "It is best not to offer it. Plain xylitol-free peanut butter is not usually toxic to cats, but PetMD notes it is empty calories with no nutritional value for an obligate carnivore and is high in fat.",
+      },
+      {
+        question: "How much peanut butter can a dog have?",
+        answer:
+          "A thin smear is enough: roughly half a teaspoon for a small dog and up to a tablespoon for a large dog, occasionally. Count it within treats totalling no more than about 10% of daily calories.",
+      },
+      {
+        question: "What is birch sugar and why does it matter?",
+        answer:
+          "Birch sugar is another name for xylitol, the sweetener that can crash a dog's blood sugar and damage the liver. Wood sugar, birch bark extract and E967 mean the same danger, so reject any jar listing them.",
+      },
+      {
+        question: "Are other sweeteners in peanut butter safe for dogs?",
+        answer:
+          "Erythritol, sorbitol, stevia and sucralose do not trigger xylitol's insulin surge, though large amounts can upset the stomach. Still choose plain unsweetened peanut butter, and recheck labels because blends may also contain xylitol.",
+      },
+      {
+        question: "My dog ate peanut butter with xylitol. What should I do?",
+        answer:
+          "Treat it as an emergency: call your vet, an emergency clinic or a poison helpline now, even without symptoms, and bring the jar. Do not induce vomiting unless a vet tells you to.",
+      },
+    ],
+  },
+
+  "pumpkin": {
+    species_safety: {
+      dog: "moderation",
+      cat: "moderation",
+      rabbit: "moderation",
+      bird: "safe",
+      hamster: "moderation",
+      guinea_pig: "moderation",
+      ferret: "unsafe",
+      horse: "moderation",
+      turtle: "safe",
+      fish: "unknown",
+    },
+    short_answer:
+      "Plain cooked pumpkin or 100% canned pumpkin puree is a safe, fibre-rich occasional treat for dogs and cats. Pumpkin pie filling and pumpkin pie are different products, with sugar, fat and spices, and must not be fed. Always check that the can lists pumpkin and nothing else.",
+    benefits:
+      "Pumpkin is low in calories and fat, and its soluble fibre absorbs water and adds bulk to stool, which is why vets often suggest a spoonful for mild digestive irregularity in dogs and cats. It also supplies beta-carotene, which the body converts to vitamin A, plus vitamins C and E and potassium. The ASPCA lists cooked canned pumpkin among pet-safe vegetables, and the AKC describes plain pumpkin as a healthy food that can help with both loose stools and constipation. A tablespoon of plain canned pumpkin has only about five calories, so it adds fibre without much energy.",
+    risks:
+      "Plain pumpkin itself is not toxic, but too much fibre at once can cause gas, loose stools or diarrhoea, especially in small pets. Raw pumpkin flesh is harder to digest, and rind, stem and large pieces can be a choking or blockage risk; mouldy carved pumpkins should never be fed. The serious trap is pumpkin pie filling or pie mix, which contains added sugar and spices such as nutmeg and may contain xylitol, which is toxic to dogs; pumpkin pie adds fat and dairy that can trigger digestive upset or pancreatitis. Ferrets should not be fed pumpkin, as obligate carnivores they cannot use plant carbohydrate and fibre properly. Rabbits and guinea pigs can have only a small piece occasionally because pumpkin is starchy and sugary for them.",
+    symptoms:
+      "After too much plain pumpkin, expect gas, softer stools or diarrhoea that settles once feeding stops. Persistent diarrhoea, vomiting, loss of appetite or lethargy warrants a vet visit, particularly in puppies, kittens and small mammals that dehydrate quickly. If a dog ate pie filling, check the label for xylitol or birch sugar: weakness, wobbliness, vomiting, trembling or collapse within an hour is an emergency. Nutmeg in larger quantities can cause stomach upset, disorientation and a racing heart. Any pet that stops eating, strains, or has a swollen abdomen after eating rind or stem needs urgent care.",
+    vet_advice:
+      "Use plain cooked pumpkin with skin, seeds and stem removed, or canned puree labelled 100% pumpkin, with no salt, sugar or spices. Start small: one to two teaspoons for a small dog or a cat, one to two tablespoons for a medium dog, and two to four tablespoons for a large dog, mixed into food. The AKC mentions one to four tablespoons per meal for mild digestive upset in dogs, starting at the low end. Introduce gradually over several days, keep treats under about 10% of daily calories, and ask your vet before using pumpkin repeatedly for ongoing stool problems, since it does not diagnose the cause.",
+    alternatives: ["Sweet Potato", "Carrot", "Green Beans"],
+    related_food_slugs: ["sweet-potato", "carrot", "green-beans"],
+    faqs: [
+      {
+        question: "Can dogs eat pumpkin?",
+        answer:
+          "Yes, plain cooked pumpkin or 100% canned pumpkin puree is safe for most dogs in small amounts. Never use pumpkin pie filling or pie mix, which contain sugar, spices and sometimes xylitol.",
+      },
+      {
+        question: "Can cats eat pumpkin?",
+        answer:
+          "Yes, a teaspoon or so of plain pumpkin puree mixed into food is generally safe for cats and adds fibre. Avoid pie filling, spices and sweetened products, and stop if stools become looser.",
+      },
+      {
+        question: "How much pumpkin can I give my dog?",
+        answer:
+          "Start with one to two teaspoons for small dogs, one to two tablespoons for medium dogs and up to four tablespoons for large dogs. Increase gradually, and keep all treats under about 10% of daily calories.",
+      },
+      {
+        question: "Can dogs eat raw pumpkin, rind or seeds?",
+        answer:
+          "Cooked flesh is the safe choice. Raw pumpkin is harder to digest, and rind and stem can choke or block the gut. A few plain seeds are not the main concern, but flesh without seeds is simplest.",
+      },
+      {
+        question: "Can puppies and kittens eat pumpkin?",
+        answer:
+          "A tiny amount of plain puree is usually tolerated once a puppy or kitten is eating solid food, but introduce it slowly and watch stools. Ask your vet first for very young, unwell or underweight animals.",
+      },
+      {
+        question: "My dog ate pumpkin pie filling. What should I do?",
+        answer:
+          "Read the label immediately for xylitol or birch sugar and call your vet or a poison helpline if either is listed, or if your dog vomits, wobbles or becomes lethargic. Do not induce vomiting unless a vet advises it.",
+      },
+    ],
+  },
+
+  "sweet-potato": {
+    species_safety: {
+      dog: "moderation",
+      cat: "moderation",
+      rabbit: "unsafe",
+      bird: "safe",
+      hamster: "moderation",
+      guinea_pig: "unsafe",
+      ferret: "unsafe",
+      horse: "moderation",
+      turtle: "moderation",
+      fish: "unknown",
+    },
+    short_answer:
+      "Plain cooked, peeled sweet potato is a safe occasional treat for dogs and a tiny taste for cats. It must never be fed raw to dogs, and holiday dishes with butter, sugar, marshmallow or nutmeg are unsuitable. Cook it until soft, serve it plain, and keep portions small.",
+    benefits:
+      "Sweet potato is low in fat and rich in dietary fibre, beta-carotene (converted to vitamin A), vitamins B6 and C, potassium, calcium and iron. The AKC notes that fibre helps the digestive system function and that vitamin A supports eyes, muscles, nerves and skin. Cooked sweet potato is also a common carbohydrate ingredient in commercial dog foods. For birds, cooked sweet potato is a valued vitamin A source. Even so, a pet eating a complete diet does not need sweet potato as a supplement; its role is a wholesome treat, and its natural sugars and starch mean more is not better.",
+    risks:
+      "Raw sweet potato is the key hazard for dogs: the AKC says never to feed it raw because it is hard to chew, can upset the stomach and may cause intestinal blockage, and hard chunks can choke. Skin is not toxic but is harder to digest, so peel it. Too much sweet potato adds calories and sugar, can loosen stools, and over time excess vitamin A from large amounts can contribute to bone and muscle weakness, so it should not become a major part of the diet without veterinary nutrition advice. Candied yams, pie and casseroles add sugar, butter, marshmallow and nutmeg. Rabbits and guinea pigs should avoid sweet potato because its starch and sugar disturb their gut; ferrets, as obligate carnivores, should not be fed plant carbohydrate.",
+    symptoms:
+      "A dog that eats raw chunks may gag, drool, vomit, develop gas or diarrhoea, or show signs of blockage such as repeated vomiting, loss of appetite, abdominal pain, straining or lethargy, which needs urgent veterinary care. Too much cooked sweet potato usually causes soft stools and gas that settle when feeding stops. If a sweetened dish was eaten, check for xylitol or birch sugar in sugar-free versions: weakness, wobbliness or collapse within an hour is an emergency. Persistent vomiting, diarrhoea, refusal to eat or marked lethargy in any species should prompt a vet call the same day.",
+    vet_advice:
+      "Bake, boil, steam or microwave sweet potato until completely soft, remove the skin, let it cool, and serve plain with no butter, oil, salt, sugar or seasoning, mashed or in small cubes. Start with a teaspoon for a small dog or cat, about a tablespoon for a medium dog and two to three tablespoons for a large dog, occasionally and within the 10% daily treat-calorie limit. Introduce one new food at a time and watch stools for a day. Ask your vet before feeding sweet potato regularly to a pet with diabetes, obesity, kidney disease or a prescription diet, and never use it to replace balanced pet food.",
+    alternatives: ["Pumpkin", "Carrot", "Green Beans"],
+    related_food_slugs: ["pumpkin", "carrot", "blueberries"],
+    faqs: [
+      {
+        question: "Can dogs eat sweet potato?",
+        answer:
+          "Yes, plain cooked and peeled sweet potato is safe for most dogs in small amounts. The AKC advises cooking it until soft, removing the skin and serving it without butter, sugar, salt or spices.",
+      },
+      {
+        question: "Can cats eat sweet potato?",
+        answer:
+          "A teaspoon of plain cooked sweet potato is generally safe for cats, though they have no nutritional need for it. Keep it occasional, avoid seasoned dishes, and stop if it causes loose stools.",
+      },
+      {
+        question: "Can dogs eat raw sweet potato?",
+        answer:
+          "No. Raw sweet potato is hard to chew and digest, can upset the stomach, and chunks can choke a dog or block the intestines. Always cook it until soft and peel it before serving.",
+      },
+      {
+        question: "How much sweet potato can a dog have?",
+        answer:
+          "Start with a teaspoon for small dogs, about a tablespoon for medium dogs and two to three tablespoons for large dogs, occasionally. Keep all treats under about 10% of daily calories.",
+      },
+      {
+        question: "Can puppies and kittens eat sweet potato?",
+        answer:
+          "A tiny amount of plain cooked, mashed sweet potato is usually tolerated once they eat solid food, but introduce it slowly. Complete puppy or kitten food, not vegetables, should supply their nutrition.",
+      },
+      {
+        question: "My dog ate raw sweet potato. What should I do?",
+        answer:
+          "Note how much was eaten and watch for gagging, vomiting, appetite loss, abdominal pain or straining. Call your vet promptly if any of these appear, or straight away if a large chunk is missing.",
+      },
+    ],
+  },
+
+  "blueberries": {
+    species_safety: {
+      dog: "moderation",
+      cat: "moderation",
+      rabbit: "moderation",
+      bird: "moderation",
+      hamster: "moderation",
+      guinea_pig: "moderation",
+      ferret: "unsafe",
+      horse: "moderation",
+      turtle: "moderation",
+      fish: "unknown",
+    },
+    short_answer:
+      "Plain fresh or frozen blueberries are a safe, low-calorie occasional treat for dogs and a tiny treat for cats. Wash them first and halve them for very small dogs, because the round shape can be a choking risk. Sweetened, dried or baked blueberry products are not suitable.",
+    benefits:
+      "Blueberries provide fibre, vitamin C, vitamin K, manganese and phytochemicals, and they are best known for anthocyanin antioxidants, the pigments that give them their deep blue colour. The AKC notes that antioxidants help fight free radicals and that research suggests they may help reduce effects of brain ageing in dogs, while the ASPCA lists blueberries among pet-safe fruits. At roughly 57 calories per 100 grams, with about 2.4 grams of fibre, a few berries add very few calories. That makes them a smarter training reward than fatty treats, though the amounts a pet eats are too small to act as a supplement.",
+    risks:
+      "Blueberries contain no known toxin for dogs or cats, so the risks are size, quantity and preparation. Whole berries, especially frozen ones, can choke very small dogs, flat-faced breeds and dogs that gulp without chewing. Too many berries add fruit sugar and fibre, causing gas, stomach upset or diarrhoea, and sugary fruit is best avoided or strictly limited for pets with diabetes or obesity. Dried blueberries concentrate sugar, while muffins, yoghurts and desserts may contain added sugar, fat or xylitol. Ferrets should not be fed blueberries: as obligate carnivores they cannot use fruit sugars and plant fibre, and sugary foods are linked to pancreatic problems in ferrets. Rabbits, guinea pigs and hamsters may have only a berry or half occasionally because of sugar.",
+    symptoms:
+      "Choking is the urgent sign to recognise: pawing at the mouth, gagging, drooling, laboured breathing or blue-tinged gums needs immediate emergency veterinary help. After eating too many berries, pets may develop gas, vomiting, loose stools or diarrhoea within hours, usually settling within a day once feeding stops. Seek veterinary advice if diarrhoea is bloody, vomiting repeats, appetite is lost, or signs persist beyond 24 hours, and sooner for puppies, kittens and small mammals. If a baked or sugar-free blueberry product was eaten, check for xylitol: weakness or wobbliness within an hour is an emergency.",
+    vet_advice:
+      "Wash fresh berries, remove stems, and serve plain; frozen berries are fine for larger dogs but should be thawed or halved for small ones. The AKC suggests a few berries as an occasional treat: about two to three for a small dog, three to five for a medium dog and several more for a large dog, starting with one or two the first time. Cats need only a berry or two occasionally, cut up. Keep all treats under about 10% of daily calories, hand berries over one at a time to fast eaters, and ask your vet before offering fruit to a diabetic pet or one on a prescription diet.",
+    alternatives: ["Strawberries", "Apple", "Banana"],
+    related_food_slugs: ["strawberries", "apple", "banana"],
+    faqs: [
+      {
+        question: "Can dogs eat blueberries?",
+        answer:
+          "Yes, plain fresh or frozen blueberries are safe for most dogs in moderation. Wash them first, halve them for very small dogs, and avoid dried, sweetened or baked blueberry products.",
+      },
+      {
+        question: "Can cats eat blueberries?",
+        answer:
+          "A berry or two, washed and cut up, is generally safe for cats as an occasional treat, though cats gain little nutrition from fruit. Avoid sweetened products and stop if stools loosen.",
+      },
+      {
+        question: "How many blueberries can a dog have?",
+        answer:
+          "A few are enough: about two to three for small dogs, three to five for medium dogs and several more for large dogs, occasionally. Keep all treats under about 10% of daily calories.",
+      },
+      {
+        question: "Are frozen blueberries safe for dogs?",
+        answer:
+          "Yes, the AKC accepts fresh or frozen blueberries. Frozen berries are firmer, so thaw or halve them for small dogs, flat-faced breeds and dogs that gulp, to reduce choking risk.",
+      },
+      {
+        question: "Can puppies and kittens eat blueberries?",
+        answer:
+          "Puppies can have a halved blueberry or two once eating solid food, introduced gradually and sized to prevent choking. Kittens need only a tiny piece, if any; complete kitten food comes first.",
+      },
+      {
+        question: "My dog ate a lot of blueberries. What should I do?",
+        answer:
+          "Plain blueberries are not toxic, so watch for gas, vomiting or diarrhoea and offer water. Call your vet if signs are severe, bloody or last over a day, or if the product contained xylitol.",
+      },
+    ],
+  },
+
+  "strawberries": {
+    species_safety: {
+      dog: "moderation",
+      cat: "moderation",
+      rabbit: "moderation",
+      bird: "moderation",
+      hamster: "moderation",
+      guinea_pig: "moderation",
+      ferret: "unsafe",
+      horse: "moderation",
+      turtle: "moderation",
+      fish: "unknown",
+    },
+    short_answer:
+      "Yes, in moderation. Fresh, washed strawberries with the green tops removed are a safe occasional treat for most dogs and cats, and the ASPCA lists the strawberry plant as non-toxic to dogs, cats and horses. The limits are sugar, portion size and processed products, not the fresh fruit itself.",
+    benefits:
+      "Strawberries are low in calories and provide fibre, vitamin C and antioxidants, according to the AKC. That makes a few slices a lighter sweet treat than many commercial biscuits. They are not a nutritional necessity: a complete dog or cat food already supplies daily vitamins, and dogs make their own vitamin C. For rabbits, guinea pigs, hamsters, birds and turtles, strawberry is likewise only an occasional sweet extra, because fruit sugar can displace hay, pellets or other staple foods. Do not feed strawberries expecting whiter teeth. The malic-acid whitening claim is repeated online, but we found no veterinary study showing that eating strawberries meaningfully whitens a dog's teeth; brushing and dental checks do that work.",
+    risks:
+      "Natural sugar is the main limit, especially for diabetic, overweight or sensitive-stomached pets. Whole berries can choke a small dog, so slice or mash them. Stems and leaves are not toxic, but the AKC notes they can cause stomach upset, so remove the tops. The serious hazard is processed strawberry food: canned berries, syrup, jam, yoghurt, ice cream and sugar-free products may contain added sugar or xylitol, also called birch sugar. Xylitol is highly toxic to dogs; it triggers insulin release, causing low blood sugar, and larger amounts can injure the liver. Ferrets should not be given fruit because they are obligate carnivores with little ability to use plant sugar and fibre. Rare strawberry sensitivity is also possible.",
+    symptoms:
+      "Too much fresh strawberry usually causes gas, loose stools, diarrhoea or vomiting within a day. Itching, swelling or repeated digestive upset after a first taste may indicate sensitivity and means stop and ask a vet. Choking signs — gagging, pawing at the mouth, coughing or difficulty breathing — need urgent help. Xylitol is different and far more urgent: vomiting, weakness, wobbling, tremors, seizures or collapse can begin within minutes to hours, and liver injury may follow later. Do not wait for signs if a dog may have eaten a xylitol product.",
+    vet_advice:
+      "Wash berries thoroughly, remove stems and leaves, and cut them small. The AKC suggests one to three strawberries a day as a starting point for most dogs, with smaller dogs having less, and all treats together staying under 10% of daily calories; treat that as an occasional portion, not a daily habit. Start with one slice the first time and watch the stool. Cats need only a tiny piece, such as part of a small berry, if interested. Puppies and kittens already eating solid food can have a very small piece occasionally. Plain frozen slices are fine once cut small. If a dog eats a product that may contain xylitol, keep the packaging, note the amount and call a vet or poison helpline immediately; do not induce vomiting unless a vet tells you to.",
+    alternatives: ["Blueberries", "Apple", "Pear"],
+    related_food_slugs: ["blueberries", "apple", "raspberries"],
+    faqs: [
+      {
+        question: "Can dogs eat strawberries?",
+        answer:
+          "Yes, fresh strawberries in moderation. Wash them, remove the green tops and slice or mash them so a small dog cannot choke. One to three berries is the AKC starting point for most dogs, with less for small dogs.",
+      },
+      {
+        question: "Can cats eat strawberries?",
+        answer:
+          "Yes, a tiny piece of fresh strawberry is generally safe for a healthy cat, with the top removed. Cats do not need fruit, so keep it to an occasional taste and skip it for diabetic cats unless a vet agrees.",
+      },
+      {
+        question: "Can dogs eat strawberry leaves or tops?",
+        answer:
+          "They are not toxic, and the ASPCA lists the plant as non-toxic, but stems and leaves can upset the stomach. Remove them before serving; a stray leaf is not normally an emergency.",
+      },
+      {
+        question: "How many strawberries can a puppy eat?",
+        answer:
+          "Only a very small piece at first, once the puppy is eating solid food, and only occasionally. Puppies have sensitive stomachs, so stop if stools loosen and keep all treats within the daily treat allowance.",
+      },
+      {
+        question: "Do strawberries whiten a dog's teeth?",
+        answer:
+          "There is no good veterinary evidence that eating strawberries whitens teeth, despite the popular malic-acid claim. Feed them, if at all, as a low-calorie treat, and rely on toothbrushing and vet dental checks for teeth.",
+      },
+      {
+        question: "My dog ate strawberry jam or yoghurt — what should I do?",
+        answer:
+          "Check the label at once for xylitol or birch sugar. If it contains xylitol, or you cannot tell, call a vet or poison helpline immediately and keep the packaging; do not wait for symptoms or induce vomiting unless instructed.",
+      },
+    ],
+  },
+
+  "cucumber": {
+    species_safety: {
+      dog: "safe",
+      cat: "moderation",
+      rabbit: "moderation",
+      bird: "safe",
+      hamster: "moderation",
+      guinea_pig: "moderation",
+      ferret: "unsafe",
+      horse: "moderation",
+      turtle: "moderation",
+      fish: "unknown",
+    },
+    short_answer:
+      "Yes. Plain fresh cucumber, washed and cut into small pieces, is a safe, very low-calorie crunchy treat for most dogs, and a tiny occasional taste for cats. Pickles are a different food and should not be fed because of salt and seasonings.",
+    benefits:
+      "Cucumber is about 96% water, fat-free and very low in sodium, with roughly 8 calories in half a cup of slices, according to the AKC. That makes it useful as a hydrating, filling reward for dogs that need to lose weight, provided it replaces higher-calorie treats rather than simply adding to them. It offers some fibre and small amounts of vitamins and minerals, but the peel and flesh are mostly water, so it should not be presented as a nutrient boost or a substitute for drinking water. Rabbits, guinea pigs, hamsters, birds, horses and turtles may also have small plain pieces, but for herbivores it must not displace hay and leafy greens.",
+    risks:
+      "The AKC names two main risks for dogs: overeating and choking. Too much cucumber, or a sudden large serving, can cause gastrointestinal upset, especially in a dog unused to it. A whole cucumber or large chunk is hard to chew safely, particularly for small dogs and fast eaters. Skin and seeds are generally safe for dogs when pieces are small; peeling is optional, though some owners peel it for cats and small pets. Pickles, brine, tzatziki, salads and dressed cucumber are not safe treats: they add salt and may contain garlic or onion, which damage red blood cells in dogs and cats. Ferrets should not be fed cucumber because vegetables do not suit an obligate carnivore's digestion.",
+    symptoms:
+      "After too much cucumber, expect mild signs such as gas, a gurgling stomach, soft stool, diarrhoea or occasional vomiting, usually settling within a day. Repeated vomiting, refusal to eat, a painful or swollen belly, or straining without passing stool needs veterinary advice. Gagging, pawing at the mouth or difficulty breathing after a large piece suggests choking and is urgent. If a pet eats many pickles, drinks brine, or eats a garlic- or onion-containing dip, call a vet or poison helpline for advice rather than waiting, because salt and allium seasonings change the risk.",
+    vet_advice:
+      "Wash cucumber thoroughly and slice it thinly or cut it into bite-size pieces matched to the pet. Start with one or two small slices for a small dog and a few slices for a large dog, keeping all treats under 10% of daily calories; cucumber's low calories do not justify unlimited amounts because the water and fibre can loosen stools. Serve it plain and raw — cooking is unnecessary — with no salt, oil or dressing. Cats need only one or two tiny pieces occasionally. Puppies and kittens on solid food can try a pea-sized piece. For rabbits and guinea pigs, offer a small slice as part of, not instead of, their usual greens, and remove uneaten fresh food before it spoils.",
+    alternatives: ["Carrot", "Celery", "Zucchini"],
+    related_food_slugs: ["carrot", "celery", "zucchini"],
+    faqs: [
+      {
+        question: "Can dogs eat cucumber?",
+        answer:
+          "Yes. Plain, washed cucumber cut into small pieces is safe for most dogs and very low in calories. Start with a few slices and keep all treats under 10% of daily calories.",
+      },
+      {
+        question: "Can cats eat cucumber?",
+        answer:
+          "A tiny piece of plain cucumber is generally safe for a healthy cat, but cats do not need vegetables. Offer one or two small pieces occasionally and never pickles or dressed cucumber.",
+      },
+      {
+        question: "Can dogs eat cucumber skin and seeds?",
+        answer:
+          "Yes, the AKC says both skin and seeds are generally safe for dogs. Wash the cucumber well and cut it small; peeling is optional if your dog prefers it peeled.",
+      },
+      {
+        question: "How much cucumber can a dog eat?",
+        answer:
+          "A few small slices is plenty for most dogs: one or two for a small dog, a small handful for a large dog, occasionally. Too much at once can cause loose stools despite the low calories.",
+      },
+      {
+        question: "Can dogs eat pickles?",
+        answer:
+          "No. Pickles contain added salt and spices and may contain garlic or onion, so the AKC advises avoiding them. A single bite is unlikely to poison a healthy dog, but a large amount or brine warrants a vet call.",
+      },
+      {
+        question: "Can puppies eat cucumber?",
+        answer:
+          "Yes, once eating solid food, a puppy can have a tiny plain piece cut very small. Introduce it slowly, watch the stool, and never give a whole cucumber or large chunk that could choke.",
+      },
+    ],
+  },
+
+  "green-beans": {
+    species_safety: {
+      dog: "moderation",
+      cat: "moderation",
+      rabbit: "unknown",
+      bird: "safe",
+      hamster: "moderation",
+      guinea_pig: "moderation",
+      ferret: "unsafe",
+      horse: "moderation",
+      turtle: "moderation",
+      fish: "unknown",
+    },
+    short_answer:
+      "Yes, in moderation. Plain green beans — fresh, frozen, raw in small chopped pieces, or lightly steamed or boiled with nothing added — are a safe low-calorie treat for most dogs and a tiny occasional taste for cats. Salted canned beans and seasoned dishes are not suitable.",
+    benefits:
+      "Green beans provide fibre, vitamins A, C and K, iron and magnesium, according to veterinarians quoted by the AKC, while adding few calories. Their bulk and fibre can help a dog feel fuller, which is why vets sometimes use them as a treat swap in a weight-management plan. That does not make the popular 'green bean diet' safe to improvise: replacing a large part of a complete food with beans dilutes protein and essential nutrients. Use beans to replace biscuits, or ask a vet how much meal, if any, to substitute. For guinea pigs, hamsters, birds, horses and turtles, a small plain piece can add variety, but staple diets still come first.",
+    risks:
+      "Canned green beans often contain high levels of added salt, so choose fresh or frozen, or a no-salt-added tin that is drained and rinsed. Never feed beans cooked with garlic, garlic salt, onion, butter or bacon, and skip green bean casserole, which commonly contains onion, creamy sauce and fat. Raw green beans need nuance: like other beans they contain lectins, but at far lower levels than raw kidney beans, and AKC-quoted vets consider fresh raw green beans safe for most dogs in moderation. Cooking reduces lectins and makes beans gentler, so lightly cooked beans are the better choice for sensitive stomachs or regular feeding. Whole long beans can choke small or greedy dogs, so chop them. Ferrets should not eat beans; plant protein and fibre do not suit them.",
+    symptoms:
+      "Too many beans usually cause gas, stomach rumbling, soft stool or diarrhoea, and occasionally vomiting. Signs after seasoned beans are more concerning: repeated vomiting, belly pain, lethargy or refusal to eat needs a vet, and onion or garlic ingestion should prompt a prompt call to a vet or poison helpline because red-blood-cell damage can develop over the following days, with weakness, pale gums, fast breathing or dark urine. Gagging or difficulty breathing after a whole bean is a choking emergency. A dog that raids raw dried kidney or similar beans, rather than green beans, should also be discussed with a vet promptly.",
+    vet_advice:
+      "Wash fresh beans, trim the ends and chop them bite-size. Serve raw in small amounts or, preferably for many pets, steam or boil plain until just tender and let them cool. As a practical treat, give a small dog a few chopped pieces and a large dog a small handful, a few times a week, within the 10% treat limit; start with two or three pieces the first time. Cats need only one small soft piece occasionally. Puppies and kittens on solid food can try a tiny cooked piece. Frozen plain beans should be thawed or chopped for small pets. If using beans for weight loss, agree the amount and calorie target with a vet rather than cutting meals by guesswork.",
+    alternatives: ["Carrot", "Cucumber", "Broccoli"],
+    related_food_slugs: ["carrot", "cucumber", "peas"],
+    faqs: [
+      {
+        question: "Can dogs eat green beans?",
+        answer:
+          "Yes, plain green beans in moderation are safe for most dogs, raw chopped or lightly cooked. Keep them unsalted and unseasoned, and count them within the daily treat allowance.",
+      },
+      {
+        question: "Can cats eat green beans?",
+        answer:
+          "A small piece of plain cooked green bean is generally safe for a healthy cat as an occasional taste. Cats do not need vegetables, and salted canned beans or casserole should never be offered.",
+      },
+      {
+        question: "Are raw green beans safe for dogs?",
+        answer:
+          "Fresh raw green beans are considered safe for most dogs in moderation; their lectin level is far below that of raw kidney beans. Lightly cooking them is gentler, especially for sensitive stomachs.",
+      },
+      {
+        question: "Can dogs eat canned green beans?",
+        answer:
+          "Only plain no-salt-added beans, drained and rinsed, in small amounts. Regular canned beans are high in salt, and seasoned varieties may contain onion or garlic, so fresh or frozen is better.",
+      },
+      {
+        question: "Do green beans help dogs lose weight?",
+        answer:
+          "They can help as a low-calorie, high-fibre treat swap that adds bulk. Do not replace a large share of meals with beans without a vet plan, because that can dilute protein and nutrients.",
+      },
+      {
+        question: "How many green beans can a puppy eat?",
+        answer:
+          "Start with one or two tiny cooked pieces once the puppy eats solid food, then watch the stool. Chop beans small to prevent choking and keep portions occasional, not a meal.",
+      },
+    ],
+  },
+
+  "watermelon": {
+    species_safety: {
+      dog: "moderation",
+      cat: "moderation",
+      rabbit: "moderation",
+      bird: "moderation",
+      hamster: "moderation",
+      guinea_pig: "moderation",
+      ferret: "unsafe",
+      horse: "moderation",
+      turtle: "moderation",
+      fish: "unknown",
+    },
+    short_answer:
+      "Yes, in moderation. Seedless watermelon flesh, with every hard seed and all rind removed and cut into small cubes, is a safe hydrating treat for most dogs and a tiny occasional taste for cats. The seeds and rind are the parts to keep away.",
+    benefits:
+      "Watermelon is about 92% water and roughly 50 calories per cup, and the AKC lists vitamins A, B6 and C plus potassium in the flesh. A few cubes therefore make a refreshing warm-weather treat that adds fluid without much fat or many calories. It still contains natural sugar, so it is not a free food for diabetic or overweight pets, and it never replaces fresh drinking water. For rabbits, guinea pigs, hamsters, birds, horses and turtles, watermelon is likewise an occasional sweet extra rather than a staple; fruit sugar and water can upset herbivore digestion if portions creep up, and uneaten pieces spoil quickly.",
+    risks:
+      "Hard black seeds can choke a small dog and, if many are swallowed, may contribute to intestinal blockage. The rind, including the pale layer next to the green skin, is tough and difficult to digest; large pieces can cause vomiting, diarrhoea, stomach pain or obstruction. Too much flesh at once brings a load of water, sugar and fibre that commonly loosens stools. Watermelon juice, sweets, flavoured snacks and sugar-free products are not substitutes: they may add sugar or, in sugar-free items, xylitol, which is highly toxic to dogs. Ferrets should not be given watermelon because fruit sugar and fibre do not suit an obligate carnivore. Diabetic pets should have watermelon only if a vet agrees.",
+    symptoms:
+      "After too much flesh, expect gas, soft stool, diarrhoea or occasional vomiting within a day. More serious signs after seeds or rind include repeated vomiting, loss of appetite, abdominal pain, lethargy, diarrhoea or difficulty passing stool, which need veterinary attention the same day. Gagging, pawing at the mouth or difficulty breathing suggests choking and is urgent. If a dog eats a sugar-free watermelon product that may contain xylitol, call a vet or poison helpline immediately without waiting for weakness, wobbling, tremors or seizures, because low blood sugar and liver injury can follow.",
+    vet_advice:
+      "Choose ripe seedless watermelon where possible, cut away all rind, pick out any visible seeds and cube the flesh bite-size. The AKC advises a few bite-sized pieces for most dogs, with all treats under 10% of daily calories: as a cautious guide, one or two small cubes for a small dog and up to about half a cup for a large dog, occasionally rather than daily. Start with two or three cubes the first time and check the stool. Cats need only a small cube occasionally. Puppies and kittens on solid food can have a tiny seedless piece. Frozen seedless cubes are fine once cut small. Horses may have a handful of flesh chunks cut to reduce choke risk, with extra caution for metabolic conditions.",
+    alternatives: ["Cantaloupe", "Blueberries", "Apple"],
+    related_food_slugs: ["cantaloupe", "blueberries", "strawberries"],
+    faqs: [
+      {
+        question: "Can dogs eat watermelon?",
+        answer:
+          "Yes, seedless flesh in moderation, with all rind removed and cut into small cubes. A few pieces is enough for most dogs, and treats together should stay under 10% of daily calories.",
+      },
+      {
+        question: "Can cats eat watermelon?",
+        answer:
+          "A small seedless cube of flesh, rind removed, is generally safe for a healthy cat as an occasional taste. Cats do not need fruit, and diabetic cats should have it only with vet approval.",
+      },
+      {
+        question: "Can dogs eat watermelon seeds?",
+        answer:
+          "No, remove hard seeds before serving. They can choke a small dog and many swallowed seeds may contribute to blockage, although one or two stray seeds usually pass without trouble.",
+      },
+      {
+        question: "Can dogs eat watermelon rind?",
+        answer:
+          "No. The rind is tough and hard to digest and can cause vomiting, diarrhoea, stomach pain or obstruction if a large piece is eaten. Serve only the pink or red flesh.",
+      },
+      {
+        question: "How much watermelon can a puppy eat?",
+        answer:
+          "Once eating solid food, a puppy can try one tiny seedless cube with no rind, occasionally. Watch the stool, because the water and sugar can loosen it, and keep pieces small to prevent choking.",
+      },
+      {
+        question: "My dog ate watermelon rind — what should I do?",
+        answer:
+          "Remove any remaining rind and watch closely. Call a vet the same day if there is repeated vomiting, belly pain, lethargy, appetite loss or difficulty passing stool, and seek urgent help for choking signs.",
+      },
+    ],
+  },
+
+  "cooked-turkey": {
+    species_safety: {
+      dog: "moderation",
+      cat: "moderation",
+      rabbit: "unsafe",
+      bird: "unknown",
+      hamster: "moderation",
+      guinea_pig: "unsafe",
+      ferret: "moderation",
+      horse: "unsafe",
+      turtle: "moderation",
+      fish: "unknown",
+    },
+    short_answer:
+      "Yes, in small amounts, but only plain, fully cooked, skinless and boneless turkey meat with no seasoning. Turkey itself is not toxic to dogs or cats; the skin, fat, bones, stuffing, gravy and deli slices are where the danger lies.",
+    benefits:
+      "Plain turkey is lean protein and a common ingredient in commercial pet foods. The AKC notes it provides protein, riboflavin and phosphorus for dogs. For cats, PetMD describes plain cooked turkey as low in fat, easy to digest and naturally containing taurine, an essential amino acid cats must obtain from animal-based food, plus B vitamins, selenium, zinc and phosphorus. That taurine does not make turkey a complete cat food: cats also need other nutrients in the right balance, which a complete cat food supplies. White breast meat is leanest; dark meat is richer in iron, selenium and zinc but also fattier, so keep dark-meat portions smaller. Hamsters and ferrets may have a tiny piece of plain cooked meat occasionally, and some omnivorous turtles may have a small piece, but species diets differ and herbivores must never be fed turkey.",
+    risks:
+      "Cooked turkey bones become brittle and splinter, risking mouth injury, choking, gut puncture, blockage, constipation and rectal bleeding; never feed bones, neck or carcass. Skin, fat trimmings, drippings and gravy add a sudden fat load that can cause digestive upset and, in susceptible dogs, pancreatitis. Seasoning is another hazard: onion and garlic, including powders in stuffing, rubs and gravy, damage red blood cells in dogs and cats, and brined birds add salt. Deli turkey, turkey bacon and sausage are processed, salty and may contain preservatives or onion and garlic seasoning, so they are not a safe substitute. Raw or undercooked turkey can carry Salmonella. Individual poultry allergy or sensitivity is also possible, and pets with pancreatitis, kidney disease or a prescription diet need vet approval first.",
+    symptoms:
+      "After too much plain or fatty turkey, signs may include vomiting, diarrhoea, belly discomfort, lethargy and appetite loss; pancreatitis signs can appear over the following days and need prompt veterinary care, especially with repeated vomiting or a painful belly. Choking, gagging, drooling, repeated retching, black or bloody stool, straining or a swollen belly after bones is urgent. Onion or garlic signs may be delayed for days and include weakness, pale gums, fast breathing, dark urine or collapse, so call a vet or poison helpline as soon as ingestion is known rather than waiting. Itching, ear or skin flare, or repeated digestive upset after turkey may suggest sensitivity and should be discussed with a vet.",
+    vet_advice:
+      "Cook a separate plain portion by baking, boiling or broiling with no salt, butter, oil or seasoning, remove every trace of skin, fat and bone, check by hand for fragments, let it cool and cut it small. Keep turkey an occasional treat within 10% of daily calories: a few shreds for a small dog, a small handful of pieces for a large dog, and about a thumb-tip-sized bite for a cat. Start with a tiny piece the first time. Puppies and kittens on solid food can try a pea-sized shred. Never induce vomiting after bones or possible poisoning unless a vet instructs it; instead, remove leftovers, keep packaging or recipe details, and call a vet or poison helpline promptly for bones, stuffing, gravy, skin in quantity, or seasoned meat.",
+    alternatives: ["Cooked Chicken", "Carrot", "Green Beans"],
+    related_food_slugs: ["cooked-chicken", "carrot", "green-beans"],
+    faqs: [
+      {
+        question: "Can dogs eat cooked turkey?",
+        answer:
+          "Yes, plain, fully cooked, skinless and boneless turkey in small amounts is safe for most dogs. Remove all skin, fat and bones and never serve seasoned meat, stuffing or gravy.",
+      },
+      {
+        question: "Can cats eat cooked turkey?",
+        answer:
+          "Yes, a thumb-tip-sized bite of plain cooked turkey is a suitable occasional treat for most healthy cats. It contains taurine, but it complements rather than replaces complete cat food.",
+      },
+      {
+        question: "Can dogs or cats eat turkey skin or bones?",
+        answer:
+          "No. Skin is fatty and often seasoned, raising digestive and pancreatitis risk, and cooked bones splinter and can choke, puncture or block the gut. Keep both out of reach, including in rubbish.",
+      },
+      {
+        question: "Can pets eat deli turkey?",
+        answer:
+          "No, deli slices, turkey bacon and sausage are salty processed meats and may contain preservatives or onion and garlic seasoning. Cook plain turkey yourself instead of sharing sandwich meat.",
+      },
+      {
+        question: "How much turkey can a puppy or kitten eat?",
+        answer:
+          "Once eating solid food, offer only a pea-sized shred of plain cooked turkey at first, occasionally. Watch for vomiting or loose stool and keep all treats within the daily allowance.",
+      },
+      {
+        question: "My pet ate turkey bones or stuffing — what should I do?",
+        answer:
+          "Call a vet or poison helpline promptly, even if your pet looks well, and do not induce vomiting unless instructed. Bones can injure or block the gut, and stuffing often contains onion or garlic.",
+      },
+    ],
+  },
 };
