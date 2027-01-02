@@ -4,7 +4,7 @@ import { Faq } from "@/components/faq";
 import { breadcrumbSchema, organizationSchema } from "@/lib/schema";
 import { buildHead } from "@/lib/seo";
 import { useSiteSettings } from "@/hooks/use-site-settings";
-import { ShieldCheck, Heart, Sparkles, Calculator, BookOpen, Cpu, Users, Target, Compass, ExternalLink, ArrowRight } from "lucide-react";
+import { ShieldCheck, Heart, Sparkles, Calculator, BookOpen, Cpu, Users, Target, Compass, ExternalLink, ArrowRight, PawPrint, Gift, MousePointerClick, Zap } from "lucide-react";
 
 export const Route = createFileRoute("/about")({
   head: () =>
@@ -32,31 +32,36 @@ function AboutPage() {
       <Breadcrumbs items={[{ label: "About" }]} />
 
       {/* Header Banner */}
-      <div className="mt-6 border-b border-border/60 pb-8">
-        <h1 className="font-display text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+      <div className="relative mt-6 overflow-hidden rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/15 via-accent/40 to-sage/25 px-6 py-10 shadow-sm sm:px-10 sm:py-14">
+        <PawPrint aria-hidden className="absolute -right-6 -top-6 size-36 rotate-12 text-primary/10" />
+        <PawPrint aria-hidden className="absolute -bottom-8 right-24 size-24 -rotate-12 text-sage/20" />
+        <PawPrint aria-hidden className="absolute bottom-6 left-1/2 hidden size-10 rotate-45 text-primary/10 sm:block" />
+        <h1 className="relative font-display text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
           About {settings.companyName}
         </h1>
-        <p className="mt-4 text-xl leading-relaxed text-muted-foreground">
+        <p className="relative mt-4 max-w-2xl text-lg leading-relaxed text-foreground/80 sm:text-xl">
           Welcome to {settings.companyName}! If you have ever stood in your kitchen wondering &ldquo;how much should I actually feed my dog?&rdquo; or searched at midnight whether a food is safe for your cat — this page, and this whole website, was made for you.
         </p>
       </div>
 
-      <div className="prose prose-neutral mt-10 max-w-none dark:prose-invert">
+      <div className="prose prose-neutral mt-12 max-w-none prose-p:leading-relaxed prose-li:marker:text-primary dark:prose-invert">
         {/* Our Story */}
         <section id="our-story" className="scroll-mt-20">
-          <h2 className="flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-foreground">
-            <Heart className="size-6 text-primary" />
+          <h2 className="flex items-center gap-3 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-[1.7rem]">
+            <Heart className="size-10 shrink-0 rounded-xl bg-primary/10 p-2 text-primary" />
             Our Story
           </h2>
-          <p>
+          <p className="first-letter:float-left first-letter:mr-2 first-letter:font-display first-letter:text-5xl first-letter:font-bold first-letter:leading-[0.9] first-letter:text-primary">
             Hi, I&apos;m Firoz Khan, the person behind {settings.companyName}. This website did not start as a business plan. It started with a simple frustration that I think every pet parent knows well.
           </p>
           <p>
             Caring for a pet means a hundred small questions. How much food is right for this weight? What size crate, litter box, or coat do I need? Can my cat eat this, or is it dangerous? What should I name the new puppy? How do I train her without doing it wrong? None of these questions is big on its own — but finding a clear answer used to mean opening ten different websites, scrolling past endless ads, hitting a paywall, or being asked to create an account before seeing a single number. And half the time, two websites gave two different answers, with no way to know which one to trust.
           </p>
-          <p>
-            I kept thinking: it should not be this hard. A pet parent who just wants to do right by their animal should be able to get a straight, honest answer in seconds — free, without signing up for anything.
-          </p>
+          <blockquote className="not-prose my-8 rounded-r-2xl border-l-4 border-primary bg-primary/5 px-6 py-5">
+            <p className="font-display text-xl italic leading-relaxed text-foreground">
+              I kept thinking: it should not be this hard. A pet parent who just wants to do right by their animal should be able to get a straight, honest answer in seconds — free, without signing up for anything.
+            </p>
+          </blockquote>
           <p>
             So I started building it myself. One calculator became ten. Ten became a hundred. Today {settings.companyName} has 245+ free tools — feeding and weight calculators, size planners, food-safety pages, breed guides, name generators, training planners — along with honest product reviews and guides, all in one place. Every tool is built around one idea: you ask a small, real question, and you get a clear answer you can actually use.
           </p>
@@ -67,8 +72,8 @@ function AboutPage() {
 
         {/* Section 1: What FurTools Is */}
         <section id="what-is-furtools" className="scroll-mt-20">
-          <h2 className="flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-foreground">
-            <Compass className="size-6 text-primary" />
+          <h2 className="flex items-center gap-3 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-[1.7rem]">
+            <Compass className="size-10 shrink-0 rounded-xl bg-primary/10 p-2 text-primary" />
             What is {settings.companyName}?
           </h2>
           <p>
@@ -81,8 +86,8 @@ function AboutPage() {
 
         {/* Section 2: Our Mission */}
         <section id="our-mission" className="mt-12 scroll-mt-20">
-          <h2 className="flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-foreground">
-            <Target className="size-6 text-primary" />
+          <h2 className="flex items-center gap-3 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-[1.7rem]">
+            <Target className="size-10 shrink-0 rounded-xl bg-primary/10 p-2 text-primary" />
             Our Mission
           </h2>
           <p>
@@ -106,8 +111,8 @@ function AboutPage() {
 
         {/* Section: Who We Are */}
         <section id="who-we-are" className="mt-12 scroll-mt-20">
-          <h2 className="flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-foreground">
-            <Users className="size-6 text-primary" />
+          <h2 className="flex items-center gap-3 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-[1.7rem]">
+            <Users className="size-10 shrink-0 rounded-xl bg-primary/10 p-2 text-primary" />
             Who We Are
           </h2>
           <p>
@@ -115,7 +120,7 @@ function AboutPage() {
             <strong>Firoz Khan</strong>.
           </p>
 
-          <div className="not-prose my-6 rounded-2xl border border-border/80 bg-card p-6 shadow-sm">
+          <div className="not-prose my-6 rounded-3xl border border-primary/20 bg-gradient-to-br from-card via-card to-accent/30 p-6 shadow-md transition-shadow hover:shadow-lg sm:p-8">
             <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-6">
               <Link
                 to="/author/$slug"
@@ -182,8 +187,8 @@ function AboutPage() {
 
         {/* Section 3: Who FurTools Is Designed For */}
         <section id="who-furtools-is-for" className="mt-12 scroll-mt-20">
-          <h2 className="flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-foreground">
-            <Users className="size-6 text-primary" />
+          <h2 className="flex items-center gap-3 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-[1.7rem]">
+            <Users className="size-10 shrink-0 rounded-xl bg-primary/10 p-2 text-primary" />
             Who {settings.companyName} is Designed For
           </h2>
           <p>
@@ -191,56 +196,56 @@ function AboutPage() {
           </p>
 
           <div className="not-prose my-6 grid gap-4 sm:grid-cols-2">
-            <div className="rounded-xl border border-border/80 bg-card p-4 transition-all hover:border-primary/50">
+            <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md">
               <h3 className="font-display font-semibold text-foreground">🐶 Dog Owners</h3>
               <p className="mt-1 text-sm text-muted-foreground">
                 From puppy growth tracking and dry kibble intake formulas to canine age converters, crate size calculators, and breed temperament comparisons.
               </p>
             </div>
 
-            <div className="rounded-xl border border-border/80 bg-card p-4 transition-all hover:border-primary/50">
+            <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md">
               <h3 className="font-display font-semibold text-foreground">🐱 Cat Owners</h3>
               <p className="mt-1 text-sm text-muted-foreground">
                 Feline hydration monitors, raw/canned food portioners, litter box placement planners, cat age translators, and ingredient toxicity checkers.
               </p>
             </div>
 
-            <div className="rounded-xl border border-border/80 bg-card p-4 transition-all hover:border-primary/50">
+            <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md">
               <h3 className="font-display font-semibold text-foreground">🦜 Bird Owners</h3>
               <p className="mt-1 text-sm text-muted-foreground">
                 Avian dietary pellet ratios, cage volume estimators, humidity level guides, and species life expectancy lookup tools for parrots, finches, and cockatiels.
               </p>
             </div>
 
-            <div className="rounded-xl border border-border/80 bg-card p-4 transition-all hover:border-primary/50">
+            <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md">
               <h3 className="font-display font-semibold text-foreground">🐰 Rabbit Owners</h3>
               <p className="mt-1 text-sm text-muted-foreground">
                 Lagomorph hay balance calculators, leafy green portion estimators, space enclosure requirements, and GI stasis awareness checklists.
               </p>
             </div>
 
-            <div className="rounded-xl border border-border/80 bg-card p-4 transition-all hover:border-primary/50">
+            <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md">
               <h3 className="font-display font-semibold text-foreground">🐠 Fish & Aquarium Hobbyists</h3>
               <p className="mt-1 text-sm text-muted-foreground">
                 Tank volume calculators, bio-load capacity estimators, water change frequency planners, and freshwater to saltwater conversion utilities.
               </p>
             </div>
 
-            <div className="rounded-xl border border-border/80 bg-card p-4 transition-all hover:border-primary/50">
+            <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md">
               <h3 className="font-display font-semibold text-foreground">🐹 Hamster & Small Pet Guardians</h3>
               <p className="mt-1 text-sm text-muted-foreground">
                 Bedding depth guides, wheel diameter selectors, pocket pet life stage charts, and daily seed mix calculators for hamsters, guinea pigs, and gerbils.
               </p>
             </div>
 
-            <div className="rounded-xl border border-border/80 bg-card p-4 transition-all hover:border-primary/50">
+            <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md">
               <h3 className="font-display font-semibold text-foreground">🐴 Horse & Equine Caretakers</h3>
               <p className="mt-1 text-sm text-muted-foreground">
                 Equine weight estimation metrics, forage ratio calculators, paddock size planners, and seasonal deworming schedule logs.
               </p>
             </div>
 
-            <div className="rounded-xl border border-border/80 bg-card p-4 transition-all hover:border-primary/50">
+            <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md">
               <h3 className="font-display font-semibold text-foreground">🦎 Other Companion & Exotic Animals</h3>
               <p className="mt-1 text-sm text-muted-foreground">
                 Habitat lighting schedule trackers, enclosure temperature gradient guides, and specialty care resources for ferrets, turtles, and reptiles.
@@ -251,8 +256,8 @@ function AboutPage() {
 
         {/* Section 4: What We Offer */}
         <section id="what-we-offer" className="mt-12 scroll-mt-20">
-          <h2 className="flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-foreground">
-            <Calculator className="size-6 text-primary" />
+          <h2 className="flex items-center gap-3 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-[1.7rem]">
+            <Calculator className="size-10 shrink-0 rounded-xl bg-primary/10 p-2 text-primary" />
             What We Offer
           </h2>
           <p>
@@ -298,8 +303,8 @@ function AboutPage() {
 
         {/* Section 5: How FurTools Helps Pet Owners */}
         <section id="how-furtools-helps" className="mt-12 scroll-mt-20">
-          <h2 className="flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-foreground">
-            <Heart className="size-6 text-primary" />
+          <h2 className="flex items-center gap-3 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-[1.7rem]">
+            <Heart className="size-10 shrink-0 rounded-xl bg-primary/10 p-2 text-primary" />
             How {settings.companyName} Helps Pet Owners
           </h2>
           <p>
@@ -312,8 +317,8 @@ function AboutPage() {
 
         {/* Section 6: Our Approach to Content Quality */}
         <section id="content-quality" className="mt-12 scroll-mt-20">
-          <h2 className="flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-foreground">
-            <BookOpen className="size-6 text-primary" />
+          <h2 className="flex items-center gap-3 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-[1.7rem]">
+            <BookOpen className="size-10 shrink-0 rounded-xl bg-primary/10 p-2 text-primary" />
             Our Approach to Content Quality
           </h2>
           <p>
@@ -334,8 +339,8 @@ function AboutPage() {
 
         {/* Section 7: Our Approach to Pet Health Information */}
         <section id="pet-health-approach" className="mt-12 scroll-mt-20">
-          <h2 className="flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-foreground">
-            <ShieldCheck className="size-6 text-primary" />
+          <h2 className="flex items-center gap-3 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-[1.7rem]">
+            <ShieldCheck className="size-10 shrink-0 rounded-xl bg-primary/10 p-2 text-primary" />
             Our Approach to Pet Health Information
           </h2>
           <p>
@@ -348,8 +353,8 @@ function AboutPage() {
 
         {/* Section 8: AI Tools at FurTools */}
         <section id="ai-tools" className="mt-12 scroll-mt-20">
-          <h2 className="flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-foreground">
-            <Cpu className="size-6 text-primary" />
+          <h2 className="flex items-center gap-3 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-[1.7rem]">
+            <Cpu className="size-10 shrink-0 rounded-xl bg-primary/10 p-2 text-primary" />
             AI Tools at {settings.companyName}
           </h2>
           <p>
@@ -362,8 +367,8 @@ function AboutPage() {
 
         {/* Section 9: Accuracy and Limitations */}
         <section id="accuracy-and-limitations" className="mt-12 scroll-mt-20">
-          <h2 className="flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-foreground">
-            <Sparkles className="size-6 text-primary" />
+          <h2 className="flex items-center gap-3 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-[1.7rem]">
+            <Sparkles className="size-10 shrink-0 rounded-xl bg-primary/10 p-2 text-primary" />
             Accuracy and Limitations
           </h2>
           <p>
@@ -376,8 +381,8 @@ function AboutPage() {
 
         {/* Section 10: Future Vision */}
         <section id="future-vision" className="mt-12 scroll-mt-20">
-          <h2 className="flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-foreground">
-            <Target className="size-6 text-primary" />
+          <h2 className="flex items-center gap-3 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-[1.7rem]">
+            <Target className="size-10 shrink-0 rounded-xl bg-primary/10 p-2 text-primary" />
             Future Vision
           </h2>
           <p>
@@ -390,47 +395,62 @@ function AboutPage() {
 
         {/* Why People Love FurTools */}
         <section id="why-people-love-furtools" className="mt-12 scroll-mt-20">
-          <h2 className="flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-foreground">
-            <Sparkles className="size-6 text-primary" />
+          <h2 className="flex items-center gap-3 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-[1.7rem]">
+            <Sparkles className="size-10 shrink-0 rounded-xl bg-primary/10 p-2 text-primary" />
             Why Pet Parents Love {settings.companyName}
           </h2>
-          <ul>
-            <li>
-              <strong>Everything is free.</strong> All 245+ tools, guides, and reviews are free to use — no subscription, no paywall hiding the answer.
-            </li>
-            <li>
-              <strong>No login needed.</strong> Open a tool, enter your pet&apos;s details, get your answer. That&apos;s it. (An account only exists if you want to save your pets and trackers.)
-            </li>
-            <li>
-              <strong>Fast, straight answers.</strong> Tools are built to give you the number or the checklist in seconds, in plain language — not a long article you have to dig through.
-            </li>
-            <li>
-              <strong>Honest reviews.</strong> Our product reviews are research-based comparisons, clearly labelled as such — we never pretend we tested something we didn&apos;t. Where a review contains affiliate links, we say so openly: as an Amazon Associate I earn from qualifying purchases, at no extra cost to you.
-            </li>
-          </ul>
+          <div className="not-prose my-6 grid gap-4 sm:grid-cols-2">
+            <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md">
+              <Gift className="mb-3 size-10 rounded-xl bg-primary/10 p-2 text-primary" />
+              <p className="text-sm leading-relaxed text-muted-foreground">
+              <strong className="text-foreground">Everything is free.</strong> All 245+ tools, guides, and reviews are free to use — no subscription, no paywall hiding the answer.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md">
+              <MousePointerClick className="mb-3 size-10 rounded-xl bg-sage/15 p-2 text-sage" />
+              <p className="text-sm leading-relaxed text-muted-foreground">
+              <strong className="text-foreground">No login needed.</strong> Open a tool, enter your pet&apos;s details, get your answer. That&apos;s it. (An account only exists if you want to save your pets and trackers.)
+              </p>
+            </div>
+            <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md">
+              <Zap className="mb-3 size-10 rounded-xl bg-accent/50 p-2 text-primary" />
+              <p className="text-sm leading-relaxed text-muted-foreground">
+              <strong className="text-foreground">Fast, straight answers.</strong> Tools are built to give you the number or the checklist in seconds, in plain language — not a long article you have to dig through.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md">
+              <ShieldCheck className="mb-3 size-10 rounded-xl bg-primary/10 p-2 text-primary" />
+              <p className="text-sm leading-relaxed text-muted-foreground">
+              <strong className="text-foreground">Honest reviews.</strong> Our product reviews are research-based comparisons, clearly labelled as such — we never pretend we tested something we didn&apos;t. Where a review contains affiliate links, we say so openly: as an Amazon Associate I earn from qualifying purchases, at no extra cost to you.
+              </p>
+            </div>
+          </div>
         </section>
 
         {/* My Promise */}
         <section id="my-promise" className="mt-12 scroll-mt-20">
-          <h2 className="flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-foreground">
-            <ShieldCheck className="size-6 text-primary" />
+          <h2 className="flex items-center gap-3 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-[1.7rem]">
+            <ShieldCheck className="size-10 shrink-0 rounded-xl bg-primary/10 p-2 text-primary" />
             My Promise
           </h2>
-          <p>
+          <div className="not-prose relative my-6 overflow-hidden rounded-3xl border-2 border-primary/30 bg-gradient-to-br from-primary/10 via-accent/30 to-sage/20 px-6 py-6 shadow-sm sm:px-8">
+            <PawPrint aria-hidden className="absolute -bottom-4 -right-4 size-20 rotate-12 text-primary/10" />
+            <p className="relative text-base leading-relaxed text-foreground sm:text-lg">
             My promise is simple: {settings.companyName}&apos;s tools will stay free and usable without a login, the information here will stay clear and honest, and when we don&apos;t know something for sure, we will say so instead of guessing. Your pet&apos;s health always comes before a click — which is why our guides point you to your veterinarian whenever a question needs a professional, not a website.
-          </p>
+            </p>
+          </div>
         </section>
 
         {/* Thank You */}
         <section id="thank-you" className="mt-12 scroll-mt-20">
-          <h2 className="flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-foreground">
-            <Heart className="size-6 text-primary" />
+          <h2 className="flex items-center gap-3 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-[1.7rem]">
+            <Heart className="size-10 shrink-0 rounded-xl bg-primary/10 p-2 text-primary" />
             Thank You
           </h2>
           <p>
             Thank you for trusting {settings.companyName} with a small part of your pet&apos;s care. Every visit, every tool you use, and every suggestion you send helps this little project grow into something more useful for pet parents everywhere. Give your furry friend a scratch behind the ears from us.
           </p>
-          <p>
+          <p className="font-display text-lg italic">
             — <strong>Firoz Khan</strong>, founder of {settings.companyName}
           </p>
         </section>
